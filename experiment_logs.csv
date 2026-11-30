@@ -241,3 +241,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-11-30 13:56:40","test01","TERM_STUDY","DHCP","view_proposed","-",595.9
 "2026-11-30 13:56:47","test01","TERM_STUDY","BLE","view_proposed","-",5.0
 "2026-11-30 14:00:06","test01","TERM_STUDY","1000BASE-T","view_proposed","-",197.9
+"2026-11-30 14:14:55","test01","LOGIN","-","start_proposed","-",0
