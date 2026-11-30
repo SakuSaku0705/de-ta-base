@@ -236,3 +236,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-11-26 15:24:57","test01","TERM_STUDY","DRAM","view_proposed","-",12.2
 "2026-11-30 13:43:33","test01","LOGIN","-","start_proposed","-",0
 "2026-11-30 13:43:41","test01","TERM_STUDY","BLE","view_proposed","-",5.7
+"2026-11-30 13:46:43","test01","TERM_STUDY","CGI","view_proposed","-",180.8
