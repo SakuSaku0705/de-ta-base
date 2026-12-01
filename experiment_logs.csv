@@ -482,3 +482,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 23:55:22","test01","TERM_STUDY","B-treeインデックス","view_proposed","-",8.9
 "2026-12-02 00:09:34","test01","PHASE_CHANGE","-","auto_to_quiz_15m","-",0
 "2026-12-02 00:11:41","test01","QUIZ_Q2","IrDA","ア","0",2.6
+"2026-12-02 00:12:06","test01","QUIZ_Q1","CISC","エ","1",9.6
