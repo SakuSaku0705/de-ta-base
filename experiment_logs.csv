@@ -303,3 +303,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:36:57","user03","TERM_STUDY","ROM","view_proposed","-",17.4
 "2026-12-01 15:37:28","user02","TERM_STUDY","OSI基本参照モデル","view_baseline","-",57.3
 "2026-12-01 15:37:31","user01","TERM_STUDY","AES","view_proposed","-",52.1
+"2026-12-01 15:37:40","user03","TERM_STUDY","USB","view_proposed","-",41.1
