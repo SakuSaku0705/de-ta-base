@@ -406,3 +406,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:50:36","user02","QUIZ_Q1","WAF","ア","1",14.4
 "2026-12-01 15:50:44","user01","QUIZ_Q1","AES","エ","0",37.2
 "2026-12-01 15:50:56","user03","QUIZ_Q2","MIMD","ウ","1",23.6
+"2026-12-01 15:51:09","user03","QUIZ_Q1","SIEM","イ","1",8.2
