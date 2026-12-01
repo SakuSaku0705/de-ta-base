@@ -397,3 +397,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:49:04","user01","QUIZ_Q1","SSID","イ","0",122.9
 "2026-12-01 15:49:20","user03","QUIZ_Q1","DFD","イ","1",19.7
 "2026-12-01 15:49:25","user02","QUIZ_Q1","RADIUS","イ","0",13.9
+"2026-12-01 15:49:40","user01","QUIZ_Q2","BCP","イ","1",14.9
