@@ -282,3 +282,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:32:44","user02","TERM_STUDY","BLE","view_baseline","-",167.2
 "2026-12-01 15:32:49","user03","TERM_STUDY","BLE","view_proposed","-",2.8
 "2026-12-01 15:33:13","user02","TERM_STUDY","CISC","view_baseline","-",27.8
+"2026-12-01 15:33:17","user01","TERM_STUDY","BLE","view_proposed","-",216.0
