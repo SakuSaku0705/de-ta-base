@@ -404,3 +404,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:50:18","user02","QUIZ_Q1","E-R図","ウ","1",6.9
 "2026-12-01 15:50:26","user03","QUIZ_Q1","DMZ","ウ","1",28.9
 "2026-12-01 15:50:36","user02","QUIZ_Q1","WAF","ア","1",14.4
+"2026-12-01 15:50:44","user01","QUIZ_Q1","AES","エ","0",37.2
