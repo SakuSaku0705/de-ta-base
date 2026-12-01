@@ -280,3 +280,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:29:55","user02","LOGIN","-","start_baseline","-",0
 "2026-12-01 15:32:33","user03","TERM_STUDY","BLE","view_proposed","-",156.6
 "2026-12-01 15:32:44","user02","TERM_STUDY","BLE","view_baseline","-",167.2
+"2026-12-01 15:32:49","user03","TERM_STUDY","BLE","view_proposed","-",2.8
