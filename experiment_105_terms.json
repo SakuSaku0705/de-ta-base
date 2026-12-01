@@ -1,6 +1,6 @@
 {
-  "description": "画像生成済みかつ過去問道場に出題実績のある厳選118用語（重点7分野）",
-  "total_count": 118,
+  "description": "画像生成済みかつ過去問道場に出題実績のある厳選113用語（重点7分野）",
+  "total_count": 113,
   "categories": {
     "3. コンピュータ構成要素": [
       "BLE",
@@ -110,16 +110,11 @@
       "正規化"
     ],
     "22. 企業活動": [
-      "BCM",
       "BCP",
       "BI",
-      "CEO",
-      "CFO",
-      "COO",
       "OC曲線",
       "PDPC",
       "PTS法",
-      "ROA",
       "CPO",
       "CSR報告書",
       "DE&I",
@@ -231,16 +226,11 @@
     "UML",
     "SysML",
     "正規化",
-    "BCM",
     "BCP",
     "BI",
-    "CEO",
-    "CFO",
-    "COO",
     "OC曲線",
     "PDPC",
     "PTS法",
-    "ROA",
     "CPO",
     "CSR報告書",
     "DE&I",
