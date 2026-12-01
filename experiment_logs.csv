@@ -390,3 +390,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:46:49","user03","TERM_STUDY","BCP","view_proposed","-",2.3
 "2026-12-01 15:46:54","user03","TERM_STUDY","BI","view_proposed","-",2.9
 "2026-12-01 15:46:58","user03","TERM_STUDY","OC曲線","view_proposed","-",3.1
+"2026-12-01 15:47:00","user01","TERM_STUDY","IPS","view_proposed","-",19.7
