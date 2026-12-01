@@ -266,3 +266,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 14:46:56","test01","TERM_STUDY","ACID特性","view_proposed","-",2.3
 "2026-12-01 14:49:39","test01","TERM_STUDY","ARP","view_proposed","-",161.9
 "2026-12-01 14:49:41","test01","LOGOUT","-","end_proposed","-",0
+"2026-12-01 14:51:29","test01","LOGIN","-","start_proposed","-",0
