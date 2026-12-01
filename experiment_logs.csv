@@ -436,3 +436,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:56:13","user02","QUIZ_Q2","ARP","ア","0",4.8
 "2026-12-01 15:56:31","user02","QUIZ_Q2","B-treeインデックス","エ","0",15.1
 "2026-12-01 15:56:41","user01","QUIZ_Q2","INSERT文","ウ","0",23.3
+"2026-12-01 15:56:46","user02","QUIZ_Q2","ROM","エ","1",8.4
