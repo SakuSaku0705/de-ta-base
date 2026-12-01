@@ -299,3 +299,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:36:16","user02","TERM_STUDY","IDE","view_baseline","-",18.2
 "2026-12-01 15:36:21","user03","TERM_STUDY","MIMD","view_proposed","-",24.9
 "2026-12-01 15:36:29","user02","TERM_STUDY","LAN","view_baseline","-",10.6
+"2026-12-01 15:36:38","user01","TERM_STUDY","ARP","view_proposed","-",50.0
