@@ -318,3 +318,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:39:22","user01","TERM_STUDY","BCP","view_proposed","-",49.7
 "2026-12-01 15:39:29","user02","TERM_STUDY","INSERT文","view_baseline","-",4.6
 "2026-12-01 15:39:44","user02","TERM_STUDY","OLTP","view_baseline","-",13.6
+"2026-12-01 15:39:57","user02","TERM_STUDY","ARP","view_baseline","-",10.9
