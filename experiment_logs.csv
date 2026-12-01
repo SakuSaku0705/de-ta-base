@@ -325,3 +325,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:40:24","user01","TERM_STUDY","OC曲線","view_proposed","-",20.9
 "2026-12-01 15:40:26","user02","TERM_STUDY","DHCP","view_baseline","-",15.3
 "2026-12-01 15:40:34","user02","TERM_STUDY","DNS","view_baseline","-",6.7
+"2026-12-01 15:40:49","user02","TERM_STUDY","NAT","view_baseline","-",12.7
