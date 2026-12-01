@@ -295,3 +295,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:35:31","user02","TERM_STUDY","FIFO","view_baseline","-",9.4
 "2026-12-01 15:35:46","user01","TERM_STUDY","ACID特性","view_proposed","-",55.8
 "2026-12-01 15:35:54","user03","TERM_STUDY","CISC","view_proposed","-",32.5
+"2026-12-01 15:35:56","user02","TERM_STUDY","GPL","view_baseline","-",23.7
