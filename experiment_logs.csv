@@ -429,3 +429,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:55:27","user02","QUIZ_Q1","IPsec","イ","1",16.4
 "2026-12-01 15:55:34","user02","QUIZ_Q1","CAPTCHA","ア","1",3.4
 "2026-12-01 15:55:38","user01","QUIZ_Q2","DDL","ア","0",8.8
+"2026-12-01 15:55:41","user02","QUIZ_Q1","E-R図","ウ","1",3.7
