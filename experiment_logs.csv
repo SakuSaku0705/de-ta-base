@@ -305,3 +305,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:37:31","user01","TERM_STUDY","AES","view_proposed","-",52.1
 "2026-12-01 15:37:40","user03","TERM_STUDY","USB","view_proposed","-",41.1
 "2026-12-01 15:37:51","user03","TERM_STUDY","API","view_proposed","-",9.6
+"2026-12-01 15:37:57","user02","TERM_STUDY","ACID特性","view_baseline","-",27.7
