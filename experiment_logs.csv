@@ -337,3 +337,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:41:47","user02","TERM_STUDY","データリンク層","view_baseline","-",6.8
 "2026-12-01 15:41:52","user03","TERM_STUDY","LAN","view_proposed","-",17.3
 "2026-12-01 15:41:58","user01","TERM_STUDY","GUI","view_proposed","-",45.7
+"2026-12-01 15:42:07","user02","TERM_STUDY","ネットワーク層","view_baseline","-",7.7
