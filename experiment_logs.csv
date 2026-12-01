@@ -425,3 +425,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:54:53","user01","QUIZ_Q1","DMZ","ウ","1",9.8
 "2026-12-01 15:54:55","user02","QUIZ_Q1","PDPC","ウ","1",29.3
 "2026-12-01 15:55:07","user02","QUIZ_Q1","FLOPS","イ","1",8.8
+"2026-12-01 15:55:18","user01","QUIZ_Q1","B-treeインデックス","ウ","0",10.0
