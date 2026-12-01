@@ -485,3 +485,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-02 00:12:06","test01","QUIZ_Q1","CISC","エ","1",9.6
 "2026-12-02 00:12:24","test01","QUIZ_Q1","セション層","エ","0",7.2
 "2026-12-02 00:12:36","test01","QUIZ_Q1","GRANT文","ア","0",3.6
+"2026-12-02 00:12:46","test01","QUIZ_Q1","SSID","ウ","1",3.2
