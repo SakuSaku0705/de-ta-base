@@ -361,3 +361,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:44:22","user02","TERM_STUDY","DFD","view_baseline","-",13.2
 "2026-12-01 15:44:30","user02","TERM_STUDY","E-R図","view_baseline","-",7.1
 "2026-12-01 15:44:38","user02","TERM_STUDY","GUI","view_baseline","-",5.8
+"2026-12-01 15:44:40","user03","TERM_STUDY","INSERT文","view_proposed","-",20.7
