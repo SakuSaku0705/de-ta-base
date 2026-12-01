@@ -444,3 +444,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:57:56","user02","QUIZ_Q1","CA","ア","0",23.0
 "2026-12-01 15:58:07","user02","QUIZ_Q1","IPS","ウ","0",7.4
 "2026-12-01 15:58:20","user01","QUIZ_Q1","USB","ア","1",20.7
+"2026-12-01 15:58:27","user02","QUIZ_Q1","IPsec","ア","0",14.8
