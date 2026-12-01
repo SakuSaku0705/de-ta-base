@@ -419,3 +419,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:53:56","user01","QUIZ_Q1","IPsec","ウ","0",59.9
 "2026-12-01 15:54:01","user02","QUIZ_Q1","セション層","ウ","1",27.2
 "2026-12-01 15:54:12","user01","QUIZ_Q1","CGI","イ","1",11.6
+"2026-12-01 15:54:14","user02","QUIZ_Q1","MIPS","イ","0",9.7
