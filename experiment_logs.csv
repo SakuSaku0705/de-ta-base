@@ -402,3 +402,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:49:58","user01","QUIZ_Q2","FLOPS","ア","0",13.9
 "2026-12-01 15:50:07","user02","QUIZ_Q1","OC曲線","イ","1",12.3
 "2026-12-01 15:50:18","user02","QUIZ_Q1","E-R図","ウ","1",6.9
+"2026-12-01 15:50:26","user03","QUIZ_Q1","DMZ","ウ","1",28.9
