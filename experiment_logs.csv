@@ -412,3 +412,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:51:29","user02","QUIZ_Q2","IDE","ウ","1",13.4
 "2026-12-01 15:52:07","user02","QUIZ_Q1","DHCP","ア","1",33.9
 "2026-12-01 15:52:14","user03","QUIZ_Q1","PDPC","ウ","1",41.3
+"2026-12-01 15:52:28","user01","QUIZ_Q2","DBMS","ウ","0",55.7
