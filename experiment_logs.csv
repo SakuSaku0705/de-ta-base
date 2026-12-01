@@ -479,3 +479,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 23:54:45","test01","TERM_STUDY","CISC","view_proposed","-",9.8
 "2026-12-01 23:55:01","test01","TERM_STUDY","FLOPS","view_proposed","-",14.0
 "2026-12-01 23:55:11","test01","TERM_STUDY","ACID特性","view_proposed","-",7.5
+"2026-12-01 23:55:22","test01","TERM_STUDY","B-treeインデックス","view_proposed","-",8.9
