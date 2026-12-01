@@ -461,3 +461,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 18:56:34","user03","TERM_STUDY","BLE","view_proposed","-",7.6
 "2026-12-01 18:56:42","user03","TERM_STUDY","BLE","view_proposed","-",3.8
 "2026-12-01 18:57:07","user03","TERM_STUDY","ARP","view_proposed","-",23.1
+"2026-12-01 18:57:19","user03","TERM_STUDY","BCP","view_proposed","-",10.5
