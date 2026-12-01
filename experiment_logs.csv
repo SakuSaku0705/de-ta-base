@@ -339,3 +339,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:41:58","user01","TERM_STUDY","GUI","view_proposed","-",45.7
 "2026-12-01 15:42:07","user02","TERM_STUDY","ネットワーク層","view_baseline","-",7.7
 "2026-12-01 15:42:20","user02","TERM_STUDY","AES","view_baseline","-",11.1
+"2026-12-01 15:42:29","user02","TERM_STUDY","CA","view_baseline","-",7.0
