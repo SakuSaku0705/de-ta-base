@@ -278,3 +278,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:29:14","user03","LOGOUT","-","end_proposed","-",0
 "2026-12-01 15:29:40","user01","LOGIN","-","start_proposed","-",0
 "2026-12-01 15:29:55","user02","LOGIN","-","start_baseline","-",0
+"2026-12-01 15:32:33","user03","TERM_STUDY","BLE","view_proposed","-",156.6
