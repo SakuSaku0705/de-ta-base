@@ -375,3 +375,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:45:36","user03","TERM_STUDY","DMZ","view_proposed","-",6.5
 "2026-12-01 15:45:43","user03","TERM_STUDY","IDS","view_proposed","-",5.0
 "2026-12-01 15:45:45","user01","TERM_STUDY","DMZ","view_proposed","-",65.9
+"2026-12-01 15:45:50","user02","TERM_STUDY","PDPC","view_baseline","-",14.1
