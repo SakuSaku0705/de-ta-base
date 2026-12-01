@@ -347,3 +347,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:42:58","user02","TERM_STUDY","IDS","view_baseline","-",7.2
 "2026-12-01 15:43:03","user01","TERM_STUDY","HIPO","view_proposed","-",63.8
 "2026-12-01 15:43:11","user02","TERM_STUDY","IPS","view_baseline","-",11.8
+"2026-12-01 15:43:15","user03","TERM_STUDY","B-treeインデックス","view_proposed","-",30.6
