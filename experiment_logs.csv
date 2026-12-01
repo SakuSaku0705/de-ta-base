@@ -433,3 +433,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:55:58","user01","QUIZ_Q2","DML","ア","1",5.4
 "2026-12-01 15:56:05","user02","QUIZ_Q2","GPL","ア","1",21.1
 "2026-12-01 15:56:07","user01","QUIZ_Q1","OLTP","ア","0",3.5
+"2026-12-01 15:56:13","user02","QUIZ_Q2","ARP","ア","0",4.8
