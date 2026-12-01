@@ -422,3 +422,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:54:14","user02","QUIZ_Q1","MIPS","イ","0",9.7
 "2026-12-01 15:54:22","user02","QUIZ_Q2","INSERT文","ア","1",3.8
 "2026-12-01 15:54:39","user01","QUIZ_Q1","UML","ウ","1",16.6
+"2026-12-01 15:54:53","user01","QUIZ_Q1","DMZ","ウ","1",9.8
