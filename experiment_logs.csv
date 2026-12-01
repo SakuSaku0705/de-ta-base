@@ -439,3 +439,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:56:46","user02","QUIZ_Q2","ROM","エ","1",8.4
 "2026-12-01 15:57:02","user01","QUIZ_Q1","GRANT文","エ","0",12.2
 "2026-12-01 15:57:04","user02","QUIZ_Q1","WAF","ア","1",14.5
+"2026-12-01 15:57:21","user02","QUIZ_Q1","トランスポート層","ウ","0",13.5
