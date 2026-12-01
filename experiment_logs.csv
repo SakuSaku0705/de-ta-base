@@ -451,3 +451,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:59:11","user01","QUIZ_Q2","ROM","ア","0",5.6
 "2026-12-01 16:33:45","test01","LOGIN","-","start_proposed","-",0
 "2026-12-01 16:33:58","test01","TERM_STUDY","BLE","view_proposed","-",11.1
+"2026-12-01 16:34:10","test01","TERM_STUDY","IrDA","view_proposed","-",9.9
