@@ -313,3 +313,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:38:31","user03","TERM_STUDY","Apacheライセンス","view_proposed","-",22.3
 "2026-12-01 15:38:45","user02","TERM_STUDY","DDL","view_baseline","-",19.4
 "2026-12-01 15:38:53","user03","TERM_STUDY","DBMS","view_proposed","-",20.8
+"2026-12-01 15:39:08","user02","TERM_STUDY","DML","view_baseline","-",21.5
