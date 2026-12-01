@@ -272,3 +272,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 14:53:16","test01","TERM_STUDY","BLE","view_proposed","-",7.5
 "2026-12-01 14:56:57","test01","LOGOUT","-","end_proposed","-",0
 "2026-12-01 14:57:04","test01","LOGIN","-","start_proposed","-",0
+"2026-12-01 15:07:31","test01","TERM_STUDY","BLE","view_proposed","-",323.4
