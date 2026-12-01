@@ -368,3 +368,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:45:08","user02","TERM_STUDY","UML","view_baseline","-",5.5
 "2026-12-01 15:45:13","user03","TERM_STUDY","AES","view_proposed","-",15.4
 "2026-12-01 15:45:17","user02","TERM_STUDY","BCP","view_baseline","-",7.4
+"2026-12-01 15:45:21","user03","TERM_STUDY","CA","view_proposed","-",6.5
