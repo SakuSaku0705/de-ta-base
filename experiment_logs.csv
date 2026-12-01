@@ -327,3 +327,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:40:34","user02","TERM_STUDY","DNS","view_baseline","-",6.7
 "2026-12-01 15:40:49","user02","TERM_STUDY","NAT","view_baseline","-",12.7
 "2026-12-01 15:40:52","user01","TERM_STUDY","PDPC","view_proposed","-",26.5
+"2026-12-01 15:40:56","user01","TERM_STUDY","DFD","view_proposed","-",2.3
