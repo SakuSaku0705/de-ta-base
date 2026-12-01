@@ -422,24 +422,25 @@ if st.session_state["exp_phase"] == "ready":
     * ボタンの連打や、ブラウザの「戻る」「再読み込み（リロード）」は押さないでください。
     * 準備ができたら、下のボタンを押してタイマーをスタートしてください。
     """)
-    if st.button("🚀 評価テストをスタートする（15分間の用語学習を開始）", type="primary"):
+    if st.button("🚀 評価テストをスタートする（用語選択画面へ進む）", type="primary"):
         st.session_state["exp_phase"] = "study"
-        st.session_state["exp_start_time"] = time.time()
+        st.session_state["exp_start_time"] = None
         st.session_state["active_term"] = None
-        append_log_to_github(now_jst_str(), st.session_state["user_id"], "EXP_START", "-", f"start_study_{st.session_state.get('exp_condition')}", "-", 0)
+        append_log_to_github(now_jst_str(), st.session_state["user_id"], "EXP_START", "-", f"enter_study_{st.session_state.get('exp_condition')}", "-", 0)
         st.rerun()
     st.stop()
 
-# 経過時間に基づくフェーズ判定
-elapsed_total = time.time() - (st.session_state["exp_start_time"] or time.time())
+# 経過時間に基づくフェーズ判定（最初の1用語目を表示してから計測開始）
+exp_started = (st.session_state.get("exp_start_time") is not None)
+elapsed_total = (time.time() - st.session_state["exp_start_time"]) if exp_started else 0.0
 
-if st.session_state["exp_phase"] == "study" and elapsed_total >= STUDY_SEC:
+if st.session_state["exp_phase"] == "study" and exp_started and elapsed_total >= STUDY_SEC:
     flush_term_duration()
     st.session_state["exp_phase"] = "quiz"
     append_log_to_github(now_jst_str(), st.session_state["user_id"], "PHASE_CHANGE", "-", "auto_to_quiz_15m", "-", 0)
     st.rerun()
 
-if st.session_state["exp_phase"] == "quiz" and elapsed_total >= TOTAL_SEC:
+if st.session_state["exp_phase"] == "quiz" and exp_started and elapsed_total >= TOTAL_SEC:
     st.session_state["exp_phase"] = "finished"
     append_log_to_github(now_jst_str(), st.session_state["user_id"], "EXP_FINISH", "-", "auto_finish_25m", "-", 0)
     st.rerun()
@@ -479,8 +480,21 @@ if mode != "💡 用語学習":
 st.sidebar.divider()
 
 def _render_sidebar_timer():
-    now_el = time.time() - (st.session_state["exp_start_time"] or time.time())
+    start_ts = st.session_state.get("exp_start_time")
     if st.session_state["exp_phase"] == "study":
+        if start_ts is None:
+            st.markdown(
+                """
+                <div style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:8px; padding:10px; text-align:center; margin-bottom:8px;">
+                    <div style="font-size:12px; font-weight:bold; color:#495057;">⏱️ 前半：用語学習（待機中）</div>
+                    <div style="font-size:32px; font-weight:800; color:#6c757d; letter-spacing:2px; line-height:1.2;">15:00</div>
+                    <div style="font-size:11px; color:#008000; font-weight:bold;">最初の用語を表示すると開始します</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+            return
+        now_el = time.time() - start_ts
         rem = max(0, int(STUDY_SEC - now_el))
         m, s = divmod(rem, 60)
         color = "#008000" if rem > 60 else "#d93025"
@@ -584,6 +598,13 @@ if mode == "💡 用語学習":
             st.stop()
 
     if selected_term:
+        if st.session_state.get("exp_phase") == "study" and st.session_state.get("exp_start_time") is None and selected_term:
+            st.session_state["exp_start_time"] = time.time()
+            st.session_state["active_term"] = selected_term
+            st.session_state["term_start_time"] = time.time()
+            append_log_to_github(now_jst_str(), st.session_state["user_id"], "TIMER_START", selected_term, "first_term_displayed", "-", 0)
+            st.rerun()
+
         if st.session_state["active_term"] != selected_term:
             flush_term_duration()
             st.session_state["active_term"] = selected_term
