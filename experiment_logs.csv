@@ -372,3 +372,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:45:27","user02","TERM_STUDY","BI","view_baseline","-",8.2
 "2026-12-01 15:45:28","user03","TERM_STUDY","CAPTCHA","view_proposed","-",5.1
 "2026-12-01 15:45:35","user02","TERM_STUDY","OC曲線","view_baseline","-",6.6
+"2026-12-01 15:45:36","user03","TERM_STUDY","DMZ","view_proposed","-",6.5
