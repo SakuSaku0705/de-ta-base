@@ -291,3 +291,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:34:49","user01","TERM_STUDY","API","view_proposed","-",90.1
 "2026-12-01 15:35:00","user02","TERM_STUDY","DBMS","view_baseline","-",20.9
 "2026-12-01 15:35:15","user03","TERM_STUDY","IrDA","view_proposed","-",49.8
+"2026-12-01 15:35:20","user03","TERM_STUDY","FLOPS","view_proposed","-",3.7
