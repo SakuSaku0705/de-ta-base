@@ -824,8 +824,10 @@ elif mode == "📝 問題演習":
                             st.error(f"不正解です。（正解: {correct2} / 解答時間: {st.session_state.get('last_resp_sec')}秒）")
 
                         if is_proposed:
-                            with st.expander("💡 解説を確認する", expanded=True):
+                            with st.expander("💡 初学者向け分かりやすい解説", expanded=True):
                                 st.write(q_data["q2_exp_beginner_final"])
+                            with st.expander("🔬 理系・技術的詳細解説", expanded=True):
+                                st.write(q_data["q2_exp_advanced_final"])
 
                         if st.button("➡️ 次の問題へ進む", type="primary", key=f"next_q2_{idx}"):
                             st.session_state["quiz_index"] += 1
