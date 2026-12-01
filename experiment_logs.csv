@@ -333,3 +333,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:41:17","user02","TERM_STUDY","RADIUS","view_baseline","-",27.0
 "2026-12-01 15:41:29","user02","TERM_STUDY","SSID","view_baseline","-",10.0
 "2026-12-01 15:41:33","user03","TERM_STUDY","IDE","view_proposed","-",25.4
+"2026-12-01 15:41:39","user02","TERM_STUDY","セション層","view_baseline","-",8.6
