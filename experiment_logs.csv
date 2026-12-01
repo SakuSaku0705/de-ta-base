@@ -486,3 +486,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-02 00:12:53,test01,QUIZ_Q2,DLL,ア,0,2.3
 2026-12-02 00:15:38,test01,QUIZ_Q1,E-R図,ウ,1,3.6
 "2026-12-02 00:18:13","test01","QUIZ_Q1","DHCP","イ","0",3.7
+"2026-12-02 00:18:27","test01","QUIZ_Q1","BI","エ","1",3.0
