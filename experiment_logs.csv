@@ -310,3 +310,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:38:07","user03","TERM_STUDY","Administrator","view_proposed","-",14.6
 "2026-12-01 15:38:11","user02","TERM_STUDY","ACID特性","view_baseline","-",8.4
 "2026-12-01 15:38:24","user02","TERM_STUDY","B-treeインデックス","view_baseline","-",11.5
+"2026-12-01 15:38:31","user03","TERM_STUDY","Apacheライセンス","view_proposed","-",22.3
