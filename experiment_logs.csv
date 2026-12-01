@@ -307,3 +307,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-01 15:37:51","user03","TERM_STUDY","API","view_proposed","-",9.6
 "2026-12-01 15:37:57","user02","TERM_STUDY","ACID特性","view_baseline","-",27.7
 "2026-12-01 15:38:01","user02","TERM_STUDY","BLE","view_baseline","-",2.8
+"2026-12-01 15:38:07","user03","TERM_STUDY","Administrator","view_proposed","-",14.6
