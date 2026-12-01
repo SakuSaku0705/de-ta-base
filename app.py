@@ -438,12 +438,18 @@ if mode == "💡 用語学習":
 
         cat_display_map = {f"🚩 {c}": c for c in sorted_cats}
 
-        selected_label = st.sidebar.selectbox("📂 重点7分野を選択", list(cat_display_map.keys()))
+        selected_label = st.sidebar.selectbox("📂 重点7分野を選択", ["-- 分野を選択してください --"] + list(cat_display_map.keys()))
+        if selected_label == "-- 分野を選択してください --":
+            st.info("👈 左のメニューから「重点7分野」と「用語」を選択すると、学習画面と滞在時間の計測が開始されます。")
+            st.stop()
         selected_cat = cat_display_map[selected_label]
 
         cur.execute("SELECT term_name FROM terms WHERE sub_category = ? ORDER BY term_name;", (selected_cat,))
         terms = [row["term_name"] for row in cur.fetchall() if row["term_name"].strip() in EXP_105_SET]
-        selected_term = st.sidebar.selectbox(f"🔍 用語を選択（全{len(terms)}語）", terms)
+        selected_term = st.sidebar.selectbox(f"🔍 用語を選択（全{len(terms)}語）", ["-- 用語を選択してください --"] + list(terms))
+        if selected_term == "-- 用語を選択してください --":
+            st.info("👈 左のメニューから学習したい「用語」を選択すると、解説と滞在時間の計測が開始されます。")
+            st.stop()
 
     if selected_term:
         if st.session_state["active_term"] != selected_term:
@@ -483,7 +489,7 @@ if mode == "💡 用語学習":
                     "📖 試験対策（着眼点とキーワード）",
                     "💡 直感理解（日常の比喩）",
                     "🌍 実社会での活用例"
-                ])
+                ], key=f"detail_tabs_{selected_term}")
 
                 with t_exam:
                     st.subheader("🎯 試験の決め手 ＆ 動作ロジック")
