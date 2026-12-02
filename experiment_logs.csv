@@ -597,3 +597,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-02 10:33:06","user04","QUIZ_Q1","CA","エ","1",13.1
 "2026-12-02 10:33:33","user04","QUIZ_Q1","GPL","エ","0",22.8
 "2026-12-02 10:33:59","user04","QUIZ_Q1","DMZ","ウ","1",18.1
+"2026-12-02 10:34:15","user04","QUIZ_Q1","HIPO","ア","1",12.3
