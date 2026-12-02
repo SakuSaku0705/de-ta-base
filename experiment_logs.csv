@@ -592,3 +592,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-02 10:31:14","user04","QUIZ_Q1","ACID特性","エ","1",19.9
 "2026-12-02 10:31:37","user04","QUIZ_Q2","CGI","ア","0",18.9
 "2026-12-02 10:32:01","user04","QUIZ_Q1","AES","ア","1",16.2
+"2026-12-02 10:32:29","user04","QUIZ_Q1","MIMD","ウ","1",24.0
