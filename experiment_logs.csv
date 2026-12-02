@@ -583,3 +583,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-02 10:27:56","user04","TERM_STUDY","DDL","view_baseline","-",5.1
 "2026-12-02 10:28:30","user04","QUIZ_Q1","IPsec","エ","0",48.9
 "2026-12-02 10:28:49","user04","QUIZ_Q1","DMZ","エ","0",9.9
+"2026-12-02 10:29:16","user04","QUIZ_Q1","ネットワーク層","ウ","0",22.3
