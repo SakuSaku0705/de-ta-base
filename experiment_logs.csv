@@ -517,3 +517,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-02 10:09:19","user04","TERM_STUDY","FIFO","view_baseline","-",3.9
 "2026-12-02 10:09:27","user04","TERM_STUDY","GPL","view_baseline","-",5.8
 "2026-12-02 10:09:35","user04","TERM_STUDY","IDE","view_baseline","-",6.3
+"2026-12-02 10:09:47","user04","TERM_STUDY","LAN","view_baseline","-",10.4
