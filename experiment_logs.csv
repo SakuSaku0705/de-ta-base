@@ -535,3 +535,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-02 10:12:11","user04","TERM_STUDY","SSID","view_baseline","-",11.1
 "2026-12-02 10:12:31","user04","TERM_STUDY","セション層","view_baseline","-",17.3
 "2026-12-02 10:12:39","user04","TERM_STUDY","データリンク層","view_baseline","-",6.3
+"2026-12-02 10:12:48","user04","TERM_STUDY","トランスポート層","view_baseline","-",7.0
