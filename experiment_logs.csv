@@ -594,3 +594,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-02 10:32:01","user04","QUIZ_Q1","AES","ア","1",16.2
 "2026-12-02 10:32:29","user04","QUIZ_Q1","MIMD","ウ","1",24.0
 "2026-12-02 10:32:48","user04","QUIZ_Q1","BCP","ア","0",14.9
+"2026-12-02 10:33:06","user04","QUIZ_Q1","CA","エ","1",13.1
