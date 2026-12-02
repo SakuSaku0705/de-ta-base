@@ -408,26 +408,28 @@ if st.session_state["exp_phase"] == "ready":
     st.markdown("""
 ### これから始まる学習の流れ（合計25分間・自動進行）
 1. **前半 15分間：【用語学習】フェーズ**
-   - 左側のメニューから分野と用語を選び、意味や仕組みを学習してください。
+   - 下の「スタート」ボタンを押した瞬間から15分間のタイマーが開始します。
+   - 左側のメニューから分野または検索で用語を選び、意味や仕組みを学習してください。
    - この15分間は**「用語学習モード」のみ**利用できます（「問題演習モード」は見られません）。
    - 1用語ごとの閲覧時間も計測しているため、読み終わったら次の用語へ切り替えてください。
-   - **最初の1用語目の解説を表示した瞬間から15分間のタイマーが動き、15分経過すると自動的に問題演習画面へ切り替わります。**
+   - **15分が経過すると、自動的に問題演習画面へ切り替わります。**
 <br>
 2. **後半 10分間：【問題演習】フェーズ**
    - 15分経過後、自動的に4択の問題演習画面に切り替わります。
-   - この10分間は**「問題演習モード」のみ**利用できます（用語学習モードは見られません）。
-   - **さらに10分（合計25分）が経過すると、自動的に終了画面へ切り替わります。**
+   - この10分間は**「問題演習モード」のみ**利用できます（用語学習モードへは戻れません）。
+   - **さらに10分（スタートから合計25分）が経過すると、自動的に強制終了して終了画面へ切り替わります。**
 
 ### 実験中の注意事項
+- ログイン時に選択した「被験者ID」および「実験条件」に誤りがないか、画面上部の表示を必ずご確認ください。
 - 実験中はWeb検索・参考書・メモ等の利用は一切お控えください。
 - ボタンの連打や、ブラウザの「戻る」「再読み込み（リロード）」は押さないでください。
-- 準備ができたら、下のボタンを押して用語選択画面へ進んでください。
+- 準備ができたら、下のボタンを押してタイマーをスタートしてください。
     """, unsafe_allow_html=True)
-    if st.button("🚀 評価テストをスタートする（用語選択画面へ進む）", type="primary"):
+    if st.button("🚀 評価テストをスタートする（15分間の用語学習を開始）", type="primary"):
         st.session_state["exp_phase"] = "study"
-        st.session_state["exp_start_time"] = None
+        st.session_state["exp_start_time"] = time.time()
         st.session_state["active_term"] = None
-        append_log_to_github(now_jst_str(), st.session_state["user_id"], "EXP_START", "-", f"enter_study_{st.session_state.get('exp_condition')}", "-", 0)
+        append_log_to_github(now_jst_str(), st.session_state["user_id"], "EXP_START", "-", f"start_study_{st.session_state.get('exp_condition')}", "-", 0)
         st.rerun()
     st.stop()
 
@@ -599,13 +601,6 @@ if mode == "💡 用語学習":
             st.stop()
 
     if selected_term:
-        if st.session_state.get("exp_phase") == "study" and st.session_state.get("exp_start_time") is None and selected_term:
-            st.session_state["exp_start_time"] = time.time()
-            st.session_state["active_term"] = selected_term
-            st.session_state["term_start_time"] = time.time()
-            append_log_to_github(now_jst_str(), st.session_state["user_id"], "TIMER_START", selected_term, "first_term_displayed", "-", 0)
-            st.rerun()
-
         if st.session_state["active_term"] != selected_term:
             flush_term_duration()
             st.session_state["active_term"] = selected_term
