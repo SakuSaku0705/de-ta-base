@@ -587,3 +587,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-02 10:29:35","user04","QUIZ_Q1","E-R図","ウ","1",14.4
 "2026-12-02 10:29:48","user04","QUIZ_Q2","OSI基本参照モデル","イ","0",10.2
 "2026-12-02 10:30:11","user04","QUIZ_Q1","PDPC","ウ","1",17.9
+"2026-12-02 10:30:23","user04","QUIZ_Q1","IDS","イ","0",8.7
