@@ -524,3 +524,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-02 10:10:18","user04","TERM_STUDY","DDL","view_baseline","-",5.2
 "2026-12-02 10:10:36","user04","TERM_STUDY","DML","view_baseline","-",16.2
 "2026-12-02 10:10:42","user04","TERM_STUDY","GRANT文","view_baseline","-",5.1
+"2026-12-02 10:10:47","user04","TERM_STUDY","INSERT文","view_baseline","-",3.2
