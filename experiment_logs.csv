@@ -509,3 +509,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-02 10:07:40","user04","TERM_STUDY","MIPS","view_baseline","-",5.3
 "2026-12-02 10:07:54","user04","TERM_STUDY","ROM","view_baseline","-",11.9
 "2026-12-02 10:08:11","user04","TERM_STUDY","USB","view_baseline","-",15.6
+"2026-12-02 10:08:20","user04","TERM_STUDY","API","view_baseline","-",7.9
