@@ -530,3 +530,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-02 10:11:19","user04","TERM_STUDY","CGI","view_baseline","-",7.9
 "2026-12-02 10:11:34","user04","TERM_STUDY","DHCP","view_baseline","-",13.4
 "2026-12-02 10:11:41","user04","TERM_STUDY","DNS","view_baseline","-",4.9
+"2026-12-02 10:11:47","user04","TERM_STUDY","NAT","view_baseline","-",4.2
