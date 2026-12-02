@@ -606,3 +606,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-02 10:36:17","user04","QUIZ_Q1","データリンク層","ウ","1",6.6
 "2026-12-02 10:36:54","user04","QUIZ_Q2","BI","ア","0",10.8
 "2026-12-02 10:37:07","user04","QUIZ_Q1","SIEM","イ","1",9.0
+"2026-12-02 10:37:14","user04","QUIZ_Q1","CAPTCHA","ア","1",2.8
