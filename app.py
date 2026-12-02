@@ -369,8 +369,8 @@ if not st.session_state["user_id"]:
         st.info("""
         **【評価実験の進行スケジュール（全25分）】**
         - **ログイン後：** 準備・注意事項の確認画面が表示されます
-        - **前半（15分間）：「💡 用語学習」**（自動タイマー計測）
-        - **後半（10分間）：「📝 問題演習」**（15分経過で自動切替）
+        - **タイマー開始：** 最初の1用語目の解説を表示した瞬間から25分間計測
+        - **学習方法：** 「💡 用語学習」と「📝 問題演習」を自由に切り替えて学習可能
         - **25分経過後：** 自動的に終了画面へ切り替わります
         """)
     st.stop()
@@ -380,11 +380,9 @@ cur = conn.cursor()
 is_proposed = (st.session_state.get("exp_condition", "proposed") == "proposed")
 
 # =========================================================
-# 1.5 評価実験フェーズ＆タイマー自動制御
+# 1.5 評価実験フェーズ＆25分タイマー自動制御
 # =========================================================
-STUDY_SEC = 15 * 60   # 前半15分：用語学習
-QUIZ_SEC = 10 * 60    # 後半10分：問題演習
-TOTAL_SEC = STUDY_SEC + QUIZ_SEC
+TOTAL_SEC = 25 * 60   # 学習時間：合計25分（最初の1用語目表示で開始）
 
 if "exp_phase" not in st.session_state:
     st.session_state["exp_phase"] = "ready"
@@ -401,49 +399,41 @@ if st.sidebar.button("ログアウト（緊急中断用）"):
     st.rerun()
 st.sidebar.divider()
 
-# 【準備フェーズ】スタートボタンを押すまで用語もタイマーも動かさない
+# 【準備フェーズ】スタートボタンを押すまで学習画面に進まない
 if st.session_state["exp_phase"] == "ready":
     st.title("📋 評価テスト 準備・注意事項")
     st.info(f"被験者ID：**`{st.session_state['user_id']}`** ｜ 実験条件：**{'提案システム' if is_proposed else '比較用従来型'}**")
     st.markdown("""
-### これから始まる学習の流れ（合計25分間・自動進行）
-1. **前半 15分間：【用語学習】フェーズ**
-   - 下の「スタート」ボタンを押した瞬間から15分間のタイマーが開始します。
-   - 左側のメニューから分野または検索で用語を選び、意味や仕組みを学習してください。
-   - この15分間は**「用語学習モード」のみ**利用できます（「問題演習モード」は見られません）。
-   - 1用語ごとの閲覧時間も計測しているため、読み終わったら次の用語へ切り替えてください。
-   - **15分が経過すると、自動的に問題演習画面へ切り替わります。**
-<br>
-2. **後半 10分間：【問題演習】フェーズ**
-   - 15分経過後、自動的に4択の問題演習画面に切り替わります。
-   - この10分間は**「問題演習モード」のみ**利用できます（用語学習モードへは戻れません）。
-   - **さらに10分（スタートから合計25分）が経過すると、自動的に強制終了して終了画面へ切り替わります。**
+### これから始まる学習の流れ（合計25分間）
+1. **タイマーの開始タイミング（25分間）**
+   - 下の「スタート」ボタンを押すと学習画面へ移動します。
+   - **左メニューから最初の1用語目を選び、解説が表示された瞬間**から25分間のカウントダウンが始まります。
+2. **学習の進め方（モード自由切替）**
+   - 25分間は、左メニューの**「💡 用語学習」**と**「📝 問題演習」**を自由に切り替えて学習できます（目安：用語学習15分＋問題演習10分）。
+   - 用語学習では1用語ごとの閲覧時間も計測しているため、読み終わったら次の用語へ切り替えてください。
+3. **終了タイミング**
+   - **タイマー開始から25分が経過すると、自動的に終了画面へ切り替わります。**
 
 ### 実験中の注意事項
 - ログイン時に選択した「被験者ID」および「実験条件」に誤りがないか、画面上部の表示を必ずご確認ください。
 - 実験中はWeb検索・参考書・メモ等の利用は一切お控えください。
 - ボタンの連打や、ブラウザの「戻る」「再読み込み（リロード）」は押さないでください。
-- 準備ができたら、下のボタンを押してタイマーをスタートしてください。
+- 準備ができたら、下のボタンを押して学習画面へ進んでください。
     """, unsafe_allow_html=True)
-    if st.button("🚀 評価テストをスタートする（15分間の用語学習を開始）", type="primary"):
-        st.session_state["exp_phase"] = "study"
-        st.session_state["exp_start_time"] = time.time()
+    if st.button("🚀 評価テストをスタートする（学習画面へ進む）", type="primary"):
+        st.session_state["exp_phase"] = "active"
+        st.session_state["exp_start_time"] = None
         st.session_state["active_term"] = None
-        append_log_to_github(now_jst_str(), st.session_state["user_id"], "EXP_START", "-", f"start_study_{st.session_state.get('exp_condition')}", "-", 0)
+        append_log_to_github(now_jst_str(), st.session_state["user_id"], "EXP_START", "-", f"enter_learning_{st.session_state.get('exp_condition')}", "-", 0)
         st.rerun()
     st.stop()
 
-# 経過時間に基づくフェーズ判定（最初の1用語目を表示してから計測開始）
+# 経過時間に基づく終了判定（最初の1用語目を表示してから計測開始）
 exp_started = (st.session_state.get("exp_start_time") is not None)
 elapsed_total = (time.time() - st.session_state["exp_start_time"]) if exp_started else 0.0
 
-if st.session_state["exp_phase"] == "study" and exp_started and elapsed_total >= STUDY_SEC:
+if st.session_state["exp_phase"] == "active" and exp_started and elapsed_total >= TOTAL_SEC:
     flush_term_duration()
-    st.session_state["exp_phase"] = "quiz"
-    append_log_to_github(now_jst_str(), st.session_state["user_id"], "PHASE_CHANGE", "-", "auto_to_quiz_15m", "-", 0)
-    st.rerun()
-
-if st.session_state["exp_phase"] == "quiz" and exp_started and elapsed_total >= TOTAL_SEC:
     st.session_state["exp_phase"] = "finished"
     append_log_to_github(now_jst_str(), st.session_state["user_id"], "EXP_FINISH", "-", "auto_finish_25m", "-", 0)
     st.rerun()
@@ -465,17 +455,10 @@ if st.session_state["exp_phase"] == "finished":
         st.rerun()
     st.stop()
 
-
-
 # =========================================================
-# 2. サイドバー（フェーズごとに操作可能モードをロック）
+# 2. サイドバー（用語学習・問題演習を自由に選択可能）
 # =========================================================
-if st.session_state["exp_phase"] == "study":
-    mode = st.sidebar.radio("📚 現在のモード（前半15分間固定）", ["💡 用語学習"], disabled=True)
-    st.sidebar.caption("🔒 「📝 問題演習」は15分経過後に自動で解放されます。")
-else:
-    mode = st.sidebar.radio("📚 現在のモード（後半10分間固定）", ["📝 問題演習"], disabled=True)
-    st.sidebar.caption("🔒 「💡 用語学習」は終了しました。")
+mode = st.sidebar.radio("📚 モードを選択", ["💡 用語学習", "📝 問題演習"])
 
 if mode != "💡 用語学習":
     flush_term_duration()
@@ -484,57 +467,38 @@ st.sidebar.divider()
 
 def _render_sidebar_timer():
     start_ts = st.session_state.get("exp_start_time")
-    if st.session_state["exp_phase"] == "study":
-        if start_ts is None:
-            st.markdown(
-                """
-                <div style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:8px; padding:10px; text-align:center; margin-bottom:8px;">
-                    <div style="font-size:12px; font-weight:bold; color:#495057;">⏱️ 前半：用語学習（待機中）</div>
-                    <div style="font-size:32px; font-weight:800; color:#6c757d; letter-spacing:2px; line-height:1.2;">15:00</div>
-                    <div style="font-size:11px; color:#008000; font-weight:bold;">最初の用語を表示すると開始します</div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-            return
-        now_el = time.time() - start_ts
-        rem = max(0, int(STUDY_SEC - now_el))
-        m, s = divmod(rem, 60)
-        color = "#008000" if rem > 60 else "#d93025"
+    if start_ts is None:
         st.markdown(
-            f"""
+            """
             <div style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:8px; padding:10px; text-align:center; margin-bottom:8px;">
-                <div style="font-size:12px; font-weight:bold; color:#495057;">⏱️ 前半：用語学習 残り時間</div>
-                <div style="font-size:32px; font-weight:800; color:{color}; letter-spacing:2px; line-height:1.2;">{m:02d}:{s:02d}</div>
-                <div style="font-size:11px; color:#6c757d;">終了後、自動で問題演習へ切替</div>
+                <div style="font-size:12px; font-weight:bold; color:#495057;">⏱️ 学習時間（開始待機中）</div>
+                <div style="font-size:32px; font-weight:800; color:#6c757d; letter-spacing:2px; line-height:1.2;">25:00</div>
+                <div style="font-size:11px; color:#008000; font-weight:bold;">最初の用語を表示すると開始します</div>
             </div>
             """,
             unsafe_allow_html=True,
         )
-        if now_el >= STUDY_SEC:
-            try:
-                st.rerun(scope="app")
-            except TypeError:
-                st.rerun()
-    elif st.session_state["exp_phase"] == "quiz":
-        rem = max(0, int(TOTAL_SEC - now_el))
-        m, s = divmod(rem, 60)
-        color = "#008000" if rem > 60 else "#d93025"
-        st.markdown(
-            f"""
-            <div style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:8px; padding:10px; text-align:center; margin-bottom:8px;">
-                <div style="font-size:12px; font-weight:bold; color:#495057;">⏱️ 後半：問題演習 残り時間</div>
-                <div style="font-size:32px; font-weight:800; color:{color}; letter-spacing:2px; line-height:1.2;">{m:02d}:{s:02d}</div>
-                <div style="font-size:11px; color:#6c757d;">終了後、自動で学習終了画面へ</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-        if now_el >= TOTAL_SEC:
-            try:
-                st.rerun(scope="app")
-            except TypeError:
-                st.rerun()
+        return
+
+    now_el = time.time() - start_ts
+    rem = max(0, int(TOTAL_SEC - now_el))
+    m, s = divmod(rem, 60)
+    color = "#008000" if rem > 60 else "#d93025"
+    st.markdown(
+        f"""
+        <div style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:8px; padding:10px; text-align:center; margin-bottom:8px;">
+            <div style="font-size:12px; font-weight:bold; color:#495057;">⏱️ 学習 残り時間（全25分）</div>
+            <div style="font-size:32px; font-weight:800; color:{color}; letter-spacing:2px; line-height:1.2;">{m:02d}:{s:02d}</div>
+            <div style="font-size:11px; color:#6c757d;">終了後、自動で終了画面へ切り替わります</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    if now_el >= TOTAL_SEC:
+        try:
+            st.rerun(scope="app")
+        except TypeError:
+            st.rerun()
 
 with st.sidebar:
     if hasattr(st, "fragment"):
@@ -601,6 +565,13 @@ if mode == "💡 用語学習":
             st.stop()
 
     if selected_term:
+        if st.session_state.get("exp_phase") == "active" and st.session_state.get("exp_start_time") is None:
+            st.session_state["exp_start_time"] = time.time()
+            st.session_state["active_term"] = selected_term
+            st.session_state["term_start_time"] = time.time()
+            append_log_to_github(now_jst_str(), st.session_state["user_id"], "TIMER_START", selected_term, "first_term_displayed_25m", "-", 0)
+            st.rerun()
+
         if st.session_state["active_term"] != selected_term:
             flush_term_duration()
             st.session_state["active_term"] = selected_term
