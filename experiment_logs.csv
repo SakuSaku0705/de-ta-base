@@ -579,3 +579,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-02 10:20:50","user04","PHASE_CHANGE","-","auto_to_quiz_15m","-",0
 "2026-12-02 10:27:22","user04","LOGIN","-","login_baseline","-",0
 "2026-12-02 10:27:28","user04","EXP_START","-","enter_learning_baseline","-",0
+"2026-12-02 10:27:50","user04","TIMER_START","DDL","first_term_displayed_25m","-",0
