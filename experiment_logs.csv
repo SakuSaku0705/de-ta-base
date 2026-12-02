@@ -600,3 +600,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-02 10:34:15","user04","QUIZ_Q1","HIPO","ア","1",12.3
 "2026-12-02 10:34:41","user04","QUIZ_Q1","データリンク層","ウ","1",18.1
 "2026-12-02 10:35:05","user04","QUIZ_Q2","ネットワーク層","ア","1",19.4
+"2026-12-02 10:35:25","user04","QUIZ_Q1","GRANT文","ウ","1",16.0
