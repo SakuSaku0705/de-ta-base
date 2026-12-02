@@ -547,3 +547,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-02 10:13:57","user04","TERM_STUDY","PKI","view_baseline","-",15.4
 "2026-12-02 10:14:05","user04","TERM_STUDY","SIEM","view_baseline","-",7.0
 "2026-12-02 10:14:14","user04","TERM_STUDY","WAF","view_baseline","-",6.6
+"2026-12-02 10:14:21","user04","TERM_STUDY","DFD","view_baseline","-",5.4
