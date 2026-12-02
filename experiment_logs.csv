@@ -500,3 +500,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-02 09:43:56","test01","LOGIN","-","login_proposed","-",0
 "2026-12-02 10:03:58","test01","LOGIN","-","login_baseline","-",0
 "2026-12-02 10:05:21","user04","LOGIN","-","login_baseline","-",0
+"2026-12-02 10:05:47","user04","EXP_START","-","start_study_baseline","-",0
