@@ -822,3 +822,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:41:48","えしる","TERM_STUDY","ARP","view_proposed","-",102.5
 "2026-12-03 15:41:56","あおい","TERM_STUDY","WAF","view_proposed","-",46.7
 "2026-12-03 15:42:03","あおい","TERM_STUDY","DFD","view_proposed","-",4.6
+"2026-12-03 15:42:06","さえ","TERM_STUDY","NAT","view_proposed","-",58.7
