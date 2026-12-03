@@ -255,7 +255,8 @@ def flush_term_duration():
 
 
 def assign_random_q_types(cur, term_names):
-    """用語リストの各用語に対して、DBにある有効な問題タイプ(Q1/Q2)からランダムに1つ割り当てる"""
+    """用語リストの各用語に対して、未出題の問題タイプ(Q1/Q2)を優先して割り当てる"""
+    seen = st.session_state.setdefault("seen_questions", set())
     result = []
     for tname in term_names:
         cur.execute(
@@ -270,18 +271,57 @@ def assign_random_q_types(cur, term_names):
             available_types.append("Q1")
         if row["q2_question_text"] and str(row["q2_question_text"]).strip():
             available_types.append("Q2")
-        if available_types:
-            result.append((tname, random.choice(available_types)))
+        unseen_types = [qt for qt in available_types if (tname, qt) not in seen]
+        if unseen_types:
+            chosen_qt = random.choice(unseen_types)
+            result.append((tname, chosen_qt))
+            seen.add((tname, chosen_qt))
     return result
 
 
 def build_weighted_question_set(cur, sel_cat, num_questions):
     """
-    実験対象用語（EXP_105_SET）の中から、本番出題比率または指定分野でランダム抽出し、
-    Q1（適切なもの）とQ2（不適切なもの）をランダムにミックスした [(term_name, q_type), ...] を返す
+    実験対象用語（EXP_105_SET）の中から、既出問題(term_name, q_type)を除外したうえで
+    本番出題比率または指定分野でランダム抽出し、[(term_name, q_type), ...] を返す
     """
-    valid_cond = "((question_text IS NOT NULL AND TRIM(question_text) != '') OR (q2_question_text IS NOT NULL AND TRIM(q2_question_text) != ''))"
-    sampled_terms = []
+    seen = st.session_state.setdefault("seen_questions", set())
+
+    def get_unseen_pool_for_cat(cat_filter, exact=False):
+        if exact:
+            cur.execute(
+                "SELECT term_name, question_text, q2_question_text FROM terms_master WHERE sub_category = ?;",
+                (cat_filter,)
+            )
+        elif cat_filter is not None:
+            cur.execute(
+                "SELECT term_name, question_text, q2_question_text FROM terms_master WHERE sub_category LIKE ?;",
+                (f"%{cat_filter}%",)
+            )
+        else:
+            cur.execute("SELECT term_name, question_text, q2_question_text FROM terms_master;")
+
+        pool = []
+        for r in cur.fetchall():
+            t = r["term_name"].strip()
+            if t not in EXP_105_SET:
+                continue
+            if r["question_text"] and str(r["question_text"]).strip() and (t, "Q1") not in seen:
+                pool.append((t, "Q1"))
+            if r["q2_question_text"] and str(r["q2_question_text"]).strip() and (t, "Q2") not in seen:
+                pool.append((t, "Q2"))
+        return pool
+
+    # 対象範囲の未出題問題が0件になった場合のみ、対象範囲の履歴をリセット
+    check_pool = get_unseen_pool_for_cat(None if sel_cat == "重点7分野" else sel_cat, exact=(sel_cat != "重点7分野"))
+    if not check_pool:
+        if sel_cat == "重点7分野":
+            seen.clear()
+        else:
+            cur.execute("SELECT term_name FROM terms_master WHERE sub_category = ?;", (sel_cat,))
+            cat_terms = {r["term_name"].strip() for r in cur.fetchall()}
+            seen.difference_update({item for item in seen if item[0] in cat_terms})
+
+    sampled_pairs = []
 
     if sel_cat == "重点7分野":
         allocations = {}
@@ -300,32 +340,40 @@ def build_weighted_question_set(cur, sel_cat, num_questions):
         for cat, target_cnt in allocations.items():
             if target_cnt <= 0:
                 continue
-            cur.execute(
-                f"SELECT term_name FROM terms_master WHERE sub_category LIKE ? AND {valid_cond};",
-                (f"%{cat}%",)
-            )
-            rows = [r["term_name"] for r in cur.fetchall() if r["term_name"].strip() in EXP_105_SET]
-            random.shuffle(rows)
-            sampled_terms.extend(rows[:target_cnt])
-
-        if len(sampled_terms) < num_questions:
-            shortage = num_questions - len(sampled_terms)
-            cur.execute(f"SELECT term_name FROM terms_master WHERE {valid_cond};")
-            pool = [r["term_name"] for r in cur.fetchall() if r["term_name"].strip() in EXP_105_SET and r["term_name"] not in sampled_terms]
+            pool = get_unseen_pool_for_cat(cat, exact=False)
             random.shuffle(pool)
-            sampled_terms.extend(pool[:shortage])
+            picked = []
+            used_terms = {p[0] for p in sampled_pairs}
+            for item in pool:
+                if item[0] not in used_terms:
+                    picked.append(item)
+                    used_terms.add(item[0])
+                    if len(picked) == target_cnt:
+                        break
+            if len(picked) < target_cnt:
+                for item in pool:
+                    if item not in picked:
+                        picked.append(item)
+                        if len(picked) == target_cnt:
+                            break
+            sampled_pairs.extend(picked)
 
-        random.shuffle(sampled_terms)
+        if len(sampled_pairs) < num_questions:
+            shortage = num_questions - len(sampled_pairs)
+            all_pool = [p for p in get_unseen_pool_for_cat(None) if p not in sampled_pairs]
+            random.shuffle(all_pool)
+            sampled_pairs.extend(all_pool[:shortage])
+
+        random.shuffle(sampled_pairs)
     else:
-        cur.execute(
-            f"SELECT term_name FROM terms_master WHERE sub_category = ? AND {valid_cond};",
-            (sel_cat,)
-        )
-        rows = [r["term_name"] for r in cur.fetchall() if r["term_name"].strip() in EXP_105_SET]
-        random.shuffle(rows)
-        sampled_terms = rows[:num_questions]
+        pool = get_unseen_pool_for_cat(sel_cat, exact=True)
+        random.shuffle(pool)
+        sampled_pairs = pool[:num_questions]
 
-    return assign_random_q_types(cur, sampled_terms[:num_questions])
+    for item in sampled_pairs[:num_questions]:
+        seen.add(item)
+
+    return sampled_pairs[:num_questions]
 
 
 # =========================================================
@@ -361,6 +409,7 @@ if not st.session_state["user_id"]:
                 st.session_state["exp_phase"] = "ready"
                 st.session_state["exp_start_time"] = None
                 st.session_state["active_term"] = None
+                st.session_state["seen_questions"] = set()
                 append_log_to_github(now_jst_str(), uid, "LOGIN", "-", f"login_{cond_code}", "-", 0)
                 st.rerun()
             else:
@@ -401,26 +450,41 @@ st.sidebar.divider()
 
 # 【準備フェーズ】スタートボタンを押すまで学習画面に進まない
 if st.session_state["exp_phase"] == "ready":
-    st.title("📋 評価テスト 準備・注意事項")
-    st.info(f"被験者ID：**`{st.session_state['user_id']}`** ｜ 実験条件：**{'提案システム' if is_proposed else '比較用従来型'}**")
-    st.markdown("""
-### これから始まる学習の流れ（合計25分間）
-1. **タイマーの開始タイミング（25分間）**
-   - 下の「スタート」ボタンを押すと学習画面へ移動します。
-   - **左メニューから最初の1用語目を選び、解説が表示された瞬間**から25分間のカウントダウンが始まります。
-2. **学習の進め方（モード自由切替）**
-   - 25分間は、左メニューの**「💡 用語学習」**と**「📝 問題演習」**を自由に切り替えて学習できます（目安：用語学習15分＋問題演習10分）。
-   - 用語学習では1用語ごとの閲覧時間も計測しているため、読み終わったら次の用語へ切り替えてください。
-3. **終了タイミング**
-   - **タイマー開始から25分が経過すると、自動的に終了画面へ切り替わります。**
+    st.title("📋 評価実験 事前説明・注意事項")
+    st.info(f"被験者ID：**`{st.session_state['user_id']}`** ｜ 割り当て条件：**{'提案システム' if is_proposed else '比較用従来型'}**")
 
-### 実験中の注意事項
-- ログイン時に選択した「被験者ID」および「実験条件」に誤りがないか、画面上部の表示を必ずご確認ください。
-- 実験中はWeb検索・参考書・メモ等の利用は一切お控えください。
-- ボタンの連打や、ブラウザの「戻る」「再読み込み（リロード）」は押さないでください。
-- 準備ができたら、下のボタンを押して学習画面へ進んでください。
+    st.markdown("""
+### 1. 本研究の目的と実験の意図
+本実験は、津田塾大学 学芸学部 情報科学科の卒業研究の一環として、**基本情報技術者試験（科目A）の専門用語学習における解説提示手法の違いが、学習行動および知識の理解・定着にどのような影響を与えるか**を検証することを目的としています。
+本実験は個人の能力や成績を評価するものではなく、**学習支援システム自体の有効性を評価するための調査**ですので、普段どおりのペースで取り組んでください。
+
+### 2. 収集するデータと個人情報の取り扱い（研究倫理について）
+- **収集するデータ**：システム上での学習操作ログ（閲覧した用語名、1用語あたりの滞在時間、問題演習の選択回答・正誤・解答時間、および画面切り替え時刻）を自動的に記録します。
+- **匿名化と管理**：すべてのデータはログイン時に入力した**匿名化された被験者IDのみ**と紐づけて管理され、氏名や個人を特定できる情報は一切収集・保存しません。
+- **利用目的と任意性**：収集したデータは卒業論文の執筆および学術研究の分析目的のみに使用し、それ以外の目的には使用しません。また、実験への参加は任意であり、体調不良や不都合が生じた場合はいつでも実験を中断できます（中断する場合は左上の「ログアウト」を押して担当者へお知らせください）。
+
+### 3. 実験全体の流れと本システムでの進め方（制限時間：25分間）
+本実験は **①事前テスト → ②本システムによる学習（25分間） → ③事後テスト・アンケート** の順で進みます。これから行う **②本システムによる学習** の手順は以下の通りです。
+
+1. **タイマーの開始タイミング（制限時間 25分間）**
+   - 画面下部の「スタート」ボタンを押すと学習画面へ移動します（この時点ではまだタイマーは動きません）。
+   - **左メニューから最初の1用語目を選び解説を表示した瞬間、または「問題演習」を開始した瞬間**から、25分間のカウントダウンが始まります。
+2. **学習の進め方（「用語学習」と「問題演習」の自由切替）**
+   - 25分間は、左メニューの**「💡 用語学習」**と**「📝 問題演習」**を自由に切り替えて学習できます（**目安：用語学習 15分 ＋ 問題演習 10分**）。
+   - 対象となる全56用語すべてを網羅する必要はありません。ご自身の理解度に合わせて、気になる分野や用語から優先して学習してください。
+   - 「💡 用語学習」では1用語ごとの滞在時間も計測しているため、読み終わったら次の用語へ切り替えてください。
+3. **終了タイミング**
+   - **タイマー開始から25分が経過すると、自動的に終了画面へ切り替わります。** 終了画面が表示されたら、担当者の案内に従って事後テストへ進んでください。
+
+### 4. 実験中の注意事項（厳守事項）
+- **ID・条件の確認**：画面上部に表示されている「被験者ID」および「割り当て条件」が担当者の指示どおりであることを必ずご確認ください。
+- **外部参照の禁止**：実験中はWeb検索、参考書、スマートフォン、メモ等の利用は一切お控えください。
+- **ブラウザ操作の禁止**：データの消失や計測ズレを防ぐため、**ブラウザの「戻る」「再読み込み（リロード）」ボタンや、ボタンの連打は行わないでください。**
     """, unsafe_allow_html=True)
-    if st.button("🚀 評価テストをスタートする（学習画面へ進む）", type="primary"):
+
+    agree_exp = st.checkbox("上記の「研究の目的」「データの取り扱い」「実験手順・注意事項」を確認し、実験の参加に同意します。")
+
+    if st.button("🚀 同意して評価テストをスタートする（学習画面へ進む）", type="primary", disabled=not agree_exp):
         st.session_state["exp_phase"] = "active"
         st.session_state["exp_start_time"] = None
         st.session_state["active_term"] = None
