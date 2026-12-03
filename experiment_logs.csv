@@ -751,3 +751,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:29:08","さえ","TERM_STUDY","ROM","view_proposed","-",46.3
 "2026-12-03 15:29:21","えしる","TERM_STUDY","MIMD","view_proposed","-",34.5
 "2026-12-03 15:29:27","あおい","TERM_STUDY","MIPS","view_proposed","-",20.9
+"2026-12-03 15:29:39","さえ","TERM_STUDY","USB","view_proposed","-",28.8
