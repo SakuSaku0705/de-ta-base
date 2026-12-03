@@ -1040,3 +1040,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 01:42:45","User00","QUIZ_Q1","FIFO","イ","0",10.3
 "2026-12-04 01:42:58","User00","QUIZ_Q1","CA","ア","0",9.3
 "2026-12-04 01:43:10","User00","QUIZ_Q1","IrDA","イ","1",8.7
+"2026-12-04 01:44:30","User00","LOGIN","-","login_proposed","-",0
