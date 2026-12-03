@@ -722,3 +722,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 14:49:21","test01","LOGIN","-","login_proposed","-",0
 "2026-12-03 14:53:58","test01","EXP_START","-","enter_learning_proposed","-",0
 "2026-12-03 14:54:07","test01","QUIZ_Q1","ROM","ア","0",1.6
+"2026-12-03 15:15:07","test01","LOGOUT","-","end_proposed","-",0
