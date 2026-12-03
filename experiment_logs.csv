@@ -1051,3 +1051,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 01:46:26","User00","QUIZ_Q1","BI","エ","1",7.5
 "2026-12-04 01:46:36","User00","QUIZ_Q1","IPS","イ","0",6.3
 "2026-12-04 01:47:03","User00","QUIZ_Q1","CISC","ウ","0",23.4
+"2026-12-04 01:47:14","User00","QUIZ_Q1","CAPTCHA","エ","0",5.5
