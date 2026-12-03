@@ -735,3 +735,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:25:53","あおい","TIMER_START","BLE","first_term_displayed_25m","-",0
 "2026-12-03 15:25:59","さえ","TERM_STUDY","CISC","view_proposed","-",29.1
 "2026-12-03 15:26:20","さえ","TERM_STUDY","FLOPS","view_proposed","-",19.3
+"2026-12-03 15:26:33","あおい","TERM_STUDY","BLE","view_proposed","-",39.9
