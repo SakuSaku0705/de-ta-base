@@ -810,3 +810,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:39:11","あおい","TERM_STUDY","DMZ","view_proposed","-",45.8
 "2026-12-03 15:39:30","さえ","TERM_STUDY","CGI","view_proposed","-",34.9
 "2026-12-03 15:39:36","えしる","TERM_STUDY","INSERT文","view_proposed","-",36.1
+"2026-12-03 15:39:38","あおい","TERM_STUDY","IDS","view_proposed","-",24.3
