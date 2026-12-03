@@ -782,3 +782,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:34:24","えしる","TERM_STUDY","GPL","view_proposed","-",39.4
 "2026-12-03 15:34:29","さえ","TERM_STUDY","LAN","view_proposed","-",13.5
 "2026-12-03 15:34:43","あおい","TERM_STUDY","OSI基本参照モデル","view_proposed","-",23.4
+"2026-12-03 15:34:51","えしる","TERM_STUDY","IDE","view_proposed","-",25.8
