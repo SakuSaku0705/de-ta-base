@@ -887,3 +887,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:50:12","さえ","LOGOUT","-","end_proposed","-",0
 "2026-12-03 15:50:15","えしる","TERM_STUDY","WAF","view_proposed","-",15.3
 "2026-12-03 15:50:31","test01","LOGIN","-","login_proposed","-",0
+"2026-12-03 15:50:36","test01","EXP_START","-","enter_learning_proposed","-",0
