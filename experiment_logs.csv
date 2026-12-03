@@ -708,3 +708,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 12:48:49","user09","QUIZ_Q1","AES","ア","1",41.7
 "2026-12-03 12:49:20","user09","QUIZ_Q1","WAF","ウ","0",23.7
 "2026-12-03 12:49:32","user09","LOGOUT","-","end_proposed","-",0
+"2026-12-03 12:53:38","users01","LOGIN","-","login_baseline","-",0
