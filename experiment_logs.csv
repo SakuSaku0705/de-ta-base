@@ -842,3 +842,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:44:42","えしる","TERM_STUDY","NAT","view_proposed","-",24.5
 "2026-12-03 15:44:46","さえ","TERM_STUDY","ネットワーク層","view_proposed","-",9.6
 "2026-12-03 15:44:48","あおい","TERM_STUDY","セション層","view_proposed","-",16.8
+"2026-12-03 15:45:02","あおい","TERM_STUDY","データリンク層","view_proposed","-",12.5
