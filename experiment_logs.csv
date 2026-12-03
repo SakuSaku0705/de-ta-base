@@ -913,3 +913,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:52:30","あおい","QUIZ_Q1","IrDA","イ","1",3.4
 "2026-12-03 15:53:34","えしる","QUIZ_Q2","OC曲線","ウ","1",14.5
 "2026-12-03 15:53:37","test01","QUIZ_Q2","B-treeインデックス","イ","1",74.5
+"2026-12-03 15:53:43","あおい","QUIZ_Q2","USB","エ","1",69.2
