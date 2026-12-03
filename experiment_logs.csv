@@ -1022,3 +1022,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 01:32:50","User00","TERM_STUDY","OC曲線","view_proposed","-",38.6
 "2026-12-04 01:33:28","User00","TERM_STUDY","PDPC","view_proposed","-",35.7
 "2026-12-04 01:34:04","User00","TERM_STUDY","SIEM","view_proposed","-",34.0
+"2026-12-04 01:34:40","User00","TERM_STUDY","ARP","view_proposed","-",33.7
