@@ -968,3 +968,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 16:07:17","test01","EXP_START","-","enter_learning_proposed","-",0
 "2026-12-03 16:07:56","test01","TIMER_START","セション層","first_term_displayed_25m","-",0
 "2026-12-03 16:13:38","えしる","LOGIN","-","login_proposed","-",0
+"2026-12-03 16:13:44","えしる","EXP_START","-","enter_learning_proposed","-",0
