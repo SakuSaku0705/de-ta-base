@@ -741,3 +741,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:27:08","あおい","TERM_STUDY","Administrator","view_proposed","-",11.8
 "2026-12-03 15:27:23","さえ","TERM_STUDY","IrDA","view_proposed","-",61.0
 "2026-12-03 15:27:37","えしる","TERM_STUDY","CISC","view_proposed","-",57.8
+"2026-12-03 15:27:45","あおい","TERM_STUDY","CISC","view_proposed","-",35.0
