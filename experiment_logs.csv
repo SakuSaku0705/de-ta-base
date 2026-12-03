@@ -702,3 +702,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 12:45:11","user09","QUIZ_Q1","BCP","ウ","1",38.7
 "2026-12-03 12:45:41","user09","QUIZ_Q2","OC曲線","エ","0",24.6
 "2026-12-03 12:46:50","user09","QUIZ_Q2","PDPC","イ","0",63.8
+"2026-12-03 12:47:09","user09","QUIZ_Q2","BCP","ア","0",10.5
