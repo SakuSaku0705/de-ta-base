@@ -744,3 +744,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:27:45","あおい","TERM_STUDY","CISC","view_proposed","-",35.0
 "2026-12-03 15:27:48","さえ","TERM_STUDY","MIMD","view_proposed","-",23.4
 "2026-12-03 15:28:05","えしる","TERM_STUDY","FLOPS","view_proposed","-",26.0
+"2026-12-03 15:28:20","さえ","TERM_STUDY","MIPS","view_proposed","-",30.5
