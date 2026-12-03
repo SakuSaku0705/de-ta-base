@@ -953,3 +953,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:59:29","test01","QUIZ_Q1","WAF","ア","1",22.9
 "2026-12-03 15:59:51","あおい","QUIZ_Q1","Administrator","ア","0",24.8
 "2026-12-03 15:59:56","えしる","QUIZ_Q1","PDPC","エ","0",24.0
+"2026-12-03 16:00:07","test01","QUIZ_Q1","GUI","イ","0",12.7
