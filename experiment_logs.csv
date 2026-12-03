@@ -977,3 +977,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 16:19:29","test01","LOGIN","-","login_proposed","-",0
 "2026-12-03 16:23:09","test01","LOGIN","-","login_proposed","-",0
 "2026-12-03 16:23:20","test01","TIMER_START","NAT","first_term_displayed_25m","-",0
+"2026-12-03 21:50:50","test01","LOGIN","-","login_proposed","-",0
