@@ -1046,3 +1046,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 01:44:51","User00","TERM_STUDY","NAT","view_proposed","-",3.4
 "2026-12-04 01:45:12","User00","QUIZ_Q1","GRANT文","ウ","1",14.7
 "2026-12-04 01:45:34","User00","QUIZ_Q1","DFD","イ","1",16.0
+"2026-12-04 01:45:50","User00","QUIZ_Q1","OLTP","ウ","0",11.7
