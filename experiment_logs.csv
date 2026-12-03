@@ -617,3 +617,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 11:17:32","user05","TERM_STUDY","CISC","view_proposed","-",69.8
 "2026-12-03 11:18:22","user05","TERM_STUDY","FLOPS","view_proposed","-",47.5
 "2026-12-03 11:19:09","user05","TERM_STUDY","IrDA","view_proposed","-",46.1
+"2026-12-03 11:19:17","user05","TERM_STUDY","CISC","view_proposed","-",6.6
