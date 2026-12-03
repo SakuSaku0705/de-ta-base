@@ -989,3 +989,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 01:18:13","User00","TERM_STUDY","MIMD","view_proposed","-",34.3
 "2026-12-04 01:18:55","User00","TERM_STUDY","MIPS","view_proposed","-",39.4
 "2026-12-04 01:19:43","User00","TERM_STUDY","ROM","view_proposed","-",45.9
+"2026-12-04 01:20:21","User00","TERM_STUDY","USB","view_proposed","-",36.7
