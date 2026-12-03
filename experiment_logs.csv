@@ -803,3 +803,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:37:56","えしる","TERM_STUDY","DML","view_proposed","-",25.0
 "2026-12-03 15:38:10","あおい","TERM_STUDY","CA","view_proposed","-",51.7
 "2026-12-03 15:38:12","さえ","TERM_STUDY","ARP","view_proposed","-",24.8
+"2026-12-03 15:38:24","あおい","TERM_STUDY","CAPTCHA","view_proposed","-",11.8
