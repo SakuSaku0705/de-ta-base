@@ -640,3 +640,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 11:30:07","user05","TERM_STUDY","GRANT文","view_proposed","-",26.4
 "2026-12-03 11:30:17","user05","TERM_STUDY","INSERT文","view_proposed","-",8.2
 "2026-12-03 11:30:37","user05","QUIZ_Q1","USB","ア","1",8.1
+"2026-12-03 11:31:13","user05","QUIZ_Q1","ROM","エ","1",26.2
