@@ -876,3 +876,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:49:09","さえ","TERM_STUDY","WAF","view_proposed","-",19.9
 "2026-12-03 15:49:12","えしる","TERM_STUDY","IPS","view_proposed","-",12.6
 "2026-12-03 15:49:17","さえ","TERM_STUDY","DFD","view_proposed","-",7.1
+"2026-12-03 15:49:28","あおい","TERM_STUDY","Apacheライセンス","view_proposed","-",27.5
