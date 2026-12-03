@@ -1055,3 +1055,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 01:47:25","User00","QUIZ_Q1","SIEM","イ","1",5.9
 "2026-12-04 01:47:38","User00","QUIZ_Q1","ROM","ア","0",9.3
 "2026-12-04 01:47:50","User00","QUIZ_Q1","MIPS","イ","0",7.2
+"2026-12-04 01:48:03","User00","QUIZ_Q1","DBMS","ウ","0",8.8
