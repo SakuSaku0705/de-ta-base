@@ -698,3 +698,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 12:42:34","user09","QUIZ_Q2","BI","ア","0",10.6
 "2026-12-03 12:42:42","test01","TERM_STUDY","DHCP","view_baseline","-",88.7
 "2026-12-03 12:43:26","user09","QUIZ_Q1","BI","ウ","0",31.7
+"2026-12-03 12:44:24","user09","QUIZ_Q1","PDPC","ウ","1",42.5
