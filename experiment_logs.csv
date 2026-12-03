@@ -857,3 +857,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:46:22","えしる","TERM_STUDY","トランスポート層","view_proposed","-",20.8
 "2026-12-03 15:46:23","あおい","TERM_STUDY","INSERT文","view_proposed","-",5.5
 "2026-12-03 15:46:35","さえ","TERM_STUDY","DMZ","view_proposed","-",32.2
+"2026-12-03 15:46:43","あおい","TERM_STUDY","GRANT文","view_proposed","-",17.8
