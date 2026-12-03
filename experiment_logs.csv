@@ -908,3 +908,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:51:49","test01","QUIZ_Q1","PKI","ア","0",14.5
 "2026-12-03 15:52:09","あおい","QUIZ_Q2","FLOPS","ア","0",5.5
 "2026-12-03 15:52:14","えしる","QUIZ_Q1","BCP","イ","0",20.0
+"2026-12-03 15:52:17","test01","QUIZ_Q2","MIPS","エ","1",15.8
