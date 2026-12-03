@@ -839,3 +839,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:44:22","あおい","TERM_STUDY","PDPC","view_proposed","-",24.6
 "2026-12-03 15:44:29","あおい","TERM_STUDY","ARP","view_proposed","-",5.3
 "2026-12-03 15:44:34","さえ","TERM_STUDY","トランスポート層","view_proposed","-",10.1
+"2026-12-03 15:44:42","えしる","TERM_STUDY","NAT","view_proposed","-",24.5
