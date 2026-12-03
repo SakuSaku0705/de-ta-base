@@ -700,3 +700,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 12:43:26","user09","QUIZ_Q1","BI","ウ","0",31.7
 "2026-12-03 12:44:24","user09","QUIZ_Q1","PDPC","ウ","1",42.5
 "2026-12-03 12:45:11","user09","QUIZ_Q1","BCP","ウ","1",38.7
+"2026-12-03 12:45:41","user09","QUIZ_Q2","OC曲線","エ","0",24.6
