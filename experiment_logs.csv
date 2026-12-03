@@ -696,3 +696,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 12:41:12","test01","TERM_STUDY","BCP","view_baseline","-",13.0
 "2026-12-03 12:41:16","user09","TERM_STUDY","USB","view_proposed","-",103.8
 "2026-12-03 12:42:34","user09","QUIZ_Q2","BI","ア","0",10.6
+"2026-12-03 12:42:42","test01","TERM_STUDY","DHCP","view_baseline","-",88.7
