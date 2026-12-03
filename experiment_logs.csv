@@ -1042,3 +1042,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 01:43:10","User00","QUIZ_Q1","IrDA","イ","1",8.7
 "2026-12-04 01:44:30","User00","LOGIN","-","login_proposed","-",0
 "2026-12-04 01:44:40","User00","QUIZ_Q1","UML","ア","0",5.1
+"2026-12-04 01:44:47","User00","TIMER_START","NAT","first_term_displayed_25m","-",0
