@@ -255,7 +255,8 @@ def flush_term_duration():
 
 
 def assign_random_q_types(cur, term_names):
-    """用語リストの各用語に対して、DBにある有効な問題タイプ(Q1/Q2)からランダムに1つ割り当てる"""
+    """用語リストの各用語に対して、未出題の問題タイプ(Q1/Q2)を優先して割り当てる"""
+    seen = st.session_state.setdefault("seen_questions", set())
     result = []
     for tname in term_names:
         cur.execute(
@@ -270,18 +271,57 @@ def assign_random_q_types(cur, term_names):
             available_types.append("Q1")
         if row["q2_question_text"] and str(row["q2_question_text"]).strip():
             available_types.append("Q2")
-        if available_types:
-            result.append((tname, random.choice(available_types)))
+        unseen_types = [qt for qt in available_types if (tname, qt) not in seen]
+        if unseen_types:
+            chosen_qt = random.choice(unseen_types)
+            result.append((tname, chosen_qt))
+            seen.add((tname, chosen_qt))
     return result
 
 
 def build_weighted_question_set(cur, sel_cat, num_questions):
     """
-    実験対象用語（EXP_105_SET）の中から、本番出題比率または指定分野でランダム抽出し、
-    Q1（適切なもの）とQ2（不適切なもの）をランダムにミックスした [(term_name, q_type), ...] を返す
+    実験対象用語（EXP_105_SET）の中から、既出問題(term_name, q_type)を除外したうえで
+    本番出題比率または指定分野でランダム抽出し、[(term_name, q_type), ...] を返す
     """
-    valid_cond = "((question_text IS NOT NULL AND TRIM(question_text) != '') OR (q2_question_text IS NOT NULL AND TRIM(q2_question_text) != ''))"
-    sampled_terms = []
+    seen = st.session_state.setdefault("seen_questions", set())
+
+    def get_unseen_pool_for_cat(cat_filter, exact=False):
+        if exact:
+            cur.execute(
+                "SELECT term_name, question_text, q2_question_text FROM terms_master WHERE sub_category = ?;",
+                (cat_filter,)
+            )
+        elif cat_filter is not None:
+            cur.execute(
+                "SELECT term_name, question_text, q2_question_text FROM terms_master WHERE sub_category LIKE ?;",
+                (f"%{cat_filter}%",)
+            )
+        else:
+            cur.execute("SELECT term_name, question_text, q2_question_text FROM terms_master;")
+
+        pool = []
+        for r in cur.fetchall():
+            t = r["term_name"].strip()
+            if t not in EXP_105_SET:
+                continue
+            if r["question_text"] and str(r["question_text"]).strip() and (t, "Q1") not in seen:
+                pool.append((t, "Q1"))
+            if r["q2_question_text"] and str(r["q2_question_text"]).strip() and (t, "Q2") not in seen:
+                pool.append((t, "Q2"))
+        return pool
+
+    # 対象範囲の未出題問題が0件になった場合のみ、対象範囲の履歴をリセット
+    check_pool = get_unseen_pool_for_cat(None if sel_cat == "重点7分野" else sel_cat, exact=(sel_cat != "重点7分野"))
+    if not check_pool:
+        if sel_cat == "重点7分野":
+            seen.clear()
+        else:
+            cur.execute("SELECT term_name FROM terms_master WHERE sub_category = ?;", (sel_cat,))
+            cat_terms = {r["term_name"].strip() for r in cur.fetchall()}
+            seen.difference_update({item for item in seen if item[0] in cat_terms})
+
+    sampled_pairs = []
 
     if sel_cat == "重点7分野":
         allocations = {}
@@ -300,32 +340,40 @@ def build_weighted_question_set(cur, sel_cat, num_questions):
         for cat, target_cnt in allocations.items():
             if target_cnt <= 0:
                 continue
-            cur.execute(
-                f"SELECT term_name FROM terms_master WHERE sub_category LIKE ? AND {valid_cond};",
-                (f"%{cat}%",)
-            )
-            rows = [r["term_name"] for r in cur.fetchall() if r["term_name"].strip() in EXP_105_SET]
-            random.shuffle(rows)
-            sampled_terms.extend(rows[:target_cnt])
-
-        if len(sampled_terms) < num_questions:
-            shortage = num_questions - len(sampled_terms)
-            cur.execute(f"SELECT term_name FROM terms_master WHERE {valid_cond};")
-            pool = [r["term_name"] for r in cur.fetchall() if r["term_name"].strip() in EXP_105_SET and r["term_name"] not in sampled_terms]
+            pool = get_unseen_pool_for_cat(cat, exact=False)
             random.shuffle(pool)
-            sampled_terms.extend(pool[:shortage])
+            picked = []
+            used_terms = {p[0] for p in sampled_pairs}
+            for item in pool:
+                if item[0] not in used_terms:
+                    picked.append(item)
+                    used_terms.add(item[0])
+                    if len(picked) == target_cnt:
+                        break
+            if len(picked) < target_cnt:
+                for item in pool:
+                    if item not in picked:
+                        picked.append(item)
+                        if len(picked) == target_cnt:
+                            break
+            sampled_pairs.extend(picked)
 
-        random.shuffle(sampled_terms)
+        if len(sampled_pairs) < num_questions:
+            shortage = num_questions - len(sampled_pairs)
+            all_pool = [p for p in get_unseen_pool_for_cat(None) if p not in sampled_pairs]
+            random.shuffle(all_pool)
+            sampled_pairs.extend(all_pool[:shortage])
+
+        random.shuffle(sampled_pairs)
     else:
-        cur.execute(
-            f"SELECT term_name FROM terms_master WHERE sub_category = ? AND {valid_cond};",
-            (sel_cat,)
-        )
-        rows = [r["term_name"] for r in cur.fetchall() if r["term_name"].strip() in EXP_105_SET]
-        random.shuffle(rows)
-        sampled_terms = rows[:num_questions]
+        pool = get_unseen_pool_for_cat(sel_cat, exact=True)
+        random.shuffle(pool)
+        sampled_pairs = pool[:num_questions]
 
-    return assign_random_q_types(cur, sampled_terms[:num_questions])
+    for item in sampled_pairs[:num_questions]:
+        seen.add(item)
+
+    return sampled_pairs[:num_questions]
 
 
 # =========================================================
@@ -361,6 +409,7 @@ if not st.session_state["user_id"]:
                 st.session_state["exp_phase"] = "ready"
                 st.session_state["exp_start_time"] = None
                 st.session_state["active_term"] = None
+                st.session_state["seen_questions"] = set()
                 append_log_to_github(now_jst_str(), uid, "LOGIN", "-", f"login_{cond_code}", "-", 0)
                 st.rerun()
             else:
