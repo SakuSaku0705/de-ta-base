@@ -678,3 +678,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 12:32:05","user09","TERM_STUDY","PDPC","view_proposed","-",67.2
 "2026-12-03 12:33:59","user09","TERM_STUDY","BCP","view_proposed","-",111.9
 "2026-12-03 12:35:51","user09","TERM_STUDY","API","view_proposed","-",110.9
+"2026-12-03 12:36:27","user09","LOGIN","-","login_proposed","-",0
