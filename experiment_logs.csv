@@ -1005,3 +1005,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 01:26:27","User00","TERM_STUDY","DDL","view_proposed","-",20.5
 "2026-12-04 01:26:53","User00","TERM_STUDY","DML","view_proposed","-",24.1
 "2026-12-04 01:27:14","User00","TERM_STUDY","GRANT文","view_proposed","-",19.3
+"2026-12-04 01:27:38","User00","TERM_STUDY","INSERT文","view_proposed","-",22.1
