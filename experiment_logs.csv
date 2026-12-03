@@ -705,3 +705,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 12:47:09","user09","QUIZ_Q2","BCP","ア","0",10.5
 "2026-12-03 12:47:32","user09","QUIZ_Q1","IDS","ウ","1",10.5
 "2026-12-03 12:47:59","user09","QUIZ_Q2","AES","エ","0",17.2
+"2026-12-03 12:48:49","user09","QUIZ_Q1","AES","ア","1",41.7
