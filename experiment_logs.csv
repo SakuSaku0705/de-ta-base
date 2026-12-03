@@ -725,3 +725,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:15:07","test01","LOGOUT","-","end_proposed","-",0
 "2026-12-03 15:15:16","test01","LOGIN","-","login_proposed","-",0
 "2026-12-03 15:24:46","さえ","LOGIN","-","login_proposed","-",0
+"2026-12-03 15:24:51","さえ","EXP_START","-","enter_learning_proposed","-",0
