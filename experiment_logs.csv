@@ -647,3 +647,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 11:32:30","user05","QUIZ_Q2","MIMD","ウ","1",21.4
 "2026-12-03 11:32:49","user05","QUIZ_Q1","FLOPS","イ","1",5.4
 "2026-12-03 11:33:13","user05","QUIZ_Q1","BLE","エ","1",19.4
+"2026-12-03 11:33:39","user05","QUIZ_Q1","GPL","イ","1",17.4
