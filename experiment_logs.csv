@@ -880,3 +880,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:49:31","えしる","TERM_STUDY","IPsec","view_proposed","-",17.1
 "2026-12-03 15:49:42","えしる","TERM_STUDY","PKI","view_proposed","-",9.3
 "2026-12-03 15:49:46","あおい","TERM_STUDY","DBMS","view_proposed","-",16.3
+"2026-12-03 15:49:49","さえ","TERM_STUDY","GUI","view_proposed","-",19.0
