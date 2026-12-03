@@ -779,3 +779,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:33:54","あおい","TERM_STUDY","IDE","view_proposed","-",13.6
 "2026-12-03 15:34:14","さえ","TERM_STUDY","IDE","view_proposed","-",20.5
 "2026-12-03 15:34:18","あおい","TERM_STUDY","LAN","view_proposed","-",21.7
+"2026-12-03 15:34:24","えしる","TERM_STUDY","GPL","view_proposed","-",39.4
