@@ -754,3 +754,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:29:39","さえ","TERM_STUDY","USB","view_proposed","-",28.8
 "2026-12-03 15:29:47","えしる","TERM_STUDY","FLOPS","view_proposed","-",6.0
 "2026-12-03 15:30:02","あおい","TERM_STUDY","ROM","view_proposed","-",33.4
+"2026-12-03 15:30:22","えしる","TERM_STUDY","ROM","view_proposed","-",32.4
