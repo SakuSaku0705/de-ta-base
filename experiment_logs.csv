@@ -638,3 +638,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 11:29:22","user05","TERM_STUDY","DDL","view_proposed","-",45.9
 "2026-12-03 11:29:39","user05","TERM_STUDY","DML","view_proposed","-",15.7
 "2026-12-03 11:30:07","user05","TERM_STUDY","GRANT文","view_proposed","-",26.4
+"2026-12-03 11:30:17","user05","TERM_STUDY","INSERT文","view_proposed","-",8.2
