@@ -975,3 +975,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 16:15:25","test01","TERM_STUDY","セション層","view_proposed","-",448.8
 "2026-12-03 16:15:28","あおい","QUIZ_Q2","GRANT文","ウ","0",21.1
 "2026-12-03 16:19:29","test01","LOGIN","-","login_proposed","-",0
+"2026-12-03 16:23:09","test01","LOGIN","-","login_proposed","-",0
