@@ -73,6 +73,8 @@ st.markdown("""
     .overview-title { font-size: 1.05rem; font-weight: 700; color: #1E293B; margin-bottom: 0.4rem; }
     .overview-text { font-size: 0.98rem; line-height: 1.6; color: #334155; }
     .content-box { background-color: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 1.2rem; line-height: 1.8; }
+    /* 問題演習の選択肢間に見やすい改行余白を追加 */
+    div[data-testid="stRadio"] > div[role="radiogroup"] > label { margin-bottom: 12px !important; padding: 6px 10px; border-radius: 6px; line-height: 1.6; }
     /* サイドバー全体の余白と要素間ギャップをコンパクトに調整 */
     [data-testid="stSidebarContent"] { padding-top: 1.2rem !important; }
     [data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: 0.45rem !important; }
@@ -274,8 +276,8 @@ def assign_random_q_types(cur, term_names):
         available_types = []
         if row["question_text"] and str(row["question_text"]).strip():
             available_types.append("Q1")
-        if row["q2_question_text"] and str(row["q2_question_text"]).strip():
-            available_types.append("Q2")
+        # if row["q2_question_text"] and str(row["q2_question_text"]).strip():
+        #     available_types.append("Q2")
         unseen_types = [qt for qt in available_types if (tname, qt) not in seen]
         if unseen_types:
             chosen_qt = random.choice(unseen_types)
@@ -312,8 +314,7 @@ def build_weighted_question_set(cur, sel_cat, num_questions):
                 continue
             if r["question_text"] and str(r["question_text"]).strip() and (t, "Q1") not in seen:
                 pool.append((t, "Q1"))
-            if r["q2_question_text"] and str(r["q2_question_text"]).strip() and (t, "Q2") not in seen:
-                pool.append((t, "Q2"))
+            # Q2 excluded from pool
         return pool
 
     # 対象範囲の未出題問題が0件になった場合のみ、対象範囲の履歴をリセット
@@ -411,7 +412,7 @@ if not st.session_state["user_id"]:
                 cond_code = "proposed" if "提案システム" in cond_label else "baseline"
                 st.session_state["user_id"] = uid
                 st.session_state["exp_condition"] = cond_code
-                st.session_state["exp_phase"] = "ready"
+                st.session_state["exp_phase"] = "active"
                 st.session_state["exp_start_time"] = None
                 st.session_state["active_term"] = None
                 st.session_state["seen_questions"] = set()
@@ -423,7 +424,7 @@ if not st.session_state["user_id"]:
         st.info("""
         **【評価実験の進行スケジュール（全25分）】**
         - **ログイン後：** 準備・注意事項の確認画面が表示されます
-        - **タイマー開始：** 最初の1用語目の解説を表示した瞬間から25分間計測
+        - **タイマー開始：** 最初の1用語目の解説を表示した瞬間から35分間計測
         - **学習方法：** 「💡 用語学習」と「📝 問題演習」を自由に切り替えて学習可能
         - **25分経過後：** 自動的に終了画面へ切り替わります
         """)
@@ -436,10 +437,10 @@ is_proposed = (st.session_state.get("exp_condition", "proposed") == "proposed")
 # =========================================================
 # 1.5 評価実験フェーズ＆25分タイマー自動制御
 # =========================================================
-TOTAL_SEC = 25 * 60   # 学習時間：合計25分（最初の1用語目表示で開始）
+TOTAL_SEC = 35 * 60   # 学習時間：合計25分（最初の1用語目表示で開始）
 
 if "exp_phase" not in st.session_state:
-    st.session_state["exp_phase"] = "ready"
+    st.session_state["exp_phase"] = "active"
 if "exp_start_time" not in st.session_state:
     st.session_state["exp_start_time"] = None
 
@@ -448,54 +449,10 @@ if st.sidebar.button("ログアウト（緊急中断用）"):
     flush_term_duration()
     append_log_to_github(now_jst_str(), st.session_state["user_id"], "LOGOUT", "-", f"end_{st.session_state.get('exp_condition')}", "-", 0)
     st.session_state["user_id"] = None
-    st.session_state["exp_phase"] = "ready"
+    st.session_state["exp_phase"] = "active"
     st.session_state["exp_start_time"] = None
     st.rerun()
 st.sidebar.markdown('<hr style="margin: 4px 0 16px 0; border: none; border-top: 1px solid #e2e8f0;">', unsafe_allow_html=True)
-
-# 【準備フェーズ】スタートボタンを押すまで学習画面に進まない
-if st.session_state["exp_phase"] == "ready":
-    st.title("📋 評価実験 事前説明・注意事項")
-    st.info(f"被験者ID：**`{st.session_state['user_id']}`** ｜ 割り当て条件：**{'提案システム' if is_proposed else '比較用従来型'}**")
-
-    st.markdown("""
-### 1. 本研究の目的と実験の意図
-本実験は、津田塾大学 学芸学部 情報科学科の卒業研究の一環として、**基本情報技術者試験（科目A）の専門用語学習における解説提示手法の違いが、学習行動および知識の理解・定着にどのような影響を与えるか**を検証することを目的としています。
-本実験は個人の能力や成績を評価するものではなく、**学習支援システム自体の有効性を評価するための調査**ですので、普段どおりのペースで取り組んでください。
-
-### 2. 収集するデータと個人情報の取り扱い（研究倫理について）
-- **収集するデータ**：システム上での学習操作ログ（閲覧した用語名、1用語あたりの滞在時間、問題演習の選択回答・正誤・解答時間、および画面切り替え時刻）を自動的に記録します。
-- **匿名化と管理**：すべてのデータはログイン時に入力した**匿名化された被験者IDのみ**と紐づけて管理され、氏名や個人を特定できる情報は一切収集・保存しません。
-- **利用目的と任意性**：収集したデータは卒業論文の執筆および学術研究の分析目的のみに使用し、それ以外の目的には使用しません。また、実験への参加は任意であり、体調不良や不都合が生じた場合はいつでも実験を中断できます（中断する場合は左上の「ログアウト」を押して担当者へお知らせください）。
-
-### 3. 実験全体の流れと本システムでの進め方（制限時間：25分間）
-本実験は **①事前テスト → ②本システムによる学習（25分間） → ③事後テスト・アンケート** の順で進みます。これから行う **②本システムによる学習** の手順は以下の通りです。
-
-1. **タイマーの開始タイミング（制限時間 25分間）**
-   - 画面下部の「スタート」ボタンを押すと学習画面へ移動します（この時点ではまだタイマーは動きません）。
-   - **左メニューから最初の1用語目を選び解説を表示した瞬間、または「問題演習」を開始した瞬間**から、25分間のカウントダウンが始まります。
-2. **学習の進め方（「用語学習」と「問題演習」の自由切替）**
-   - 25分間は、左メニューの**「💡 用語学習」**と**「📝 問題演習」**を自由に切り替えて学習できます（**目安：用語学習 15分 ＋ 問題演習 10分**）。
-   - 対象となる全56用語すべてを網羅する必要はありません。ご自身の理解度に合わせて、気になる分野や用語から優先して学習してください。
-   - 「💡 用語学習」では1用語ごとの滞在時間も計測しているため、読み終わったら次の用語へ切り替えてください。
-3. **終了タイミング**
-   - **タイマー開始から25分が経過すると、自動的に終了画面へ切り替わります。** 終了画面が表示されたら、担当者の案内に従って事後テストへ進んでください。
-
-### 4. 実験中の注意事項（厳守事項）
-- **ID・条件の確認**：画面上部に表示されている「被験者ID」および「割り当て条件」が担当者の指示どおりであることを必ずご確認ください。
-- **外部参照の禁止**：実験中はWeb検索、参考書、スマートフォン、メモ等の利用は一切お控えください。
-- **ブラウザ操作の禁止**：データの消失や計測ズレを防ぐため、**ブラウザの「戻る」「再読み込み（リロード）」ボタンや、ボタンの連打は行わないでください。**
-    """, unsafe_allow_html=True)
-
-    agree_exp = st.checkbox("上記の「研究の目的」「データの取り扱い」「実験手順・注意事項」を確認し、実験の参加に同意します。")
-
-    if st.button("🚀 同意して評価テストをスタートする（学習画面へ進む）", type="primary", disabled=not agree_exp):
-        st.session_state["exp_phase"] = "active"
-        st.session_state["exp_start_time"] = None
-        st.session_state["active_term"] = None
-        append_log_to_github(now_jst_str(), st.session_state["user_id"], "EXP_START", "-", f"enter_learning_{st.session_state.get('exp_condition')}", "-", 0)
-        st.rerun()
-    st.stop()
 
 # 経過時間に基づく終了判定（最初の1用語目を表示してから計測開始）
 exp_started = (st.session_state.get("exp_start_time") is not None)
@@ -504,12 +461,12 @@ elapsed_total = (time.time() - st.session_state["exp_start_time"]) if exp_starte
 if st.session_state["exp_phase"] == "active" and exp_started and elapsed_total >= TOTAL_SEC:
     flush_term_duration()
     st.session_state["exp_phase"] = "finished"
-    append_log_to_github(now_jst_str(), st.session_state["user_id"], "EXP_FINISH", "-", "auto_finish_25m", "-", 0)
+    append_log_to_github(now_jst_str(), st.session_state["user_id"], "EXP_FINISH", "-", "auto_finish_35m", "-", 0)
     st.rerun()
 
 # 【終了フェーズ】25分経過後
 if st.session_state["exp_phase"] == "finished":
-    st.title("🎉 25分間の学習が終了しました！")
+    st.title("🎉 35分間の学習が終了しました！")
     st.success("お疲れさまでした！すべての学習ログが正常に保存されました。")
     st.markdown("""
     ### 次のステップ
@@ -519,7 +476,7 @@ if st.session_state["exp_phase"] == "finished":
     if st.button("ログアウトして終了する", type="primary"):
         append_log_to_github(now_jst_str(), st.session_state["user_id"], "LOGOUT", "-", f"end_{st.session_state.get('exp_condition')}", "-", 0)
         st.session_state["user_id"] = None
-        st.session_state["exp_phase"] = "ready"
+        st.session_state["exp_phase"] = "active"
         st.session_state["exp_start_time"] = None
         st.rerun()
     st.stop()
@@ -541,7 +498,7 @@ def _render_sidebar_timer():
             """
             <div style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:8px; padding:10px; text-align:center; margin-bottom:18px;">
                 <div style="font-size:12px; font-weight:bold; color:#495057;">⏱️ 学習時間（開始待機中）</div>
-                <div style="font-size:32px; font-weight:800; color:#6c757d; letter-spacing:2px; line-height:1.2;">25:00</div>
+                <div style="font-size:32px; font-weight:800; color:#6c757d; letter-spacing:2px; line-height:1.2;">35:00</div>
                 <div style="font-size:11px; color:#008000; font-weight:bold;">最初の用語を表示すると開始します</div>
             </div>
             """,
@@ -782,8 +739,7 @@ elif mode == "📝 問題演習":
             q_data = cur.fetchone()
 
             if q_data:
-                st.markdown(f"**対象用語**: `{q_data['term_name']}` （分野: {q_data['sub_category']}）")
-
+                
                 if q_type_code == "Q1":
                     st.markdown(f"#### Q{idx + 1}. {q_data['question_text']}")
                     choices = [
