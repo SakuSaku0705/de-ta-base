@@ -898,3 +898,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:51:03","えしる","LOGOUT","-","end_proposed","-",0
 "2026-12-03 15:51:06","test01","QUIZ_Q2","IDE","ウ","1",19.4
 "2026-12-03 15:51:10","あおい","LOGIN","-","login_proposed","-",0
+"2026-12-03 15:51:15","あおい","EXP_START","-","enter_learning_proposed","-",0
