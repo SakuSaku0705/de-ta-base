@@ -998,3 +998,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 01:23:44","User00","TERM_STUDY","FIFO","view_proposed","-",35.5
 "2026-12-04 01:24:13","User00","TERM_STUDY","GPL","view_proposed","-",26.9
 "2026-12-04 01:24:31","User00","TERM_STUDY","IDE","view_proposed","-",16.3
+"2026-12-04 01:25:03","User00","TERM_STUDY","LAN","view_proposed","-",30.0
