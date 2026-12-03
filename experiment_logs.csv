@@ -1024,3 +1024,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 01:34:04","User00","TERM_STUDY","SIEM","view_proposed","-",34.0
 "2026-12-04 01:34:40","User00","TERM_STUDY","ARP","view_proposed","-",33.7
 "2026-12-04 01:35:13","User00","TERM_STUDY","トランスポート層","view_proposed","-",31.5
+"2026-12-04 01:35:42","User00","TERM_STUDY","IoT","view_proposed","-",27.3
