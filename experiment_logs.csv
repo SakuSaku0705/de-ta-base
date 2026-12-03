@@ -623,3 +623,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 11:20:59","user05","TERM_STUDY","MIPS","view_proposed","-",38.3
 "2026-12-03 11:21:14","user05","TERM_STUDY","ROM","view_proposed","-",13.3
 "2026-12-03 11:21:40","user05","TERM_STUDY","USB","view_proposed","-",24.2
+"2026-12-03 11:22:19","user05","TERM_STUDY","API","view_proposed","-",37.5
