@@ -654,3 +654,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 11:35:17","user05","QUIZ_Q1","Administrator","ウ","1",9.5
 "2026-12-03 11:35:29","user05","QUIZ_Q1","FIFO","エ","1",7.9
 "2026-12-03 11:35:49","user05","QUIZ_Q1","Apacheライセンス","ア","0",16.7
+"2026-12-03 11:36:11","user05","QUIZ_Q1","IDE","エ","1",12.0
