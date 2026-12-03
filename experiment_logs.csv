@@ -711,3 +711,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 12:53:38","users01","LOGIN","-","login_baseline","-",0
 "2026-12-03 12:53:43","users01","LOGOUT","-","end_baseline","-",0
 "2026-12-03 12:53:51","test01","LOGIN","-","login_proposed","-",0
+"2026-12-03 12:53:57","test01","EXP_START","-","enter_learning_proposed","-",0
