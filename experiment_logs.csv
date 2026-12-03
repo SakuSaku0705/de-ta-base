@@ -981,3 +981,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 21:51:12","test01","TIMER_START","NAT","first_term_displayed_25m","-",0
 "2026-12-04 01:12:24","User00","LOGIN","-","login_proposed","-",0
 "2026-12-04 01:13:13","User00","TIMER_START","BLE","first_term_displayed_25m","-",0
+"2026-12-04 01:15:09","User00","TERM_STUDY","BLE","view_proposed","-",115.9
