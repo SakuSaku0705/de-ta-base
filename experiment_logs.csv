@@ -733,3 +733,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:25:42","えしる","EXP_START","-","enter_learning_proposed","-",0
 "2026-12-03 15:25:44","あおい","EXP_START","-","enter_learning_proposed","-",0
 "2026-12-03 15:25:53","あおい","TIMER_START","BLE","first_term_displayed_25m","-",0
+"2026-12-03 15:25:59","さえ","TERM_STUDY","CISC","view_proposed","-",29.1
