@@ -1060,3 +1060,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 01:48:25","User00","QUIZ_Q1","CGI","イ","1",4.9
 "2026-12-04 01:48:38","User00","QUIZ_Q1","ACID特性","ウ","0",8.6
 "2026-12-04 01:48:48","User00","QUIZ_Q1","PDPC","ア","0",5.9
+"2026-12-04 01:48:55","User00","QUIZ_Q1","B-treeインデックス","ア","1",3.7
