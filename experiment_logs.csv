@@ -946,3 +946,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:58:00","test01","QUIZ_Q2","BLE","イ","0",15.0
 "2026-12-03 15:58:21","あおい","QUIZ_Q1","DFD","イ","1",21.5
 "2026-12-03 15:58:22","test01","QUIZ_Q2","INSERT文","ア","1",17.8
+"2026-12-03 15:58:31","えしる","QUIZ_Q2","DLL","イ","0",17.7
