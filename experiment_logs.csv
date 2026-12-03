@@ -727,3 +727,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:24:46","さえ","LOGIN","-","login_proposed","-",0
 "2026-12-03 15:24:51","さえ","EXP_START","-","enter_learning_proposed","-",0
 "2026-12-03 15:25:02","さえ","TIMER_START","BLE","first_term_displayed_25m","-",0
+"2026-12-03 15:25:24","えしる","LOGIN","-","login_proposed","-",0
