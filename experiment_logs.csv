@@ -661,3 +661,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 11:37:46","user05","QUIZ_Q1","GRANT文","ウ","1",7.2
 "2026-12-03 11:37:58","user05","QUIZ_Q1","INSERT文","ア","1",6.7
 "2026-12-03 11:38:20","user05","QUIZ_Q2","B-treeインデックス","ウ","0",18.4
+"2026-12-03 11:39:31","user05","QUIZ_Q2","OLTP","ウ","0",16.5
