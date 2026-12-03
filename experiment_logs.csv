@@ -1068,3 +1068,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 01:49:35","User00","QUIZ_Q1","FLOPS","エ","0",5.7
 "2026-12-04 01:49:49","User00","QUIZ_Q1","IoT","エ","0",10.0
 "2026-12-04 01:50:13","User00","QUIZ_Q1","OSI基本参照モデル","イ","0",19.4
+"2026-12-04 01:50:26","User00","QUIZ_Q1","LAN","エ","0",9.3
