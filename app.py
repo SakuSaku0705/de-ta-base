@@ -73,6 +73,11 @@ st.markdown("""
     .overview-title { font-size: 1.05rem; font-weight: 700; color: #1E293B; margin-bottom: 0.4rem; }
     .overview-text { font-size: 0.98rem; line-height: 1.6; color: #334155; }
     .content-box { background-color: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 1.2rem; line-height: 1.8; }
+    /* サイドバー全体の余白と要素間ギャップをコンパクトに調整 */
+    [data-testid="stSidebarContent"] { padding-top: 1.2rem !important; }
+    [data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: 0.45rem !important; }
+    [data-testid="stSidebar"] hr { margin: 4px 0 16px 0 !important; }
+    [data-testid="stSidebar"] h3 { margin-top: 0.7rem !important; margin-bottom: 0.2rem !important; padding-top: 0 !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -446,7 +451,7 @@ if st.sidebar.button("ログアウト（緊急中断用）"):
     st.session_state["exp_phase"] = "ready"
     st.session_state["exp_start_time"] = None
     st.rerun()
-st.sidebar.divider()
+st.sidebar.markdown('<hr style="margin: 4px 0 16px 0; border: none; border-top: 1px solid #e2e8f0;">', unsafe_allow_html=True)
 
 # 【準備フェーズ】スタートボタンを押すまで学習画面に進まない
 if st.session_state["exp_phase"] == "ready":
@@ -527,14 +532,14 @@ mode = st.sidebar.radio("📚 モードを選択", ["💡 用語学習", "📝 �
 if mode != "💡 用語学習":
     flush_term_duration()
 
-st.sidebar.divider()
+st.sidebar.markdown('<hr style="margin: 4px 0 16px 0; border: none; border-top: 1px solid #e2e8f0;">', unsafe_allow_html=True)
 
 def _render_sidebar_timer():
     start_ts = st.session_state.get("exp_start_time")
     if start_ts is None:
         st.markdown(
             """
-            <div style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:8px; padding:10px; text-align:center; margin-bottom:8px;">
+            <div style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:8px; padding:10px; text-align:center; margin-bottom:18px;">
                 <div style="font-size:12px; font-weight:bold; color:#495057;">⏱️ 学習時間（開始待機中）</div>
                 <div style="font-size:32px; font-weight:800; color:#6c757d; letter-spacing:2px; line-height:1.2;">25:00</div>
                 <div style="font-size:11px; color:#008000; font-weight:bold;">最初の用語を表示すると開始します</div>
@@ -550,7 +555,7 @@ def _render_sidebar_timer():
     color = "#008000" if rem > 60 else "#d93025"
     st.markdown(
         f"""
-        <div style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:8px; padding:10px; text-align:center; margin-bottom:8px;">
+        <div style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:8px; padding:10px; text-align:center; margin-bottom:18px;">
             <div style="font-size:12px; font-weight:bold; color:#495057;">⏱️ 学習 残り時間（全25分）</div>
             <div style="font-size:32px; font-weight:800; color:{color}; letter-spacing:2px; line-height:1.2;">{m:02d}:{s:02d}</div>
             <div style="font-size:11px; color:#6c757d;">終了後、自動で終了画面へ切り替わります</div>
