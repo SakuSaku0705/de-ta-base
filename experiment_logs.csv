@@ -927,3 +927,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:55:46","test01","QUIZ_Q2","トランスポート層","ウ","0",7.3
 "2026-12-03 15:55:54","あおい","QUIZ_Q1","BCP","ウ","1",6.7
 "2026-12-03 15:56:02","test01","QUIZ_Q1","SIEM","ウ","0",11.0
+"2026-12-03 15:56:19","えしる","QUIZ_Q2","IrDA","イ","1",23.6
