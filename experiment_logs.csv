@@ -956,3 +956,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 16:00:07","test01","QUIZ_Q1","GUI","イ","0",12.7
 "2026-12-03 16:00:14","あおい","QUIZ_Q1","SSID","イ","0",16.5
 "2026-12-03 16:00:22","test01","QUIZ_Q2","FIFO","イ","1",4.7
+"2026-12-03 16:00:34","test01","QUIZ_Q1","OC曲線","ウ","0",9.1
