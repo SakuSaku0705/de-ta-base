@@ -934,3 +934,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:56:38","あおい","QUIZ_Q2","BCP","ウ","0",12.5
 "2026-12-03 15:56:48","えしる","QUIZ_Q2","USB","エ","1",14.8
 "2026-12-03 15:56:52","test01","QUIZ_Q1","PDPC","ウ","1",17.8
+"2026-12-03 15:56:57","あおい","QUIZ_Q2","OC曲線","ウ","1",8.6
