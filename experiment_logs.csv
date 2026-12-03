@@ -652,3 +652,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 11:34:44","user05","QUIZ_Q1","API","イ","1",16.8
 "2026-12-03 11:35:02","user05","QUIZ_Q1","OSI基本参照モデル","ア","1",12.5
 "2026-12-03 11:35:17","user05","QUIZ_Q1","Administrator","ウ","1",9.5
+"2026-12-03 11:35:29","user05","QUIZ_Q1","FIFO","エ","1",7.9
