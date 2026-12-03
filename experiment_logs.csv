@@ -817,3 +817,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:40:19","あおい","TERM_STUDY","IPS","view_proposed","-",1.1
 "2026-12-03 15:40:41","さえ","TERM_STUDY","DHCP","view_proposed","-",68.8
 "2026-12-03 15:40:53","あおい","TERM_STUDY","PKI","view_proposed","-",31.7
+"2026-12-03 15:41:05","さえ","TERM_STUDY","DNS","view_proposed","-",22.4
