@@ -681,3 +681,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 12:36:27","user09","LOGIN","-","login_proposed","-",0
 "2026-12-03 12:36:33","user09","EXP_START","-","enter_learning_proposed","-",0
 "2026-12-03 12:36:44","user09","TIMER_START","HIPO","first_term_displayed_25m","-",0
+"2026-12-03 12:37:50","user09","TERM_STUDY","HIPO","view_proposed","-",66.2
