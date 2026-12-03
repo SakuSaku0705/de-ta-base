@@ -960,3 +960,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 16:00:38","えしる","QUIZ_Q2","GRANT文","ア","0",19.6
 "2026-12-03 16:00:47","あおい","QUIZ_Q1","DDL","ア","0",21.5
 "2026-12-03 16:00:49","test01","QUIZ_Q1","IoT","ア","0",4.5
+"2026-12-03 16:01:01","えしる","QUIZ_Q1","IDS","ウ","1",12.1
