@@ -766,3 +766,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:31:48","えしる","TERM_STUDY","Administrator","view_proposed","-",15.9
 "2026-12-03 15:32:12","あおい","TERM_STUDY","Apacheライセンス","view_proposed","-",34.6
 "2026-12-03 15:32:15","えしる","TERM_STUDY","Apacheライセンス","view_proposed","-",24.8
+"2026-12-03 15:32:28","あおい","TERM_STUDY","DBMS","view_proposed","-",14.3
