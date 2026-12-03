@@ -963,3 +963,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 16:01:01","えしる","QUIZ_Q1","IDS","ウ","1",12.1
 "2026-12-03 16:01:15","あおい","QUIZ_Q1","DBMS","ウ","0",19.5
 "2026-12-03 16:01:21","えしる","LOGOUT","-","end_proposed","-",0
+"2026-12-03 16:01:26","あおい","LOGOUT","-","end_proposed","-",0
