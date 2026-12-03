@@ -424,7 +424,7 @@ if not st.session_state["user_id"]:
         st.info("""
         **【評価実験の進行スケジュール（全25分）】**
         - **ログイン後：** 準備・注意事項の確認画面が表示されます
-        - **タイマー開始：** 最初の1用語目の解説を表示した瞬間から25分間計測
+        - **タイマー開始：** 最初の1用語目の解説を表示した瞬間から35分間計測
         - **学習方法：** 「💡 用語学習」と「📝 問題演習」を自由に切り替えて学習可能
         - **25分経過後：** 自動的に終了画面へ切り替わります
         """)
@@ -437,7 +437,7 @@ is_proposed = (st.session_state.get("exp_condition", "proposed") == "proposed")
 # =========================================================
 # 1.5 評価実験フェーズ＆25分タイマー自動制御
 # =========================================================
-TOTAL_SEC = 25 * 60   # 学習時間：合計25分（最初の1用語目表示で開始）
+TOTAL_SEC = 35 * 60   # 学習時間：合計25分（最初の1用語目表示で開始）
 
 if "exp_phase" not in st.session_state:
     st.session_state["exp_phase"] = "active"
@@ -461,12 +461,12 @@ elapsed_total = (time.time() - st.session_state["exp_start_time"]) if exp_starte
 if st.session_state["exp_phase"] == "active" and exp_started and elapsed_total >= TOTAL_SEC:
     flush_term_duration()
     st.session_state["exp_phase"] = "finished"
-    append_log_to_github(now_jst_str(), st.session_state["user_id"], "EXP_FINISH", "-", "auto_finish_25m", "-", 0)
+    append_log_to_github(now_jst_str(), st.session_state["user_id"], "EXP_FINISH", "-", "auto_finish_35m", "-", 0)
     st.rerun()
 
 # 【終了フェーズ】25分経過後
 if st.session_state["exp_phase"] == "finished":
-    st.title("🎉 25分間の学習が終了しました！")
+    st.title("🎉 35分間の学習が終了しました！")
     st.success("お疲れさまでした！すべての学習ログが正常に保存されました。")
     st.markdown("""
     ### 次のステップ
@@ -498,7 +498,7 @@ def _render_sidebar_timer():
             """
             <div style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:8px; padding:10px; text-align:center; margin-bottom:18px;">
                 <div style="font-size:12px; font-weight:bold; color:#495057;">⏱️ 学習時間（開始待機中）</div>
-                <div style="font-size:32px; font-weight:800; color:#6c757d; letter-spacing:2px; line-height:1.2;">25:00</div>
+                <div style="font-size:32px; font-weight:800; color:#6c757d; letter-spacing:2px; line-height:1.2;">35:00</div>
                 <div style="font-size:11px; color:#008000; font-weight:bold;">最初の用語を表示すると開始します</div>
             </div>
             """,
