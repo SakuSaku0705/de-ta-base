@@ -923,3 +923,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:54:48","えしる","QUIZ_Q1","BLE","エ","1",10.8
 "2026-12-03 15:55:04","えしる","QUIZ_Q1","NAT","エ","1",10.8
 "2026-12-03 15:55:33","あおい","QUIZ_Q1","BLE","ア","0",44.1
+"2026-12-03 15:55:38","えしる","QUIZ_Q1","OLTP","ア","0",29.3
