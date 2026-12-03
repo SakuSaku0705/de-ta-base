@@ -627,3 +627,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 11:22:36","user05","TERM_STUDY","Administrator","view_proposed","-",15.6
 "2026-12-03 11:23:15","user05","TERM_STUDY","Apacheライセンス","view_proposed","-",37.8
 "2026-12-03 11:23:35","user05","TERM_STUDY","DBMS","view_proposed","-",17.8
+"2026-12-03 11:24:26","user05","TERM_STUDY","DLL","view_proposed","-",50.1
