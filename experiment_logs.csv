@@ -1032,3 +1032,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 01:39:06","User00","TERM_STUDY","E-R図","view_proposed","-",1.0
 "2026-12-04 01:39:39","User00","QUIZ_Q1","CGI","イ","1",52.9
 "2026-12-04 01:40:03","User00","QUIZ_Q1","DMZ","エ","0",15.4
+"2026-12-04 01:41:04","User00","QUIZ_Q1","INSERT文","ア","1",50.9
