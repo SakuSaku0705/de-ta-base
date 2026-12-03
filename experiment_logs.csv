@@ -800,3 +800,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:37:24","さえ","TERM_STUDY","INSERT文","view_proposed","-",29.1
 "2026-12-03 15:37:29","えしる","TERM_STUDY","DDL","view_proposed","-",39.3
 "2026-12-03 15:37:46","さえ","TERM_STUDY","OLTP","view_proposed","-",20.1
+"2026-12-03 15:37:56","えしる","TERM_STUDY","DML","view_proposed","-",25.0
