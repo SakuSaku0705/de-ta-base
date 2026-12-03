@@ -965,3 +965,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 16:01:21","えしる","LOGOUT","-","end_proposed","-",0
 "2026-12-03 16:01:26","あおい","LOGOUT","-","end_proposed","-",0
 "2026-12-03 16:07:11","test01","LOGIN","-","login_proposed","-",0
+"2026-12-03 16:07:17","test01","EXP_START","-","enter_learning_proposed","-",0
