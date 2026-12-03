@@ -896,3 +896,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:50:55","あおい","EXP_FINISH","-","auto_finish_25m","-",0
 "2026-12-03 15:50:57","えしる","EXP_FINISH","-","auto_finish_25m","-",0
 "2026-12-03 15:51:03","えしる","LOGOUT","-","end_proposed","-",0
+"2026-12-03 15:51:06","test01","QUIZ_Q2","IDE","ウ","1",19.4
