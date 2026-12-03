@@ -870,3 +870,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:48:13","さえ","TERM_STUDY","PKI","view_proposed","-",21.8
 "2026-12-03 15:48:28","あおい","TERM_STUDY","B-treeインデックス","view_proposed","-",46.5
 "2026-12-03 15:48:47","さえ","TERM_STUDY","SIEM","view_proposed","-",31.8
+"2026-12-03 15:48:54","あおい","TERM_STUDY","API","view_proposed","-",24.3
