@@ -833,3 +833,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:43:20","あおい","TERM_STUDY","BCP","view_proposed","-",14.3
 "2026-12-03 15:43:39","あおい","TERM_STUDY","BI","view_proposed","-",17.3
 "2026-12-03 15:43:42","さえ","TERM_STUDY","セション層","view_proposed","-",28.2
+"2026-12-03 15:43:51","えしる","TERM_STUDY","DHCP","view_proposed","-",41.1
