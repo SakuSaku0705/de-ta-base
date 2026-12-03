@@ -848,3 +848,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:45:16","さえ","TERM_STUDY","AES","view_proposed","-",29.3
 "2026-12-03 15:45:19","えしる","TERM_STUDY","SSID","view_proposed","-",11.4
 "2026-12-03 15:45:22","あおい","TERM_STUDY","トランスポート層","view_proposed","-",8.1
+"2026-12-03 15:45:39","さえ","TERM_STUDY","CA","view_proposed","-",20.4
