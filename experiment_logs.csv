@@ -730,3 +730,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:25:24","えしる","LOGIN","-","login_proposed","-",0
 "2026-12-03 15:25:28","さえ","TERM_STUDY","BLE","view_proposed","-",26.4
 "2026-12-03 15:25:39","あおい","LOGIN","-","login_proposed","-",0
+"2026-12-03 15:25:42","えしる","EXP_START","-","enter_learning_proposed","-",0
