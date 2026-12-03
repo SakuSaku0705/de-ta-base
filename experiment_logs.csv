@@ -943,3 +943,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-03 15:57:43","あおい","QUIZ_Q1","BI","エ","1",10.3
 "2026-12-03 15:57:54","あおい","QUIZ_Q1","OC曲線","イ","1",6.9
 "2026-12-03 15:57:58","えしる","QUIZ_Q1","API","ア","0",12.6
+"2026-12-03 15:58:00","test01","QUIZ_Q2","BLE","イ","0",15.0
