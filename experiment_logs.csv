@@ -1140,3 +1140,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 14:59:47","user06","TERM_STUDY","DFD","view_baseline","-",8.7
 "2026-12-04 14:59:54","user07","TERM_STUDY","B-treeインデックス","view_proposed","-",45.9
 "2026-12-04 15:00:00","user06","TERM_STUDY","GUI","view_baseline","-",4.3
+"2026-12-04 15:00:14","user07","TERM_STUDY","DDL","view_proposed","-",18.4
