@@ -1169,3 +1169,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 15:04:55","user07","TERM_STUDY","セション層","view_proposed","-",3.7
 "2026-12-04 15:05:06","user07","TERM_STUDY","データリンク層","view_proposed","-",8.7
 "2026-12-04 15:05:19","user06","TERM_STUDY","CISC","view_baseline","-",40.6
+"2026-12-04 15:05:26","user07","TERM_STUDY","BCP","view_proposed","-",18.4
