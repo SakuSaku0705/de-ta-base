@@ -1075,3 +1075,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 14:45:50","user07","LOGIN","-","login_proposed","-",0
 "2026-12-04 14:45:59","user06","LOGIN","-","login_baseline","-",0
 "2026-12-04 14:46:53","user07","TIMER_START","BLE","first_term_displayed_25m","-",0
+"2026-12-04 14:47:40","user06","TIMER_START","BLE","first_term_displayed_25m","-",0
