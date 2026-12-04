@@ -1184,3 +1184,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 15:09:51","user07","TERM_STUDY","E-R図","view_proposed","-",30.5
 "2026-12-04 15:10:31","user06","TERM_STUDY","ROM","view_baseline","-",46.4
 "2026-12-04 15:10:34","user07","TERM_STUDY","GUI","view_proposed","-",40.9
+"2026-12-04 15:10:55","user06","TERM_STUDY","PDPC","view_baseline","-",22.7
