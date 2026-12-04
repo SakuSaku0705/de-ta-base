@@ -1150,3 +1150,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 15:01:41","user06","TERM_STUDY","OC曲線","view_baseline","-",7.7
 "2026-12-04 15:01:56","user07","TERM_STUDY","OLTP","view_proposed","-",23.1
 "2026-12-04 15:02:18","user07","TERM_STUDY","ARP","view_proposed","-",20.7
+"2026-12-04 15:02:36","user06","TERM_STUDY","PDPC","view_baseline","-",53.8
