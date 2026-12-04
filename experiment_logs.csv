@@ -1161,3 +1161,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 15:03:55","user06","TERM_STUDY","MIPS","view_baseline","-",20.7
 "2026-12-04 15:04:01","user07","TERM_STUDY","データリンク層","view_proposed","-",10.1
 "2026-12-04 15:04:09","user06","TERM_STUDY","MIMD","view_baseline","-",12.5
+"2026-12-04 15:04:24","user06","TERM_STUDY","USB","view_baseline","-",14.1
