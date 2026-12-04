@@ -1158,3 +1158,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 15:03:32","user06","TERM_STUDY","OLTP","view_baseline","-",28.6
 "2026-12-04 15:03:41","user07","TERM_STUDY","データリンク層","view_proposed","-",14.2
 "2026-12-04 15:03:49","user07","TERM_STUDY","セション層","view_proposed","-",6.2
+"2026-12-04 15:03:55","user06","TERM_STUDY","MIPS","view_baseline","-",20.7
