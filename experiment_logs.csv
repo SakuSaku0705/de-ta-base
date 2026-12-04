@@ -1172,3 +1172,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 15:05:26","user07","TERM_STUDY","BCP","view_proposed","-",18.4
 "2026-12-04 15:06:40","user07","TERM_STUDY","BI","view_proposed","-",72.2
 "2026-12-04 15:07:04","user07","TERM_STUDY","OC曲線","view_proposed","-",22.9
+"2026-12-04 15:07:06","user06","TERM_STUDY","FIFO","view_baseline","-",105.8
