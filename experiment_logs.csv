@@ -1194,3 +1194,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 15:12:09","user06","TERM_STUDY","DDL","view_baseline","-",10.2
 "2026-12-04 15:12:21","user06","TERM_STUDY","NAT","view_baseline","-",10.5
 "2026-12-04 15:12:31","user07","QUIZ_Q1","MIMD","ウ","1",25.9
+"2026-12-04 15:12:43","user06","TERM_STUDY","DNS","view_baseline","-",20.1
