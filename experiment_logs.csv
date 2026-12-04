@@ -1117,3 +1117,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 14:55:50","user07","TERM_STUDY","Apacheライセンス","view_proposed","-",4.8
 "2026-12-04 14:55:54","user06","TERM_STUDY","ARP","view_baseline","-",35.0
 "2026-12-04 14:56:17","user06","TERM_STUDY","CGI","view_baseline","-",21.7
+"2026-12-04 14:56:33","user06","TERM_STUDY","DHCP","view_baseline","-",14.6
