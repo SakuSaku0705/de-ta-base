@@ -1239,3 +1239,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 15:21:38","user06","QUIZ_Q1","SIEM","イ","1",12.3
 "2026-12-04 15:21:41","user07","QUIZ_Q1","ARP","ア","1",7.1
 "2026-12-04 15:21:51","user06","QUIZ_Q1","ARP","ア","1",9.0
+"2026-12-04 15:21:54","user07","EXP_FINISH","-","auto_finish_35m","-",0
