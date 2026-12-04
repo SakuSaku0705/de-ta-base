@@ -1109,3 +1109,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 14:54:22","user07","TERM_STUDY","DLL","view_proposed","-",48.4
 "2026-12-04 14:54:23","user06","TERM_STUDY","GRANT文","view_baseline","-",19.0
 "2026-12-04 14:54:40","user06","TERM_STUDY","OLTP","view_baseline","-",14.7
+"2026-12-04 14:54:43","user07","TERM_STUDY","FIFO","view_proposed","-",19.4
