@@ -1247,3 +1247,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 15:22:40","user06","QUIZ_Q1","MIPS","エ","1",5.4
 "2026-12-04 15:22:42","user06","EXP_FINISH","-","auto_finish_35m","-",0
 "2026-12-04 15:22:51","user06","LOGOUT","-","end_baseline","-",0
+"2026-12-04 16:09:36","test01","LOGIN","-","login_proposed","-",0
