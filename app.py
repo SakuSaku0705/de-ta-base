@@ -27,8 +27,9 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-DB_FILE = "fe_study.db"
-LOG_DB_FILE = "experiment_logs.db"  # 書き込み用ログDBを分離
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_FILE = os.path.join(BASE_DIR, "fe_study.db")
+LOG_DB_FILE = os.path.join(BASE_DIR, "experiment_logs.db")  # 書き込み用ログDBを分離
 EXP_TERMS_FILE = "experiment_105_terms.json"
 
 def get_db():
