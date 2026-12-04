@@ -1136,3 +1136,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 14:58:56","user06","TERM_STUDY","IPsec","view_baseline","-",16.3
 "2026-12-04 14:59:06","user07","TERM_STUDY","ACID特性","view_proposed","-",32.9
 "2026-12-04 14:59:17","user06","TERM_STUDY","PKI","view_baseline","-",19.2
+"2026-12-04 14:59:37","user06","TERM_STUDY","SIEM","view_baseline","-",18.1
