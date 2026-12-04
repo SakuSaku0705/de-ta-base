@@ -1188,3 +1188,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 15:11:14","user07","TERM_STUDY","HIPO","view_proposed","-",38.6
 "2026-12-04 15:11:21","user06","TERM_STUDY","OLTP","view_baseline","-",24.2
 "2026-12-04 15:11:26","user07","TERM_STUDY","IoT","view_proposed","-",9.5
+"2026-12-04 15:11:41","user07","TERM_STUDY","UML","view_proposed","-",13.3
