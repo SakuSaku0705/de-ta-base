@@ -1207,3 +1207,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 15:14:58","user06","QUIZ_Q1","PKI","ウ","1",7.4
 "2026-12-04 15:15:29","user07","QUIZ_Q1","IDE","エ","1",17.4
 "2026-12-04 15:15:48","user06","QUIZ_Q1","Administrator","ウ","1",12.7
+"2026-12-04 15:16:08","user06","QUIZ_Q1","IrDA","ア","0",16.7
