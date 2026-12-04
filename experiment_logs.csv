@@ -1107,3 +1107,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 14:53:32","user07","TERM_STUDY","DBMS","view_proposed","-",38.7
 "2026-12-04 14:54:02","user06","TERM_STUDY","DML","view_baseline","-",40.6
 "2026-12-04 14:54:22","user07","TERM_STUDY","DLL","view_proposed","-",48.4
+"2026-12-04 14:54:23","user06","TERM_STUDY","GRANT文","view_baseline","-",19.0
