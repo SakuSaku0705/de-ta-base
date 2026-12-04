@@ -1093,3 +1093,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 14:49:54","user07","TERM_STUDY","FLOPS","view_proposed","-",9.6
 "2026-12-04 14:50:09","user07","TERM_STUDY","MIPS","view_proposed","-",13.8
 "2026-12-04 14:50:25","user07","TERM_STUDY","ROM","view_proposed","-",14.7
+"2026-12-04 14:50:45","user06","TERM_STUDY","Apacheライセンス","view_baseline","-",17.6
