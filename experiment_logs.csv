@@ -1095,3 +1095,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 14:50:25","user07","TERM_STUDY","ROM","view_proposed","-",14.7
 "2026-12-04 14:50:45","user06","TERM_STUDY","Apacheライセンス","view_baseline","-",17.6
 "2026-12-04 14:51:01","user06","TERM_STUDY","DBMS","view_baseline","-",14.5
+"2026-12-04 14:51:05","user07","TERM_STUDY","USB","view_proposed","-",38.4
