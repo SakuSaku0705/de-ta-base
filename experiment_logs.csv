@@ -1235,3 +1235,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 15:20:45","user07","QUIZ_Q1","NAT","エ","1",4.0
 "2026-12-04 15:21:01","user07","QUIZ_Q1","SSID","イ","0",11.9
 "2026-12-04 15:21:19","user06","QUIZ_Q1","NAT","ウ","0",10.5
+"2026-12-04 15:21:24","user07","QUIZ_Q1","DHCP","ウ","0",16.9
