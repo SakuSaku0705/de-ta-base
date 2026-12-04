@@ -1129,3 +1129,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 14:57:47","user06","TERM_STUDY","CA","view_baseline","-",11.2
 "2026-12-04 14:57:57","user07","TERM_STUDY","LAN","view_proposed","-",12.8
 "2026-12-04 14:58:01","user06","TERM_STUDY","CAPTCHA","view_baseline","-",12.3
+"2026-12-04 14:58:09","user06","TERM_STUDY","DMZ","view_baseline","-",6.6
