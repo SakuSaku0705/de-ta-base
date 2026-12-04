@@ -1077,3 +1077,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 14:46:53","user07","TIMER_START","BLE","first_term_displayed_25m","-",0
 "2026-12-04 14:47:40","user06","TIMER_START","BLE","first_term_displayed_25m","-",0
 "2026-12-04 14:47:43","user07","TERM_STUDY","BLE","view_proposed","-",50.4
+"2026-12-04 14:47:58","user06","TERM_STUDY","BLE","view_baseline","-",17.8
