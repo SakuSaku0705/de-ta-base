@@ -1073,3 +1073,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 01:51:01","User00","QUIZ_Q1","IrDA","イ","1",10.5
 "2026-12-04 01:51:11","User00","LOGOUT","-","end_proposed","-",0
 "2026-12-04 14:45:50","user07","LOGIN","-","login_proposed","-",0
+"2026-12-04 14:45:59","user06","LOGIN","-","login_baseline","-",0
