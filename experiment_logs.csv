@@ -1167,3 +1167,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 15:04:44","user07","TERM_STUDY","トランスポート層","view_proposed","-",6.2
 "2026-12-04 15:04:50","user07","TERM_STUDY","データリンク層","view_proposed","-",4.1
 "2026-12-04 15:04:55","user07","TERM_STUDY","セション層","view_proposed","-",3.7
+"2026-12-04 15:05:06","user07","TERM_STUDY","データリンク層","view_proposed","-",8.7
