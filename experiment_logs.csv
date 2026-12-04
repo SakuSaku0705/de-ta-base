@@ -1102,3 +1102,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 14:52:20","user07","TERM_STUDY","Administrator","view_proposed","-",56.9
 "2026-12-04 14:52:37","user06","TERM_STUDY","OSI基本参照モデル","view_baseline","-",21.8
 "2026-12-04 14:52:51","user06","TERM_STUDY","ACID特性","view_baseline","-",12.5
+"2026-12-04 14:53:04","user06","TERM_STUDY","B-treeインデックス","view_baseline","-",11.4
