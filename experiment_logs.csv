@@ -1228,3 +1228,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 15:19:31","user07","QUIZ_Q1","ACID特性","エ","1",8.8
 "2026-12-04 15:19:42","user07","QUIZ_Q1","DDL","エ","0",7.7
 "2026-12-04 15:20:00","user07","QUIZ_Q1","GRANT文","ウ","1",9.3
+"2026-12-04 15:20:17","user07","QUIZ_Q1","OLTP","ウ","0",12.9
