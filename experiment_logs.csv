@@ -1220,3 +1220,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 15:18:01","user07","QUIZ_Q1","LAN","ウ","1",9.5
 "2026-12-04 15:18:07","user06","QUIZ_Q1","IPS","ア","1",28.2
 "2026-12-04 15:18:15","user07","QUIZ_Q1","DBMS","エ","1",10.1
+"2026-12-04 15:18:33","user07","QUIZ_Q1","FIFO","エ","1",7.8
