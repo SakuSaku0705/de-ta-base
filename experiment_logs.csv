@@ -1224,3 +1224,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 15:18:40","user06","QUIZ_Q1","AES","ア","1",19.2
 "2026-12-04 15:18:48","user06","QUIZ_Q1","IDE","エ","1",5.0
 "2026-12-04 15:19:11","user07","QUIZ_Q1","INSERT文","ウ","0",24.9
+"2026-12-04 15:19:18","user06","QUIZ_Q1","DFD","ウ","0",26.5
