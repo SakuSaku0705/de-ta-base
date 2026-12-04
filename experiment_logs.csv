@@ -1197,3 +1197,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-04 15:12:43","user06","TERM_STUDY","DNS","view_baseline","-",20.1
 "2026-12-04 15:12:56","user07","QUIZ_Q1","MIPS","イ","0",14.5
 "2026-12-04 15:12:58","user07","QUIZ_Q1","MIPS","イ","0",16.2
+"2026-12-04 15:13:28","user06","QUIZ_Q1","WAF","ア","1",649.8
