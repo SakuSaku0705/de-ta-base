@@ -1341,3 +1341,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-07 11:19:37","user08","QUIZ_Q1","DHCP","エ","0",22.4
 "2026-12-07 11:20:24","user08","QUIZ_Q1","PKI","ウ","1",27.8
 "2026-12-07 11:20:38","user08","QUIZ_Q1","DNS","イ","1",8.3
+"2026-12-07 11:20:50","user08","QUIZ_Q1","API","イ","1",7.7
