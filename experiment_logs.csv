@@ -1310,3 +1310,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-07 11:08:45","user08","TERM_STUDY","DMZ","view_baseline","-",25.5
 "2026-12-07 11:09:11","user08","TERM_STUDY","DNS","view_baseline","-",24.5
 "2026-12-07 11:09:27","user08","TERM_STUDY","E-R図","view_baseline","-",14.1
+"2026-12-07 11:09:55","user08","TERM_STUDY","GPL","view_baseline","-",26.3
