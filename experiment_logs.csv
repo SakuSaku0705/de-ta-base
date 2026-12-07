@@ -1281,3 +1281,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-07 10:56:19","user08","TERM_STUDY","ACID特性","view_baseline","-",25.6
 "2026-12-07 10:56:54","user08","TERM_STUDY","API","view_baseline","-",33.4
 "2026-12-07 10:57:20","user08","TERM_STUDY","ARP","view_baseline","-",24.1
+"2026-12-07 10:57:52","user08","TERM_STUDY","B-treeインデックス","view_baseline","-",30.2
