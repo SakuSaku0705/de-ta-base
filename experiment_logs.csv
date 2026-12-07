@@ -1316,3 +1316,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-07 11:10:52","user08","TERM_STUDY","OSI基本参照モデル","view_baseline","-",11.9
 "2026-12-07 11:11:04","user08","TERM_STUDY","PKI","view_baseline","-",10.1
 "2026-12-07 11:11:16","user08","TERM_STUDY","ROM","view_baseline","-",10.4
+"2026-12-07 11:11:35","user08","TERM_STUDY","UML","view_baseline","-",17.4
