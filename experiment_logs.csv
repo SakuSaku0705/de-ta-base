@@ -1335,3 +1335,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-07 11:17:02","user08","QUIZ_Q1","ACID特性","イ","0",21.9
 "2026-12-07 11:17:34","user08","QUIZ_Q1","E-R図","ウ","1",10.8
 "2026-12-07 11:17:43","user08","QUIZ_Q1","OSI基本参照モデル","ア","1",4.4
+"2026-12-07 11:18:14","user08","QUIZ_Q1","WAF","ウ","0",23.8
