@@ -1299,3 +1299,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-07 11:04:38","user08","TERM_STUDY","UML","view_baseline","-",27.1
 "2026-12-07 11:05:04","user08","TERM_STUDY","ACID特性","view_baseline","-",24.1
 "2026-12-07 11:05:19","user08","TERM_STUDY","API","view_baseline","-",13.8
+"2026-12-07 11:05:38","user08","TERM_STUDY","ARP","view_baseline","-",17.4
