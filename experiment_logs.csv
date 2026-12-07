@@ -1345,3 +1345,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-07 11:21:19","user08","QUIZ_Q1","GRANT文","エ","0",24.5
 "2026-12-07 11:21:42","user08","QUIZ_Q1","DFD","ウ","0",15.0
 "2026-12-07 11:22:02","user08","QUIZ_Q1","GPL","イ","1",12.7
+"2026-12-07 11:22:15","user08","EXP_FINISH","-","auto_finish_35m","-",0
