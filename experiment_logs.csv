@@ -1273,3 +1273,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-07 10:53:03","user08","TERM_STUDY","GPL","view_baseline","-",20.6
 "2026-12-07 10:53:21","user08","TERM_STUDY","GRANT文","view_baseline","-",16.2
 "2026-12-07 10:53:46","user08","TERM_STUDY","OC曲線","view_baseline","-",23.4
+"2026-12-07 10:54:15","user08","TERM_STUDY","OSI基本参照モデル","view_baseline","-",26.8
