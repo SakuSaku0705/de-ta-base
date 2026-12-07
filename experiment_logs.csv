@@ -1327,3 +1327,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-07 11:13:29","user08","TERM_STUDY","BCP","view_baseline","-",5.0
 "2026-12-07 11:14:12","user08","QUIZ_Q1","DMZ","ウ","1",40.5
 "2026-12-07 11:14:35","user08","QUIZ_Q1","OC曲線","イ","1",12.6
+"2026-12-07 11:15:00","user08","QUIZ_Q1","ARP","ア","1",19.1
