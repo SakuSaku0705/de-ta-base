@@ -1263,3 +1263,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-07 10:49:07","user08","TERM_STUDY","B-treeインデックス","view_baseline","-",21.1
 "2026-12-07 10:49:34","user08","TERM_STUDY","BCP","view_baseline","-",25.5
 "2026-12-07 10:49:59","user08","TERM_STUDY","BI","view_baseline","-",23.0
+"2026-12-07 10:50:16","user08","TERM_STUDY","BLE","view_baseline","-",15.5
