@@ -1329,3 +1329,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-07 11:14:35","user08","QUIZ_Q1","OC曲線","イ","1",12.6
 "2026-12-07 11:15:00","user08","QUIZ_Q1","ARP","ア","1",19.1
 "2026-12-07 11:15:30","user08","QUIZ_Q1","BI","エ","1",21.7
+"2026-12-07 11:15:41","user08","QUIZ_Q1","ROM","ア","0",6.8
