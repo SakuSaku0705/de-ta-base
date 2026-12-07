@@ -29,6 +29,13 @@ st.set_page_config(
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_FILE = os.path.join(BASE_DIR, "fe_study.db")
+
+# 厳選21用語リストの読み込み
+_exp_json_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "experiment_105_terms.json")
+with open(_exp_json_path, "r", encoding="utf-8") as _f:
+    _raw_exp = json.load(_f)
+EXP_TERMS = [t.strip() for t in _raw_exp if isinstance(t, str) and t.strip()]
+
 LOG_DB_FILE = os.path.join(BASE_DIR, "experiment_logs.db")  # 書き込み用ログDBを分離
 EXP_TERMS_FILE = "experiment_105_terms.json"
 
@@ -426,7 +433,7 @@ if not st.session_state["user_id"]:
         **【評価実験の進行スケジュール（全25分）】**
         - **ログイン後：** 準備・注意事項の確認画面が表示されます
         - **タイマー開始：** 最初の1用語目の解説を表示した瞬間から35分間計測
-        - **学習方法：** 「💡 用語学習」と「📝 問題演習」を自由に切り替えて学習可能
+        - **学習方法：** 25分間は「💡 用語学習」と「📝 問題演習」を何度でも自由に行き来可能（演習後に用語へ戻って復習もできます）
         - **25分経過後：** 自動的に終了画面へ切り替わります
         """)
     st.stop()
@@ -547,49 +554,32 @@ def sort_categories(cat_list):
 # A. 用語学習モード（重点7分野・厳選用語限定）
 # ---------------------------------------------------------
 if mode == "💡 用語学習":
-    st.sidebar.subheader(f"🔍 用語を探す（全{len(EXP_105_SET)}語）")
-    
-    search_keyword = st.sidebar.text_input("用語名で検索 (部分一致):", placeholder="例: TCP, 暗号化, DNS...")
+    st.sidebar.subheader("🔍 用語を探す（全21語）")
+    search_keyword = st.sidebar.text_input("キーワードで絞り込み (任意):", placeholder="例: DNS, BCP, 暗号...")
     selected_term = None
 
+    placeholders = ",".join(["?"] * len(EXP_TERMS))
     if search_keyword.strip():
-        keyword_param = f"%{search_keyword.strip()}%"
-        cur.execute("""
-            SELECT term_name, sub_category 
-            FROM terms 
-            WHERE term_name LIKE ? OR official_def LIKE ?
+        kw = f"%{search_keyword.strip()}%"
+        cur.execute(f"""
+            SELECT term_name FROM terms
+            WHERE term_name IN ({placeholders})
+              AND (term_name LIKE ? OR official_def LIKE ?)
             ORDER BY term_name;
-        """, (keyword_param, keyword_param))
-        search_results = [r for r in cur.fetchall() if r["term_name"].strip() in EXP_105_SET]
-
-        if search_results:
-            result_options = {f"{r['term_name']} （{r['sub_category']}）": r['term_name'] for r in search_results}
-            selected_display = st.sidebar.selectbox(f"検索結果 ({len(search_results)}件):", list(result_options.keys()))
-            selected_term = result_options[selected_display]
+        """, EXP_TERMS + [kw, kw])
+        matched = [r["term_name"] for r in cur.fetchall()]
+        if matched:
+            selected_term = st.sidebar.selectbox(f"検索結果 ({len(matched)}語):", matched)
         else:
-            st.sidebar.warning(f"「{search_keyword}」に一致する用語は見つかりませんでした。")
+            st.sidebar.warning(f"「{search_keyword}」に一致する用語はありません。")
     else:
-        cur.execute("SELECT DISTINCT sub_category FROM terms WHERE sub_category IS NOT NULL;")
-        raw_cats = [
-            row["sub_category"] for row in cur.fetchall()
-            if any(t_cat in str(row["sub_category"]) for t_cat in TARGET_7_CATEGORIES)
-        ]
-        sorted_cats = sort_categories(raw_cats)
-
-        cat_display_map = {f"🚩 {c}": c for c in sorted_cats}
-
-        selected_label = st.sidebar.selectbox("📂 重点7分野を選択", ["-- 分野を選択してください --"] + list(cat_display_map.keys()))
-        if selected_label == "-- 分野を選択してください --":
-            st.info("👈 左のメニューから「重点7分野」と「用語」を選択すると、学習画面と滞在時間の計測が開始されます。")
-            st.stop()
-        selected_cat = cat_display_map[selected_label]
-
-        cur.execute("SELECT term_name FROM terms WHERE sub_category = ? ORDER BY term_name;", (selected_cat,))
-        terms = [row["term_name"] for row in cur.fetchall() if row["term_name"].strip() in EXP_105_SET]
-        selected_term = st.sidebar.selectbox(f"🔍 用語を選択（全{len(terms)}語）", ["-- 用語を選択してください --"] + list(terms))
-        if selected_term == "-- 用語を選択してください --":
-            st.info("👈 左のメニューから学習したい「用語」を選択すると、解説と滞在時間の計測が開始されます。")
-            st.stop()
+        cur.execute(f"""
+            SELECT term_name FROM terms
+            WHERE term_name IN ({placeholders})
+            ORDER BY term_name;
+        """, EXP_TERMS)
+        all_21 = [r["term_name"] for r in cur.fetchall()]
+        selected_term = st.sidebar.selectbox(f"📖 学習用語を選択（全{len(all_21)}語）:", all_21)
 
     if selected_term:
         if st.session_state.get("exp_phase") == "active" and st.session_state.get("exp_start_time") is None:
@@ -667,46 +657,48 @@ if mode == "💡 用語学習":
 # ---------------------------------------------------------
 elif mode == "📝 問題演習":
     st.title("📝 基本情報技術者（科目A）問題演習")
-    st.caption("本番試験と同様に、「適切なものを選ぶ問題」と「不適切なものを選ぶ問題」がランダムに出題されます。")
+    st.caption("用語学習で扱う厳選21用語から、知識確認用の4択問題を10問セットで出題します。")
 
-    cur.execute("SELECT DISTINCT sub_category FROM terms_master WHERE question_text IS NOT NULL;")
-    raw_q_cats = [
-        r["sub_category"] for r in cur.fetchall()
-        if any(tc in str(r["sub_category"]) for tc in TARGET_7_CATEGORIES)
-    ]
-    sorted_q_cats = sort_categories(raw_q_cats)
+    def build_21_quiz_set(cursor, n_questions=10):
+        placeholders = ",".join(["?"] * len(EXP_TERMS))
+        cursor.execute(f"""
+            SELECT term_name FROM terms_master
+            WHERE term_name IN ({placeholders})
+              AND question_text IS NOT NULL AND TRIM(question_text) != ''
+            ORDER BY RANDOM();
+        """, EXP_TERMS)
+        all_q_terms = [r["term_name"] for r in cursor.fetchall()]
+        seen = st.session_state.get("seen_questions", set())
+        unseen = [t for t in all_q_terms if (t, "Q1") not in seen]
+        if len(unseen) >= n_questions:
+            picked = unseen[:n_questions]
+        else:
+            rest = [t for t in all_q_terms if t not in unseen]
+            picked = (unseen + rest)[:n_questions]
+        for t in picked:
+            seen.add((t, "Q1"))
+        st.session_state["seen_questions"] = seen
+        return [(t, "Q1") for t in picked]
 
     col_q1, col_q2 = st.columns([1, 2])
     with col_q1:
-        st.markdown("#### ⚙️ 演習セット設定")
-        q_options = ["重点7分野"]
-        q_map = {"重点7分野": "重点7分野"}
-        for qc in sorted_q_cats:
-            label = f"✨ {qc}"
-            q_options.append(label)
-            q_map[label] = qc
+        st.markdown("#### ⚙️ 演習設定")
+        st.info("📋 **出題範囲**: 厳選21用語（全分野共通）\n\n📝 **出題数**: 10問セット（重複なし）")
+        num_questions = 10
 
-        sel_q_label = st.selectbox("出題分野を選択", q_options)
-        sel_q_cat = q_map[sel_q_label]
-
-        num_questions = st.selectbox("出題問題数を選択", [10, 15, 20, 30], index=0, format_func=lambda x: f"{x} 問セット")
-
-        if st.button("🚀 新しい演習セットを開始（リセット）", type="secondary", use_container_width=True):
-            st.session_state["quiz_queue"] = build_weighted_question_set(cur, sel_q_cat, num_questions)
+        if st.button("🚀 新しい10問セットを開始", type="secondary", use_container_width=True):
+            st.session_state["quiz_queue"] = build_21_quiz_set(cur, num_questions)
             st.session_state["quiz_index"] = 0
             st.session_state["quiz_score"] = 0
             st.session_state["quiz_answered"] = False
-            st.session_state["quiz_config_sig"] = f"{sel_q_cat}_MIX_{num_questions}"
             st.session_state["q_start_time"] = time.time()
             st.rerun()
 
-    current_sig = f"{sel_q_cat}_MIX_{num_questions}"
-    if st.session_state.get("quiz_config_sig") != current_sig or "quiz_queue" not in st.session_state:
-        st.session_state["quiz_queue"] = build_weighted_question_set(cur, sel_q_cat, num_questions)
+    if "quiz_queue" not in st.session_state or not st.session_state["quiz_queue"]:
+        st.session_state["quiz_queue"] = build_21_quiz_set(cur, num_questions)
         st.session_state["quiz_index"] = 0
         st.session_state["quiz_score"] = 0
         st.session_state["quiz_answered"] = False
-        st.session_state["quiz_config_sig"] = current_sig
         st.session_state["q_start_time"] = time.time()
 
     queue = st.session_state.get("quiz_queue", [])
@@ -715,13 +707,13 @@ elif mode == "📝 問題演習":
 
     with col_q2:
         if total_in_set == 0:
-            st.warning("選択された条件に該当する問題が見つかりませんでした。別の分野をお試しください。")
+            st.warning("出題可能な問題が見つかりませんでした。")
         elif idx >= total_in_set:
             score = st.session_state.get("quiz_score", 0)
             rate = (score / total_in_set) * 100
-            st.success(f"🎊 演習セット完了！ 成績: **{score} / {total_in_set} 問正解（正答率 {rate:.1f}%）**")
-            if st.button("🔄 同じ設定でもう1セット解く", type="primary"):
-                st.session_state["quiz_queue"] = build_weighted_question_set(cur, sel_q_cat, num_questions)
+            st.success(f"🎊 10問セット完了！ 成績: **{score} / {total_in_set} 問正解（正答率 {rate:.1f}%）**")
+            if st.button("🔄 次の10問セットを解く", type="primary"):
+                st.session_state["quiz_queue"] = build_21_quiz_set(cur, num_questions)
                 st.session_state["quiz_index"] = 0
                 st.session_state["quiz_score"] = 0
                 st.session_state["quiz_answered"] = False
@@ -729,125 +721,66 @@ elif mode == "📝 問題演習":
                 st.rerun()
         else:
             st.progress((idx + 1) / total_in_set, text=f"進捗: 第 {idx + 1} 問 / 全 {total_in_set} 問 （現在の正解数: {st.session_state.get('quiz_score', 0)}問）")
-            current_item = queue[idx]
-            # 旧形式(str)との互換性を保ちつつ (term_name, q_type_code) を展開
-            if isinstance(current_item, (tuple, list)):
-                current_term, q_type_code = current_item[0], current_item[1]
-            else:
-                current_term, q_type_code = current_item, "Q1"
-
+            current_term, _ = queue[idx]
             cur.execute("SELECT * FROM terms_master WHERE term_name = ?;", (current_term,))
             q_data = cur.fetchone()
 
             if q_data:
-                
-                if q_type_code == "Q1":
-                    st.markdown(f"#### Q{idx + 1}. {q_data['question_text']}")
-                    choices = [
-                        f"ア: {q_data['choice_a']}",
-                        f"イ: {q_data['choice_b']}",
-                        f"ウ: {q_data['choice_c']}",
-                        f"エ: {q_data['choice_d']}"
-                    ]
-                    ans = st.radio("あなたの回答:", choices, key=f"q1_{idx}_{q_data['term_name']}")
+                st.markdown(f"#### Q{idx + 1}. {q_data['question_text']}")
+                choices = [
+                    f"ア: {q_data['choice_a']}",
+                    f"イ: {q_data['choice_b']}",
+                    f"ウ: {q_data['choice_c']}",
+                    f"エ: {q_data['choice_d']}"
+                ]
+                ans = st.radio("あなたの回答:", choices, key=f"q1_{idx}_{q_data['term_name']}")
 
-                    if st.button("解答を送信", type="primary", key=f"btn_submit_q1_{idx}", disabled=st.session_state.get("quiz_answered", False)):
-                        resp_sec = round(time.time() - st.session_state.get("q_start_time", time.time()), 1)
-                        correct = q_data["correct_ans"]
-                        is_corr = 1 if ans.startswith(correct) else 0
-                        ts = now_jst_str()
-                        uid = st.session_state["user_id"]
+                if st.button("解答を送信", type="primary", key=f"btn_submit_q1_{idx}", disabled=st.session_state.get("quiz_answered", False)):
+                    resp_sec = round(time.time() - st.session_state.get("q_start_time", time.time()), 1)
+                    correct = q_data["correct_ans"]
+                    is_corr = 1 if ans.startswith(correct) else 0
+                    ts = now_jst_str()
+                    uid = st.session_state["user_id"]
 
-                        log_conn = get_log_db()
-                        log_cur = log_conn.cursor()
-                        log_cur.execute("""
-                            INSERT INTO quiz_logs (user_id, term_name, question_type, selected_choice, is_correct, response_time_seconds, answered_at)
-                            VALUES (?, ?, 'Q1', ?, ?, ?, ?);
-                        """, (uid, q_data["term_name"], ans[:1], is_corr, resp_sec, ts))
-                        log_conn.commit()
-                        log_conn.close()
+                    lconn = get_log_db()
+                    lcur = lconn.cursor()
+                    lcur.execute("""
+                        INSERT INTO quiz_logs (user_id, term_name, question_type, selected_choice, is_correct, response_time_seconds, answered_at)
+                        VALUES (?, ?, 'Q1', ?, ?, ?, ?);
+                    """, (uid, q_data["term_name"], ans[:1], is_corr, resp_sec, ts))
+                    lconn.commit()
+                    lconn.close()
 
-                        append_log_to_github(ts, uid, "QUIZ_Q1", q_data["term_name"], ans[:1], is_corr, resp_sec)
+                    append_log_to_github(ts, uid, "QUIZ_Q1", q_data["term_name"], ans[:1], is_corr, resp_sec)
 
-                        st.session_state["quiz_answered"] = True
-                        st.session_state["last_is_corr"] = is_corr
-                        st.session_state["last_resp_sec"] = resp_sec
-                        if is_corr:
-                            st.session_state["quiz_score"] += 1
+                    st.session_state["quiz_answered"] = True
+                    st.session_state["last_is_corr"] = is_corr
+                    st.session_state["last_resp_sec"] = resp_sec
+                    if is_corr:
+                        st.session_state["quiz_score"] += 1
+                    st.rerun()
+
+                if st.session_state.get("quiz_answered", False):
+                    correct = q_data["correct_ans"]
+                    if st.session_state.get("last_is_corr"):
+                        st.success(f"🎉 正解です！（正解: {correct} / 解答時間: {st.session_state.get('last_resp_sec')}秒）")
+                    else:
+                        st.error(f"不正解です。（正解: {correct} / 解答時間: {st.session_state.get('last_resp_sec')}秒）")
+
+                    if is_proposed:
+                        with st.expander("💡 初学者向け分かりやすい解説", expanded=True):
+                            st.write(q_data["explanation_beginner"])
+                        with st.expander("🔬 理系・技術的詳細解説", expanded=True):
+                            st.write(q_data["explanation_advanced"])
+                    else:
+                        with st.expander("📖 解説（標準・技術的詳細解説）", expanded=True):
+                            st.write(q_data["explanation_advanced"] or q_data["explanation_beginner"])
+
+                    if st.button("➡️ 次の問題へ進む", type="primary", key=f"next_q1_{idx}"):
+                        st.session_state["quiz_index"] += 1
+                        st.session_state["quiz_answered"] = False
+                        st.session_state["q_start_time"] = time.time()
                         st.rerun()
-
-                    if st.session_state.get("quiz_answered", False):
-                        correct = q_data["correct_ans"]
-                        if st.session_state.get("last_is_corr"):
-                            st.success(f"🎉 正解です！（正解: {correct} / 解答時間: {st.session_state.get('last_resp_sec')}秒）")
-                        else:
-                            st.error(f"不正解です。（正解: {correct} / 解答時間: {st.session_state.get('last_resp_sec')}秒）")
-
-                        if is_proposed:
-                            with st.expander("💡 初学者向け分かりやすい解説", expanded=True):
-                                st.write(q_data["explanation_beginner"])
-                            with st.expander("🔬 理系・技術的詳細解説", expanded=True):
-                                st.write(q_data["explanation_advanced"])
-
-                        if st.button("➡️ 次の問題へ進む", type="primary", key=f"next_q1_{idx}"):
-                            st.session_state["quiz_index"] += 1
-                            st.session_state["quiz_answered"] = False
-                            st.session_state["q_start_time"] = time.time()
-                            st.rerun()
-
-                else:
-                    st.markdown(f"#### Q{idx + 1}（不適切なものを選択）. {q_data['q2_question_text']}")
-                    choices2 = [
-                        f"ア: {q_data['q2_choice_a']}",
-                        f"イ: {q_data['q2_choice_b']}",
-                        f"ウ: {q_data['q2_choice_c']}",
-                        f"エ: {q_data['q2_choice_d']}"
-                    ]
-                    ans2 = st.radio("あなたの回答:", choices2, key=f"q2_{idx}_{q_data['term_name']}")
-
-                    if st.button("解答を送信", type="primary", key=f"btn_submit_q2_{idx}", disabled=st.session_state.get("quiz_answered", False)):
-                        resp_sec2 = round(time.time() - st.session_state.get("q_start_time", time.time()), 1)
-                        correct2 = q_data["q2_correct_ans"]
-                        is_corr2 = 1 if ans2.startswith(correct2) else 0
-                        ts2 = now_jst_str()
-                        uid = st.session_state["user_id"]
-
-                        log_conn = get_log_db()
-                        log_cur = log_conn.cursor()
-                        log_cur.execute("""
-                            INSERT INTO quiz_logs (user_id, term_name, question_type, selected_choice, is_correct, response_time_seconds, answered_at)
-                            VALUES (?, ?, 'Q2', ?, ?, ?, ?);
-                        """, (uid, q_data["term_name"], ans2[:1], is_corr2, resp_sec2, ts2))
-                        log_conn.commit()
-                        log_conn.close()
-
-                        append_log_to_github(ts2, uid, "QUIZ_Q2", q_data["term_name"], ans2[:1], is_corr2, resp_sec2)
-
-                        st.session_state["quiz_answered"] = True
-                        st.session_state["last_is_corr"] = is_corr2
-                        st.session_state["last_resp_sec"] = resp_sec2
-                        if is_corr2:
-                            st.session_state["quiz_score"] += 1
-                        st.rerun()
-
-                    if st.session_state.get("quiz_answered", False):
-                        correct2 = q_data["q2_correct_ans"]
-                        if st.session_state.get("last_is_corr"):
-                            st.success(f"🎉 正解です！（不適切な選択肢: {correct2} / 解答時間: {st.session_state.get('last_resp_sec')}秒）")
-                        else:
-                            st.error(f"不正解です。（正解: {correct2} / 解答時間: {st.session_state.get('last_resp_sec')}秒）")
-
-                        if is_proposed:
-                            with st.expander("💡 初学者向け分かりやすい解説", expanded=True):
-                                st.write(q_data["q2_exp_beginner_final"])
-                            with st.expander("🔬 理系・技術的詳細解説", expanded=True):
-                                st.write(q_data["q2_exp_advanced_final"])
-
-                        if st.button("➡️ 次の問題へ進む", type="primary", key=f"next_q2_{idx}"):
-                            st.session_state["quiz_index"] += 1
-                            st.session_state["quiz_answered"] = False
-                            st.session_state["q_start_time"] = time.time()
-                            st.rerun()
 
 # ---------------------------------------------------------
 # C. 学習履歴・分析ダッシュボード
