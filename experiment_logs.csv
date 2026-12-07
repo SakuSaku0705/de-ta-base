@@ -1308,3 +1308,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-07 11:07:56","user08","TERM_STUDY","DFD","view_baseline","-",20.1
 "2026-12-07 11:08:18","user08","TERM_STUDY","DHCP","view_baseline","-",20.1
 "2026-12-07 11:08:45","user08","TERM_STUDY","DMZ","view_baseline","-",25.5
+"2026-12-07 11:09:11","user08","TERM_STUDY","DNS","view_baseline","-",24.5
