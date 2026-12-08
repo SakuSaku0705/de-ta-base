@@ -1686,3 +1686,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 17:29:33","user13","QUIZ_Q1","DMZ","r1_ウ","1",17.4
 "2026-12-08 17:29:49","user13","QUIZ_Q1","B-treeインデックス","r1_ア","1",10.7
 "2026-12-08 17:30:34","user13","QUIZ_Q1","OSI基本参照モデル","r1_エ","0",41.0
+"2026-12-08 17:30:59","user13","QUIZ_Q1","BCP","r1_ア","1",6.0
