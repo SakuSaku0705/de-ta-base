@@ -1827,3 +1827,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 21:22:01","Tera04","QUIZ_Q1","OSI基本参照モデル","r1_ア","1",20.1
 "2026-12-08 21:22:29","Tera04","QUIZ_Q1","ARP","r1_ウ","0",20.7
 "2026-12-08 21:22:55","Tera04","EXP_FINISH","-","auto_finish_35m","-",0
+"2026-12-08 21:23:03","Tera04","LOGOUT","-","end_proposed","-",0
