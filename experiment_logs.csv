@@ -1886,3 +1886,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 22:30:01","Tera06","QUIZ_Q1","BLE","r1_エ","1",7.2
 "2026-12-08 22:30:11","Tera06","QUIZ_Q1","B-treeインデックス","r1_ア","1",5.7
 "2026-12-08 22:31:01","Tera06","QUIZ_Q1","WAF","r1_ア","1",46.3
+"2026-12-08 22:31:20","Tera06","QUIZ_Q1","E-R図","r2_ウ","1",8.9
