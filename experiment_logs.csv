@@ -1738,3 +1738,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 19:27:36","Tera02","QUIZ_Q1","UML","r1_ウ","1",12.5
 "2026-12-08 19:28:03","Tera02","QUIZ_Q1","PKI","r1_ウ","1",6.9
 "2026-12-08 19:28:39","Tera02","QUIZ_Q1","GPL","r1_イ","1",20.1
+"2026-12-08 19:29:19","Tera02","QUIZ_Q1","WAF","r2_ア","1",16.8
