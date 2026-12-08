@@ -1840,3 +1840,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 22:18:23","Tera06","TERM_STUDY","ARP","view_baseline","-",6.5
 "2026-12-08 22:18:39","Tera06","TERM_STUDY","B-treeインデックス","view_baseline","-",14.4
 "2026-12-08 22:19:09","Tera06","TERM_STUDY","BCP","view_baseline","-",27.8
+"2026-12-08 22:19:39","Tera06","TERM_STUDY","BI","view_baseline","-",28.5
