@@ -1942,3 +1942,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 22:43:25","Tera06","QUIZ_Q1","PKI","r2_ウ","1",3.7
 "2026-12-08 22:43:32","Tera06","QUIZ_Q1","WAF","r2_ア","1",2.5
 "2026-12-08 22:43:40","Tera06","QUIZ_Q1","BCP","r2_ア","1",3.5
+"2026-12-08 22:43:46","Tera06","QUIZ_Q1","PKI","r2_ウ","1",2.6
