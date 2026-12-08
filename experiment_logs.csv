@@ -1370,3 +1370,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:15:07","user14","TERM_STUDY","BI","view_baseline","-",7.3
 "2026-12-08 13:15:12","user15","TERM_STUDY","ACID特性","view_proposed","-",106.0
 "2026-12-08 13:15:20","user12","TERM_STUDY","WAF","view_baseline","-",22.8
+"2026-12-08 13:15:24","user14","TERM_STUDY","BLE","view_baseline","-",9.2
