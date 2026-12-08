@@ -1704,3 +1704,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 19:07:47","Tera02","TERM_STUDY","BI","view_baseline","-",20.3
 "2026-12-08 19:08:10","Tera02","TERM_STUDY","BLE","view_baseline","-",21.8
 "2026-12-08 19:08:41","Tera02","TERM_STUDY","CISC","view_baseline","-",29.2
+"2026-12-08 19:09:04","Tera02","TERM_STUDY","DFD","view_baseline","-",21.0
