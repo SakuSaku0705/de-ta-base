@@ -1878,3 +1878,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 22:28:17","あおい","TERM_STUDY","DFD","view_proposed","-",4.0
 "2026-12-08 22:28:27","あおい","TERM_STUDY","DHCP","view_proposed","-",8.6
 "2026-12-08 22:28:33","あおい","TERM_STUDY","DMZ","view_proposed","-",4.1
+"2026-12-08 22:28:43","Tera06","QUIZ_Q1","UML","r1_ウ","1",4.3
