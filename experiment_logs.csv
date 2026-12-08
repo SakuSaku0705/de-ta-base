@@ -1801,3 +1801,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 21:07:10","Tera04","TERM_STUDY","OC曲線","view_proposed","-",45.7
 "2026-12-08 21:08:10","Tera04","TERM_STUDY","OSI基本参照モデル","view_proposed","-",57.9
 "2026-12-08 21:09:11","Tera04","TERM_STUDY","PKI","view_proposed","-",58.5
+"2026-12-08 21:09:29","Tera04","TERM_STUDY","ROM","view_proposed","-",16.7
