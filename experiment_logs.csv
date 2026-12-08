@@ -1803,3 +1803,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 21:09:11","Tera04","TERM_STUDY","PKI","view_proposed","-",58.5
 "2026-12-08 21:09:29","Tera04","TERM_STUDY","ROM","view_proposed","-",16.7
 "2026-12-08 21:10:27","Tera04","TERM_STUDY","UML","view_proposed","-",55.5
+"2026-12-08 21:11:43","Tera04","TERM_STUDY","WAF","view_proposed","-",74.5
