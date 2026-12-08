@@ -1497,3 +1497,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:36:11","user12","TERM_STUDY","DNS","view_baseline","-",14.3
 "2026-12-08 13:36:13","user14","TERM_STUDY","CISC","view_baseline","-",34.1
 "2026-12-08 13:36:22","user12","TERM_STUDY","E-R図","view_baseline","-",8.9
+"2026-12-08 13:36:24","user14","TERM_STUDY","DFD","view_baseline","-",9.6
