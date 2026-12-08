@@ -1360,3 +1360,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:13:26","user15","TIMER_START","ACID特性","first_term_displayed_25m","-",0
 "2026-12-08 13:13:30","user14","LOGIN","-","login_baseline","-",0
 "2026-12-08 13:13:32","user14","TIMER_START","ACID特性","first_term_displayed_25m","-",0
+"2026-12-08 13:13:42","user14","TERM_STUDY","ACID特性","view_baseline","-",9.3
