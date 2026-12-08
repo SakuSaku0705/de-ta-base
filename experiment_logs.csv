@@ -1789,3 +1789,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 20:59:44","Tera04","TERM_STUDY","DFD","view_proposed","-",51.2
 "2026-12-08 21:00:47","Tera04","TERM_STUDY","DHCP","view_proposed","-",61.9
 "2026-12-08 21:01:06","Tera03","LOGIN","-","login_proposed","-",0
+"2026-12-08 21:01:44","Tera04","TERM_STUDY","DMZ","view_proposed","-",55.0
