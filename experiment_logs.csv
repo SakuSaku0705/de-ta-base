@@ -1671,3 +1671,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 17:23:31","user13","TERM_STUDY","PKI","view_proposed","-",21.2
 "2026-12-08 17:23:42","user13","TERM_STUDY","API","view_proposed","-",9.7
 "2026-12-08 17:23:51","user13","TERM_STUDY","ARP","view_proposed","-",6.8
+"2026-12-08 17:24:07","user13","QUIZ_Q1","ROM","r1_エ","1",15.0
