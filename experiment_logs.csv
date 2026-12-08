@@ -1402,3 +1402,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:19:29","user14","TERM_STUDY","ARP","view_baseline","-",33.0
 "2026-12-08 13:19:34","user12","TERM_STUDY","E-R図","view_baseline","-",24.7
 "2026-12-08 13:19:38","user15","TERM_STUDY","DNS","view_proposed","-",7.1
+"2026-12-08 13:19:48","user14","TERM_STUDY","B-treeインデックス","view_baseline","-",18.1
