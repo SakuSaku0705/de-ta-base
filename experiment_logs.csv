@@ -1717,3 +1717,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 19:15:35","Tera02","TERM_STUDY","ROM","view_baseline","-",19.2
 "2026-12-08 19:16:35","Tera02","TERM_STUDY","UML","view_baseline","-",58.0
 "2026-12-08 19:17:08","Tera02","TERM_STUDY","WAF","view_baseline","-",31.4
+"2026-12-08 19:17:31","Tera02","QUIZ_Q1","WAF","r1_ア","1",21.2
