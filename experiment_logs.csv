@@ -1755,3 +1755,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 19:32:28","Tera02","QUIZ_Q1","B-treeインデックス","r2_ア","1",4.7
 "2026-12-08 19:33:14","Tera02","QUIZ_Q1","DMZ","r2_ウ","1",7.1
 "2026-12-08 19:33:30","Tera02","QUIZ_Q1","E-R図","r2_ウ","1",5.0
+"2026-12-08 19:33:45","Tera02","QUIZ_Q1","DFD","r2_ア","1",8.0
