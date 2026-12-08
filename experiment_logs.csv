@@ -1823,3 +1823,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 21:20:30","Tera04","QUIZ_Q1","ROM","r1_エ","1",7.7
 "2026-12-08 21:20:47","Tera04","QUIZ_Q1","BI","r1_エ","1",10.6
 "2026-12-08 21:21:07","Tera04","QUIZ_Q1","DMZ","r1_ウ","1",15.9
+"2026-12-08 21:21:34","Tera04","QUIZ_Q1","DFD","r1_ア","1",16.7
