@@ -1907,3 +1907,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 22:37:19","Tera06","QUIZ_Q1","DFD","r2_ア","1",7.9
 "2026-12-08 22:37:24","Tera06","QUIZ_Q1","UML","r2_ウ","1",1.8
 "2026-12-08 22:37:37","Tera06","QUIZ_Q1","WAF","r2_ア","1",4.2
+"2026-12-08 22:37:43","Tera06","QUIZ_Q1","UML","r2_ウ","1",2.8
