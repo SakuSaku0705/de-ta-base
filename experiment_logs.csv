@@ -1694,3 +1694,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 17:32:58","user13","QUIZ_Q1","GPL","r1_イ","1",15.4
 "2026-12-08 17:33:55","user13","EXP_FINISH","-","auto_finish_35m","-",0
 "2026-12-08 17:34:03","user13","LOGOUT","-","end_proposed","-",0
+"2026-12-08 19:03:57","Tera02","LOGIN","-","login_baseline","-",0
