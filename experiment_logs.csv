@@ -1510,3 +1510,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:37:40","user12","TERM_STUDY","OSI基本参照モデル","view_baseline","-",14.0
 "2026-12-08 13:37:45","user14","TERM_STUDY","GPL","view_baseline","-",9.0
 "2026-12-08 13:37:49","user15","QUIZ_Q1","ROM","イ","0",21.8
+"2026-12-08 13:37:52","user14","TERM_STUDY","GRANT文","view_baseline","-",5.5
