@@ -1481,3 +1481,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:33:16","user12","TERM_STUDY","DFD","view_baseline","-",16.2
 "2026-12-08 13:33:47","user14","TERM_STUDY","OC曲線","view_baseline","-",55.2
 "2026-12-08 13:34:02","user14","TERM_STUDY","ACID特性","view_baseline","-",13.6
+"2026-12-08 13:34:04","user15","TERM_STUDY","BCP","view_proposed","-",207.6
