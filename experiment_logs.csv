@@ -1625,3 +1625,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 17:03:16","user13","TERM_STUDY","BI","view_proposed","-",35.3
 "2026-12-08 17:03:52","user13","TERM_STUDY","BLE","view_proposed","-",34.0
 "2026-12-08 17:04:59","user13","TERM_STUDY","CISC","view_proposed","-",65.8
+"2026-12-08 17:05:27","user13","TERM_STUDY","DFD","view_proposed","-",25.1
