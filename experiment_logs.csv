@@ -1808,3 +1808,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 21:12:07","Tera03","TERM_STUDY","BI","view_proposed","-",390.7
 "2026-12-08 21:12:43","Tera04","QUIZ_Q1","UML","r1_ウ","1",21.8
 "2026-12-08 21:13:59","Tera04","QUIZ_Q1","DHCP","r1_エ","0",68.3
+"2026-12-08 21:14:23","Tera04","QUIZ_Q1","GRANT文","r1_ウ","1",8.8
