@@ -1478,3 +1478,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:32:33","user14","TERM_STUDY","GPL","view_baseline","-",9.0
 "2026-12-08 13:32:50","user14","TERM_STUDY","GRANT文","view_baseline","-",14.7
 "2026-12-08 13:32:58","user12","TERM_STUDY","CISC","view_baseline","-",30.6
+"2026-12-08 13:33:16","user12","TERM_STUDY","DFD","view_baseline","-",16.2
