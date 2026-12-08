@@ -1559,3 +1559,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:45:23","user12","QUIZ_Q1","DFD","イ","1",8.1
 "2026-12-08 13:45:29","user14","QUIZ_Q1","OC曲線","イ","1",12.2
 "2026-12-08 13:45:43","user12","QUIZ_Q1","GRANT文","ア","0",16.5
+"2026-12-08 13:45:56","user14","QUIZ_Q1","BI","エ","1",12.4
