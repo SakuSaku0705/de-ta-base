@@ -1374,3 +1374,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:15:37","user15","TERM_STUDY","API","view_proposed","-",22.9
 "2026-12-08 13:15:43","user14","TERM_STUDY","CISC","view_baseline","-",17.2
 "2026-12-08 13:15:54","user14","TERM_STUDY","DFD","view_baseline","-",8.7
+"2026-12-08 13:16:03","user12","TERM_STUDY","UML","view_baseline","-",41.0
