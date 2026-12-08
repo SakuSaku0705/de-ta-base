@@ -1929,3 +1929,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 22:41:13","Tera06","QUIZ_Q1","DMZ","r2_ウ","1",5.0
 "2026-12-08 22:41:18","Tera06","QUIZ_Q1","GRANT文","r2_ウ","1",1.9
 "2026-12-08 22:41:39","Tera06","QUIZ_Q1","OC曲線","r2_イ","1",9.4
+"2026-12-08 22:41:48","Tera06","QUIZ_Q1","GPL","r2_イ","1",5.9
