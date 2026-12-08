@@ -1895,3 +1895,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 22:32:05","Tera06","QUIZ_Q1","ACID特性","r2_ウ","0",6.8
 "2026-12-08 22:32:06","Tera06","QUIZ_Q1","ACID特性","r2_ウ","0",8.5
 "2026-12-08 22:32:22","Tera06","QUIZ_Q1","GPL","r2_イ","1",4.1
+"2026-12-08 22:32:30","Tera06","QUIZ_Q1","PKI","r2_ウ","1",4.9
