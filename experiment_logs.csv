@@ -1711,3 +1711,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 19:12:06","Tera02","TERM_STUDY","E-R図","view_baseline","-",61.2
 "2026-12-08 19:13:07","Tera02","TERM_STUDY","GPL","view_baseline","-",59.6
 "2026-12-08 19:14:06","Tera02","TERM_STUDY","GRANT文","view_baseline","-",57.0
+"2026-12-08 19:14:22","Tera02","TERM_STUDY","OC曲線","view_baseline","-",13.9
