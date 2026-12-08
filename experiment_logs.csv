@@ -1526,3 +1526,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:39:57","user14","QUIZ_Q1","API","イ","1",17.1
 "2026-12-08 13:40:16","user12","QUIZ_Q1","UML","ア","0",21.7
 "2026-12-08 13:40:17","user12","QUIZ_Q1","UML","ア","0",23.4
+"2026-12-08 13:40:32","user14","QUIZ_Q1","ACID特性","エ","1",11.1
