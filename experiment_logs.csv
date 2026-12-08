@@ -1932,3 +1932,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 22:41:48","Tera06","QUIZ_Q1","GPL","r2_イ","1",5.9
 "2026-12-08 22:41:53","Tera06","QUIZ_Q1","DMZ","r2_ウ","1",2.5
 "2026-12-08 22:42:05","Tera06","QUIZ_Q1","WAF","r2_ア","1",8.1
+"2026-12-08 22:42:20","Tera06","QUIZ_Q1","ARP","r2_ア","1",11.6
