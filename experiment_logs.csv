@@ -1448,3 +1448,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:26:32","user14","TERM_STUDY","DMZ","view_baseline","-",16.0
 "2026-12-08 13:26:42","user15","QUIZ_Q1","OC曲線","イ","1",7.8
 "2026-12-08 13:26:50","user14","TERM_STUDY","DNS","view_baseline","-",15.6
+"2026-12-08 13:26:57","user15","QUIZ_Q1","E-R図","ウ","1",8.1
