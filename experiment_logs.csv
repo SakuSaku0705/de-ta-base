@@ -1423,3 +1423,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:22:48","user14","TERM_STUDY","API","view_baseline","-",32.6
 "2026-12-08 13:23:11","user14","TERM_STUDY","ACID特性","view_baseline","-",21.1
 "2026-12-08 13:23:24","user12","TERM_STUDY","BLE","view_baseline","-",44.6
+"2026-12-08 13:23:26","user15","TERM_STUDY","WAF","view_proposed","-",49.9
