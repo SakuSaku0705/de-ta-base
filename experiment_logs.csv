@@ -1365,3 +1365,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:14:25","user12","TERM_STUDY","ACID特性","view_baseline","-",52.2
 "2026-12-08 13:14:34","user14","TERM_STUDY","ARP","view_baseline","-",14.4
 "2026-12-08 13:14:51","user12","TERM_STUDY","API","view_baseline","-",24.1
+"2026-12-08 13:14:56","user12","TERM_STUDY","ARP","view_baseline","-",3.7
