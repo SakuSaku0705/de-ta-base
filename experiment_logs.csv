@@ -1682,3 +1682,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 17:28:11","user13","QUIZ_Q1","DFD","r1_ア","1",34.9
 "2026-12-08 17:28:29","user13","QUIZ_Q1","DNS","r1_イ","1",7.9
 "2026-12-08 17:28:43","user13","QUIZ_Q1","BLE","r1_エ","1",10.6
+"2026-12-08 17:29:06","user13","QUIZ_Q1","DHCP","r1_ア","1",16.2
