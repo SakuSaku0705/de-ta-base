@@ -1632,3 +1632,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 17:07:27","user13","TERM_STUDY","E-R図","view_proposed","-",23.8
 "2026-12-08 17:08:03","user13","TERM_STUDY","GPL","view_proposed","-",34.1
 "2026-12-08 17:08:42","user13","TERM_STUDY","GRANT文","view_proposed","-",36.6
+"2026-12-08 17:08:59","user13","TERM_STUDY","OC曲線","view_proposed","-",15.9
