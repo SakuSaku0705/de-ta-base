@@ -1591,3 +1591,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:57:48","aoi","TERM_STUDY","ACID特性","view_proposed","-",7.0
 "2026-12-08 13:58:08","aoi","TERM_STUDY","BCP","view_proposed","-",18.2
 "2026-12-08 13:58:15","aoi","TERM_STUDY","PKI","view_proposed","-",4.9
+"2026-12-08 13:58:46","test03","LOGIN","-","login_proposed","-",0
