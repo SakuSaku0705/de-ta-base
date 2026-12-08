@@ -1806,3 +1806,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 21:11:43","Tera04","TERM_STUDY","WAF","view_proposed","-",74.5
 "2026-12-08 21:12:01","Tera04","QUIZ_Q1","WAF","r1_ア","1",16.4
 "2026-12-08 21:12:07","Tera03","TERM_STUDY","BI","view_proposed","-",390.7
+"2026-12-08 21:12:43","Tera04","QUIZ_Q1","UML","r1_ウ","1",21.8
