@@ -1857,3 +1857,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 22:23:08","Tera06","TERM_STUDY","WAF","view_baseline","-",6.5
 "2026-12-08 22:23:16","Tera06","QUIZ_Q1","PKI","r1_ウ","1",350.6
 "2026-12-08 22:23:28","Tera06","QUIZ_Q1","DHCP","r1_ア","1",7.5
+"2026-12-08 22:23:37","Tera06","QUIZ_Q1","ARP","r1_ア","1",6.2
