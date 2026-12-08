@@ -1612,3 +1612,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 16:26:54","test01","LOGIN","-","login_proposed","-",0
 "2026-12-08 16:28:45","test01","TIMER_START","BI","first_term_selected","-",0
 "2026-12-08 16:28:51","test01","TERM_STUDY","BI","view_proposed","-",5.8
+"2026-12-08 16:28:56","test01","QUIZ_Q1","DNS","r1_イ","1",3.1
