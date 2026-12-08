@@ -1382,3 +1382,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:16:35","user14","TERM_STUDY","DNS","view_baseline","-",12.9
 "2026-12-08 13:16:43","user14","TERM_STUDY","E-R図","view_baseline","-",6.0
 "2026-12-08 13:16:55","user14","TERM_STUDY","GPL","view_baseline","-",9.6
+"2026-12-08 13:16:59","user15","TERM_STUDY","BCP","view_proposed","-",25.6
