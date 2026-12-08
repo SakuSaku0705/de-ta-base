@@ -1791,3 +1791,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 21:01:06","Tera03","LOGIN","-","login_proposed","-",0
 "2026-12-08 21:01:44","Tera04","TERM_STUDY","DMZ","view_proposed","-",55.0
 "2026-12-08 21:02:05","Tera03","LOGIN","-","login_proposed","-",0
+"2026-12-08 21:02:44","Tera04","TERM_STUDY","DNS","view_proposed","-",57.2
