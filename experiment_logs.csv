@@ -1441,3 +1441,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:25:46","user14","TERM_STUDY","CISC","view_baseline","-",36.7
 "2026-12-08 13:26:01","user14","TERM_STUDY","DFD","view_baseline","-",13.0
 "2026-12-08 13:26:10","user15","QUIZ_Q1","GPL","エ","0",19.7
+"2026-12-08 13:26:15","user14","TERM_STUDY","DHCP","view_baseline","-",12.1
