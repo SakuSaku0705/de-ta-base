@@ -1648,3 +1648,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 17:14:45","user13","TERM_STUDY","DHCP","view_proposed","-",28.0
 "2026-12-08 17:15:47","user13","TERM_STUDY","DMZ","view_proposed","-",60.4
 "2026-12-08 17:16:02","user13","TERM_STUDY","DNS","view_proposed","-",12.8
+"2026-12-08 17:16:46","user13","TERM_STUDY","GPL","view_proposed","-",42.9
