@@ -1583,3 +1583,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:48:18","user12","QUIZ_Q1","ACID特性","エ","1",16.0
 "2026-12-08 13:48:26","user12","QUIZ_Q1","BCP","ア","1",2.7
 "2026-12-08 13:48:33","user12","EXP_FINISH","-","auto_finish_35m","-",0
+"2026-12-08 13:48:37","user14","LOGOUT","-","end_baseline","-",0
