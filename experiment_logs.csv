@@ -1493,3 +1493,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:35:30","user15","QUIZ_Q1","BCP","ア","1",4.4
 "2026-12-08 13:35:37","user14","TERM_STUDY","BLE","view_baseline","-",7.7
 "2026-12-08 13:35:55","user12","TERM_STUDY","DMZ","view_baseline","-",47.7
+"2026-12-08 13:36:00","user15","QUIZ_Q1","WAF","ア","1",26.2
