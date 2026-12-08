@@ -1351,3 +1351,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-07 11:28:34","test01","TIMER_START","ACID特性","first_term_displayed_25m","-",0
 "2026-12-07 11:29:15","test01","TERM_STUDY","ACID特性","view_proposed","-",41.9
 "2026-12-08 12:51:24","test01","LOGIN","-","login_proposed","-",0
+"2026-12-08 12:51:27","test01","TIMER_START","ACID特性","first_term_displayed_25m","-",0
