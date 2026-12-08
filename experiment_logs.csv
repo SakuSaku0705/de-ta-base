@@ -1536,3 +1536,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:41:58","user15","QUIZ_Q1","E-R図","ウ","1",2.8
 "2026-12-08 13:42:08","user15","QUIZ_Q1","DNS","イ","1",5.9
 "2026-12-08 13:42:11","user12","QUIZ_Q1","OC曲線","イ","1",11.6
+"2026-12-08 13:42:19","user15","QUIZ_Q1","GPL","イ","1",6.3
