@@ -1396,3 +1396,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:18:36","user15","TERM_STUDY","CISC","view_proposed","-",23.4
 "2026-12-08 13:18:44","user12","TERM_STUDY","GRANT文","view_baseline","-",30.6
 "2026-12-08 13:18:54","user14","TERM_STUDY","ACID特性","view_baseline","-",7.8
+"2026-12-08 13:18:59","user15","TERM_STUDY","DFD","view_proposed","-",21.5
