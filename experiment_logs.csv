@@ -1690,3 +1690,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 17:31:30","user13","QUIZ_Q1","WAF","r1_イ","0",27.0
 "2026-12-08 17:32:00","user13","QUIZ_Q1","OC曲線","r1_イ","1",10.1
 "2026-12-08 17:32:15","user13","QUIZ_Q1","GRANT文","r1_ウ","1",9.1
+"2026-12-08 17:32:35","user13","QUIZ_Q1","BI","r1_ウ","0",14.1
