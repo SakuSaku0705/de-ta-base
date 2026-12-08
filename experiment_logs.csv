@@ -1566,3 +1566,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:46:37","user12","QUIZ_Q1","DNS","イ","1",4.0
 "2026-12-08 13:46:39","user14","QUIZ_Q1","DMZ","ウ","1",13.4
 "2026-12-08 13:46:49","user12","QUIZ_Q1","GPL","イ","1",7.5
+"2026-12-08 13:46:59","user12","QUIZ_Q1","ARP","ア","1",3.8
