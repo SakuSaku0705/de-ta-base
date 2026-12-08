@@ -1,9 +1,8 @@
 """
-【FE-AI Tutor】評価実験専用版（重点7分野・厳選用語限定）
+【FE-AI Tutor】評価実験版（重点7分野・厳選21用語限定）
 - 読み取り専用マスターDB（fe_study.db）と書き込み用ログDB（experiment_logs.db）を完全分離
-- Q1（適切なものを選択）とQ2（不適切なものを選択）のランダムミックス出題対応
-- 既存のUI・ログ計測・GitHub自動バックアップ機能を維持
-- 実験条件切り替え（提案型フル機能 vs 従来型シンプル表示）対応
+- 問題演習モード：登録済み全21問を「重複なし・順番ランダムシャッフル」で1周ずつ出題（何周でも反復可能）
+- GitHub REST API によるリアルタイムログ永続化・実験条件切り替え（提案型 vs 従来型）対応
 """
 
 import os
@@ -29,48 +28,27 @@ st.set_page_config(
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_FILE = os.path.join(BASE_DIR, "fe_study.db")
+LOG_DB_FILE = os.path.join(BASE_DIR, "experiment_logs.db")
+EXP_TERMS_FILE = os.path.join(BASE_DIR, "experiment_105_terms.json")
 
-# 厳選21用語リストの読み込み
-_exp_json_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "experiment_105_terms.json")
-with open(_exp_json_path, "r", encoding="utf-8") as _f:
+with open(EXP_TERMS_FILE, "r", encoding="utf-8") as _f:
     _raw_exp = json.load(_f)
-EXP_TERMS = [t.strip() for t in _raw_exp if isinstance(t, str) and t.strip()]
+if isinstance(_raw_exp, dict):
+    EXP_TERMS = [t.strip() for t in _raw_exp.get("terms", []) if isinstance(t, str) and t.strip()]
+else:
+    EXP_TERMS = [t.strip() for t in _raw_exp if isinstance(t, str) and t.strip()]
 
-LOG_DB_FILE = os.path.join(BASE_DIR, "experiment_logs.db")  # 書き込み用ログDBを分離
-EXP_TERMS_FILE = "experiment_105_terms.json"
+EXP_105_SET = set(EXP_TERMS)
 
 def get_db():
-    # マスターDBは読み取り専用モード（URI=True, mode=ro）で開く
     conn = sqlite3.connect(f"file:{DB_FILE}?mode=ro", uri=True, timeout=10.0)
     conn.row_factory = sqlite3.Row
     return conn
 
 def get_log_db():
-    # ログ書き込み用DBは別ファイルとして開く
     conn = sqlite3.connect(LOG_DB_FILE, timeout=10.0)
     conn.row_factory = sqlite3.Row
     return conn
-
-TARGET_7_CATEGORIES = [
-    "3. コンピュータ構成要素",
-    "5. ソフトウェア",
-    "9. データベース",
-    "10. ネットワーク",
-    "11. セキュリティ",
-    "12. システム開発技術",
-    "22. 企業活動"
-]
-
-# 本番試験（科目A）の出題比率に基づく重点7分野の重み係数（合計1.0）
-CATEGORY_WEIGHTS = {
-    "3. コンピュータ構成要素": 0.14,
-    "5. ソフトウェア": 0.12,
-    "9. データベース": 0.14,
-    "10. ネットワーク": 0.16,
-    "11. セキュリティ": 0.20,
-    "12. システム開発技術": 0.12,
-    "22. 企業活動": 0.12
-}
 
 st.markdown("""
 <style>
@@ -81,9 +59,7 @@ st.markdown("""
     .overview-title { font-size: 1.05rem; font-weight: 700; color: #1E293B; margin-bottom: 0.4rem; }
     .overview-text { font-size: 0.98rem; line-height: 1.6; color: #334155; }
     .content-box { background-color: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 1.2rem; line-height: 1.8; }
-    /* 問題演習の選択肢間に見やすい改行余白を追加 */
     div[data-testid="stRadio"] > div[role="radiogroup"] > label { margin-bottom: 12px !important; padding: 6px 10px; border-radius: 6px; line-height: 1.6; }
-    /* サイドバー全体の余白と要素間ギャップをコンパクトに調整 */
     [data-testid="stSidebarContent"] { padding-top: 1.2rem !important; }
     [data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: 0.45rem !important; }
     [data-testid="stSidebar"] hr { margin: 4px 0 16px 0 !important; }
@@ -91,50 +67,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# =========================================================
-# 実験対象用語の読み込み
-# =========================================================
-@st.cache_data
-def get_experiment_105_terms():
-    if os.path.exists(EXP_TERMS_FILE):
-        try:
-            with open(EXP_TERMS_FILE, "r", encoding="utf-8") as f:
-                data = json.load(f)
-                terms = data.get("terms", [])
-                if terms:
-                    return set(terms)
-        except Exception:
-            pass
-
-    conn = get_db()
-    cur = conn.cursor()
-    cur.execute("SELECT term_name FROM terms_master WHERE question_text IS NOT NULL AND TRIM(question_text) != ''")
-    valid_q_terms = {r["term_name"].strip() for r in cur.fetchall()}
-
-    selected = set()
-    for cat in TARGET_7_CATEGORIES:
-        cur.execute("SELECT term_name, image_path FROM terms WHERE sub_category LIKE ?", (f"%{cat}%",))
-        scored = []
-        for r in cur.fetchall():
-            t = r["term_name"].strip()
-            if t not in valid_q_terms:
-                continue
-            p = str(r["image_path"] or "").strip()
-            has_img = 1 if (p and p not in ("None", "nan") and os.path.exists(p)) else 0
-            scored.append((-has_img, t))
-        scored.sort()
-        for _, t in scored[:15]:
-            selected.add(t)
-    conn.close()
-    return selected
-
-EXP_105_SET = get_experiment_105_terms()
-
-# =========================================================
-# GitHub 自動ログ追記関数
-# =========================================================
 def append_log_to_github(timestamp_str, user_id, action_type, term_name, detail, is_correct, duration_sec):
-    """Streamlit Secretsに設定されたGitHubリポジトリのCSVファイルに1行追記する"""
     try:
         token = st.secrets.get("GITHUB_TOKEN")
         repo = st.secrets.get("GITHUB_REPO")
@@ -195,12 +128,10 @@ def append_log_to_github(timestamp_str, user_id, action_type, term_name, detail,
     except Exception:
         pass
 
-
 @st.cache_resource
 def init_log_tables():
     conn = get_log_db()
     cur = conn.cursor()
-    
     cur.execute("""
     CREATE TABLE IF NOT EXISTS quiz_logs (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -213,13 +144,6 @@ def init_log_tables():
         answered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
     """)
-    cur.execute("PRAGMA table_info(quiz_logs);")
-    q_cols = [c[1] for c in cur.fetchall()]
-    if "question_type" not in q_cols:
-        cur.execute("ALTER TABLE quiz_logs ADD COLUMN question_type TEXT DEFAULT 'Q1';")
-    if "response_time_seconds" not in q_cols:
-        cur.execute("ALTER TABLE quiz_logs ADD COLUMN response_time_seconds REAL DEFAULT 0;")
-
     cur.execute("""
     CREATE TABLE IF NOT EXISTS term_logs (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -229,27 +153,19 @@ def init_log_tables():
         viewed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
     """)
-    cur.execute("PRAGMA table_info(term_logs);")
-    t_cols = [c[1] for c in cur.fetchall()]
-    if "duration_seconds" not in t_cols:
-        cur.execute("ALTER TABLE term_logs ADD COLUMN duration_seconds REAL DEFAULT 0;")
-
     conn.commit()
     conn.close()
 
 init_log_tables()
 
-
 def now_jst_str():
     jst = datetime.timezone(datetime.timedelta(hours=9))
     return datetime.datetime.now(jst).strftime("%Y-%m-%d %H:%M:%S")
 
-
 def flush_term_duration():
-    """直前に閲覧していた用語の滞在時間を確定してログDBとGitHubに保存する"""
     if "active_term" in st.session_state and st.session_state["active_term"]:
         elapsed = round(time.time() - st.session_state["term_start_time"], 1)
-        if 1.0 <= elapsed <= 600.0:
+        if 1.0 <= elapsed <= 1800.0:
             ts = now_jst_str()
             uid = st.session_state["user_id"]
             tname = st.session_state["active_term"]
@@ -268,131 +184,6 @@ def flush_term_duration():
 
         st.session_state["active_term"] = None
 
-
-def assign_random_q_types(cur, term_names):
-    """用語リストの各用語に対して、未出題の問題タイプ(Q1/Q2)を優先して割り当てる"""
-    seen = st.session_state.setdefault("seen_questions", set())
-    result = []
-    for tname in term_names:
-        cur.execute(
-            "SELECT question_text, q2_question_text FROM terms_master WHERE term_name = ?;",
-            (tname,)
-        )
-        row = cur.fetchone()
-        if not row:
-            continue
-        available_types = []
-        if row["question_text"] and str(row["question_text"]).strip():
-            available_types.append("Q1")
-        # if row["q2_question_text"] and str(row["q2_question_text"]).strip():
-        #     available_types.append("Q2")
-        unseen_types = [qt for qt in available_types if (tname, qt) not in seen]
-        if unseen_types:
-            chosen_qt = random.choice(unseen_types)
-            result.append((tname, chosen_qt))
-            seen.add((tname, chosen_qt))
-    return result
-
-
-def build_weighted_question_set(cur, sel_cat, num_questions):
-    """
-    実験対象用語（EXP_105_SET）の中から、既出問題(term_name, q_type)を除外したうえで
-    本番出題比率または指定分野でランダム抽出し、[(term_name, q_type), ...] を返す
-    """
-    seen = st.session_state.setdefault("seen_questions", set())
-
-    def get_unseen_pool_for_cat(cat_filter, exact=False):
-        if exact:
-            cur.execute(
-                "SELECT term_name, question_text, q2_question_text FROM terms_master WHERE sub_category = ?;",
-                (cat_filter,)
-            )
-        elif cat_filter is not None:
-            cur.execute(
-                "SELECT term_name, question_text, q2_question_text FROM terms_master WHERE sub_category LIKE ?;",
-                (f"%{cat_filter}%",)
-            )
-        else:
-            cur.execute("SELECT term_name, question_text, q2_question_text FROM terms_master;")
-
-        pool = []
-        for r in cur.fetchall():
-            t = r["term_name"].strip()
-            if t not in EXP_105_SET:
-                continue
-            if r["question_text"] and str(r["question_text"]).strip() and (t, "Q1") not in seen:
-                pool.append((t, "Q1"))
-            # Q2 excluded from pool
-        return pool
-
-    # 対象範囲の未出題問題が0件になった場合のみ、対象範囲の履歴をリセット
-    check_pool = get_unseen_pool_for_cat(None if sel_cat == "重点7分野" else sel_cat, exact=(sel_cat != "重点7分野"))
-    if not check_pool:
-        if sel_cat == "重点7分野":
-            seen.clear()
-        else:
-            cur.execute("SELECT term_name FROM terms_master WHERE sub_category = ?;", (sel_cat,))
-            cat_terms = {r["term_name"].strip() for r in cur.fetchall()}
-            seen.difference_update({item for item in seen if item[0] in cat_terms})
-
-    sampled_pairs = []
-
-    if sel_cat == "重点7分野":
-        allocations = {}
-        allocated_sum = 0
-        for cat, weight in CATEGORY_WEIGHTS.items():
-            cnt = int(math.floor(num_questions * weight))
-            allocations[cat] = cnt
-            allocated_sum += cnt
-
-        remainder = num_questions - allocated_sum
-        sorted_cats_by_weight = sorted(CATEGORY_WEIGHTS.keys(), key=lambda c: CATEGORY_WEIGHTS[c], reverse=True)
-        for i in range(remainder):
-            target_c = sorted_cats_by_weight[i % len(sorted_cats_by_weight)]
-            allocations[target_c] += 1
-
-        for cat, target_cnt in allocations.items():
-            if target_cnt <= 0:
-                continue
-            pool = get_unseen_pool_for_cat(cat, exact=False)
-            random.shuffle(pool)
-            picked = []
-            used_terms = {p[0] for p in sampled_pairs}
-            for item in pool:
-                if item[0] not in used_terms:
-                    picked.append(item)
-                    used_terms.add(item[0])
-                    if len(picked) == target_cnt:
-                        break
-            if len(picked) < target_cnt:
-                for item in pool:
-                    if item not in picked:
-                        picked.append(item)
-                        if len(picked) == target_cnt:
-                            break
-            sampled_pairs.extend(picked)
-
-        if len(sampled_pairs) < num_questions:
-            shortage = num_questions - len(sampled_pairs)
-            all_pool = [p for p in get_unseen_pool_for_cat(None) if p not in sampled_pairs]
-            random.shuffle(all_pool)
-            sampled_pairs.extend(all_pool[:shortage])
-
-        random.shuffle(sampled_pairs)
-    else:
-        pool = get_unseen_pool_for_cat(sel_cat, exact=True)
-        random.shuffle(pool)
-        sampled_pairs = pool[:num_questions]
-
-    for item in sampled_pairs[:num_questions]:
-        seen.add(item)
-
-    return sampled_pairs[:num_questions]
-
-
-# =========================================================
-# 1. ログイン画面
-# =========================================================
 if "user_id" not in st.session_state:
     st.session_state["user_id"] = None
 if "active_term" not in st.session_state:
@@ -404,7 +195,7 @@ if "exp_condition" not in st.session_state:
 
 if not st.session_state["user_id"]:
     st.title("🎓 FE-AI Tutor ログイン（評価実験版）")
-    st.caption("基本情報技術者試験（科目A）重点7分野・厳選用語 学習支援システム")
+    st.caption("基本情報技術者試験（科目A）重点7分野・厳選21用語 学習支援システム")
     
     col1, col2 = st.columns([1, 1])
     with col1:
@@ -414,7 +205,7 @@ if not st.session_state["user_id"]:
             "実験条件（担当者の指示どおり選択してください）:",
             ["提案システム（図解・比喩・実例・詳細解説あり）", "比較用従来型（公式定義・問題演習のみ）"]
         )
-        if st.button("ログインして準備画面へ進む", type="primary"):
+        if st.button("ログインして学習画面へ進む", type="primary"):
             if user_input.strip():
                 uid = user_input.strip()
                 cond_code = "proposed" if "提案システム" in cond_label else "baseline"
@@ -423,18 +214,17 @@ if not st.session_state["user_id"]:
                 st.session_state["exp_phase"] = "active"
                 st.session_state["exp_start_time"] = None
                 st.session_state["active_term"] = None
-                st.session_state["seen_questions"] = set()
+                st.session_state["quiz_round"] = 1
                 append_log_to_github(now_jst_str(), uid, "LOGIN", "-", f"login_{cond_code}", "-", 0)
                 st.rerun()
             else:
                 st.warning("IDを入力してください。")
     with col2:
         st.info("""
-        **【評価実験の進行スケジュール（全25分）】**
-        - **ログイン後：** 準備・注意事項の確認画面が表示されます
-        - **タイマー開始：** 最初の1用語目の解説を表示した瞬間から35分間計測
-        - **学習方法：** 25分間は「💡 用語学習」と「📝 問題演習」を何度でも自由に行き来可能（演習後に用語へ戻って復習もできます）
-        - **25分経過後：** 自動的に終了画面へ切り替わります
+        **【利用ガイド（計35分）】**
+- **モード切り替え：** 左メニューのラジオボタンから「💡 用語学習」と「📝 問題演習」を切り替えられます。
+- **問題演習：** 登録されている全21問を重複なし・ランダム順で出題します。21問解き終わると次の周回に進めます。
+- **タイマー開始：** 最初の用語を選択した瞬間（または問題演習を表示した瞬間）から35分間カウントダウンします。
         """)
     st.stop()
 
@@ -442,10 +232,7 @@ conn = get_db()
 cur = conn.cursor()
 is_proposed = (st.session_state.get("exp_condition", "proposed") == "proposed")
 
-# =========================================================
-# 1.5 評価実験フェーズ＆25分タイマー自動制御
-# =========================================================
-TOTAL_SEC = 35 * 60   # 学習時間：合計25分（最初の1用語目表示で開始）
+TOTAL_SEC = 35 * 60
 
 if "exp_phase" not in st.session_state:
     st.session_state["exp_phase"] = "active"
@@ -462,7 +249,6 @@ if st.sidebar.button("ログアウト（緊急中断用）"):
     st.rerun()
 st.sidebar.markdown('<hr style="margin: 4px 0 16px 0; border: none; border-top: 1px solid #e2e8f0;">', unsafe_allow_html=True)
 
-# 経過時間に基づく終了判定（最初の1用語目を表示してから計測開始）
 exp_started = (st.session_state.get("exp_start_time") is not None)
 elapsed_total = (time.time() - st.session_state["exp_start_time"]) if exp_started else 0.0
 
@@ -472,14 +258,13 @@ if st.session_state["exp_phase"] == "active" and exp_started and elapsed_total >
     append_log_to_github(now_jst_str(), st.session_state["user_id"], "EXP_FINISH", "-", "auto_finish_35m", "-", 0)
     st.rerun()
 
-# 【終了フェーズ】25分経過後
 if st.session_state["exp_phase"] == "finished":
     st.title("🎉 35分間の学習が終了しました！")
     st.success("お疲れさまでした！すべての学習ログが正常に保存されました。")
     st.markdown("""
     ### 次のステップ
-    1. 下の **「ログアウトして終了する」** ボタンを押してください。
-    2. ブラウザのタブを閉じ、担当者の案内に従って **事後テスト（10問）** へ進んでください。
+1. 下の **「ログアウトして終了する」** ボタンを押してください。
+2. ブラウザのタブを閉じ、担当者の案内に従って **事後テスト（10問）** へ進んでください。
     """)
     if st.button("ログアウトして終了する", type="primary"):
         append_log_to_github(now_jst_str(), st.session_state["user_id"], "LOGOUT", "-", f"end_{st.session_state.get('exp_condition')}", "-", 0)
@@ -489,9 +274,6 @@ if st.session_state["exp_phase"] == "finished":
         st.rerun()
     st.stop()
 
-# =========================================================
-# 2. サイドバー（用語学習・問題演習を自由に選択可能）
-# =========================================================
 mode = st.sidebar.radio("📚 モードを選択", ["💡 用語学習", "📝 問題演習"])
 
 if mode != "💡 用語学習":
@@ -507,7 +289,7 @@ def _render_sidebar_timer():
             <div style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:8px; padding:10px; text-align:center; margin-bottom:18px;">
                 <div style="font-size:12px; font-weight:bold; color:#495057;">⏱️ 学習時間（開始待機中）</div>
                 <div style="font-size:32px; font-weight:800; color:#6c757d; letter-spacing:2px; line-height:1.2;">35:00</div>
-                <div style="font-size:11px; color:#008000; font-weight:bold;">最初の用語を表示すると開始します</div>
+                <div style="font-size:11px; color:#008000; font-weight:bold;">用語選択または演習開始で動き出します</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -521,7 +303,7 @@ def _render_sidebar_timer():
     st.markdown(
         f"""
         <div style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:8px; padding:10px; text-align:center; margin-bottom:18px;">
-            <div style="font-size:12px; font-weight:bold; color:#495057;">⏱️ 学習 残り時間（全25分）</div>
+            <div style="font-size:12px; font-weight:bold; color:#495057;">⏱️ 学習 残り時間（全35分）</div>
             <div style="font-size:32px; font-weight:800; color:{color}; letter-spacing:2px; line-height:1.2;">{m:02d}:{s:02d}</div>
             <div style="font-size:11px; color:#6c757d;">終了後、自動で終了画面へ切り替わります</div>
         </div>
@@ -540,25 +322,14 @@ with st.sidebar:
     else:
         _render_sidebar_timer()
 
-def sort_categories(cat_list):
-    def get_num(cat_str):
-        m = re.match(r"^(\d+)", cat_str)
-        return int(m.group(1)) if m else 999
-    return sorted(cat_list, key=get_num)
-
-# =========================================================
-# 3. モード別画面
-# =========================================================
-
-# ---------------------------------------------------------
-# A. 用語学習モード（重点7分野・厳選用語限定）
-# ---------------------------------------------------------
 if mode == "💡 用語学習":
     st.sidebar.subheader("🔍 用語を探す（全21語）")
     search_keyword = st.sidebar.text_input("キーワードで絞り込み (任意):", placeholder="例: DNS, BCP, 暗号...")
     selected_term = None
 
+    PLACEHOLDER_OPT = "--- 用語を選択してください ---"
     placeholders = ",".join(["?"] * len(EXP_TERMS))
+
     if search_keyword.strip():
         kw = f"%{search_keyword.strip()}%"
         cur.execute(f"""
@@ -569,7 +340,9 @@ if mode == "💡 用語学習":
         """, EXP_TERMS + [kw, kw])
         matched = [r["term_name"] for r in cur.fetchall()]
         if matched:
-            selected_term = st.sidebar.selectbox(f"検索結果 ({len(matched)}語):", matched)
+            choice_val = st.sidebar.selectbox(f"検索結果 ({len(matched)}語):", [PLACEHOLDER_OPT] + matched)
+            if choice_val != PLACEHOLDER_OPT:
+                selected_term = choice_val
         else:
             st.sidebar.warning(f"「{search_keyword}」に一致する用語はありません。")
     else:
@@ -579,14 +352,19 @@ if mode == "💡 用語学習":
             ORDER BY term_name;
         """, EXP_TERMS)
         all_21 = [r["term_name"] for r in cur.fetchall()]
-        selected_term = st.sidebar.selectbox(f"📖 学習用語を選択（全{len(all_21)}語）:", all_21)
+        choice_val = st.sidebar.selectbox(f"📖 学習用語を選択（全{len(all_21)}語）:", [PLACEHOLDER_OPT] + all_21)
+        if choice_val != PLACEHOLDER_OPT:
+            selected_term = choice_val
 
-    if selected_term:
-        if st.session_state.get("exp_phase") == "active" and st.session_state.get("exp_start_time") is None:
+    if not selected_term:
+        st.title("💡 用語学習モード")
+        st.info("👈 **左側のリストから用語を選択するとタイマーが開始します。**")
+    else:
+        if st.session_state.get("exp_start_time") is None:
             st.session_state["exp_start_time"] = time.time()
             st.session_state["active_term"] = selected_term
             st.session_state["term_start_time"] = time.time()
-            append_log_to_github(now_jst_str(), st.session_state["user_id"], "TIMER_START", selected_term, "first_term_displayed_25m", "-", 0)
+            append_log_to_github(now_jst_str(), st.session_state["user_id"], "TIMER_START", selected_term, "first_term_selected", "-", 0)
             st.rerun()
 
         if st.session_state["active_term"] != selected_term:
@@ -614,7 +392,6 @@ if mode == "💡 用語学習":
             </div>
             """, unsafe_allow_html=True)
 
-            # 提案システム（フル機能）の場合のみ図解と3タブ多層解説を表示
             if is_proposed:
                 img_path = tdata["image_path"]
                 if img_path and os.path.exists(img_path):
@@ -652,50 +429,30 @@ if mode == "💡 用語学習":
                     else:
                         st.warning("実用例は準備中です。")
 
-# ---------------------------------------------------------
-# B. 問題演習モード（Q1・Q2ランダムミックス出題）
-# ---------------------------------------------------------
 elif mode == "📝 問題演習":
-    st.title("📝 基本情報技術者（科目A）問題演習")
-    st.caption("用語学習で扱う厳選21用語から、知識確認用の4択問題を10問セットで出題します。")
+    if st.session_state.get("exp_start_time") is None:
+        st.session_state["exp_start_time"] = time.time()
 
-    def build_21_quiz_set(cursor, n_questions=10):
+    st.title("📝 基本情報技術者（科目A）問題演習")
+    st.caption("登録されている厳選21用語の4択問題を、重複なし・ランダム順で1周ずつ出題します。")
+
+    def build_full_shuffled_set(cursor):
+        """登録されている全21用語の問題を被りなし・ランダム順で1周分生成する"""
         placeholders = ",".join(["?"] * len(EXP_TERMS))
         cursor.execute(f"""
             SELECT term_name FROM terms_master
             WHERE term_name IN ({placeholders})
-              AND question_text IS NOT NULL AND TRIM(question_text) != ''
-            ORDER BY RANDOM();
+              AND question_text IS NOT NULL AND TRIM(question_text) != '';
         """, EXP_TERMS)
         all_q_terms = [r["term_name"] for r in cursor.fetchall()]
-        seen = st.session_state.get("seen_questions", set())
-        unseen = [t for t in all_q_terms if (t, "Q1") not in seen]
-        if len(unseen) >= n_questions:
-            picked = unseen[:n_questions]
-        else:
-            rest = [t for t in all_q_terms if t not in unseen]
-            picked = (unseen + rest)[:n_questions]
-        for t in picked:
-            seen.add((t, "Q1"))
-        st.session_state["seen_questions"] = seen
-        return [(t, "Q1") for t in picked]
+        random.shuffle(all_q_terms)
+        return [(t, "Q1") for t in all_q_terms]
 
-    col_q1, col_q2 = st.columns([1, 2])
-    with col_q1:
-        st.markdown("#### ⚙️ 演習設定")
-        st.info("📋 **出題範囲**: 厳選21用語（全分野共通）\n\n📝 **出題数**: 10問セット（重複なし）")
-        num_questions = 10
-
-        if st.button("🚀 新しい10問セットを開始", type="secondary", use_container_width=True):
-            st.session_state["quiz_queue"] = build_21_quiz_set(cur, num_questions)
-            st.session_state["quiz_index"] = 0
-            st.session_state["quiz_score"] = 0
-            st.session_state["quiz_answered"] = False
-            st.session_state["q_start_time"] = time.time()
-            st.rerun()
+    if "quiz_round" not in st.session_state:
+        st.session_state["quiz_round"] = 1
 
     if "quiz_queue" not in st.session_state or not st.session_state["quiz_queue"]:
-        st.session_state["quiz_queue"] = build_21_quiz_set(cur, num_questions)
+        st.session_state["quiz_queue"] = build_full_shuffled_set(cur)
         st.session_state["quiz_index"] = 0
         st.session_state["quiz_score"] = 0
         st.session_state["quiz_answered"] = False
@@ -704,6 +461,24 @@ elif mode == "📝 問題演習":
     queue = st.session_state.get("quiz_queue", [])
     idx = st.session_state.get("quiz_index", 0)
     total_in_set = len(queue)
+    current_round = st.session_state.get("quiz_round", 1)
+
+    col_q1, col_q2 = st.columns([1, 2])
+    with col_q1:
+        st.markdown("#### ⚙️ 演習ステータス")
+        st.info(
+            f"🔄 **現在の周回**: 第 {current_round} 周目\n\n"
+            f"📋 **出題範囲**: 厳選21用語（全{total_in_set}問）\n\n"
+            f"🔀 **出題方式**: 全問重複なし・ランダムシャッフル"
+        )
+
+        if st.button("🔀 最初からシャッフルし直す", type="secondary", use_container_width=True):
+            st.session_state["quiz_queue"] = build_full_shuffled_set(cur)
+            st.session_state["quiz_index"] = 0
+            st.session_state["quiz_score"] = 0
+            st.session_state["quiz_answered"] = False
+            st.session_state["q_start_time"] = time.time()
+            st.rerun()
 
     with col_q2:
         if total_in_set == 0:
@@ -711,17 +486,22 @@ elif mode == "📝 問題演習":
         elif idx >= total_in_set:
             score = st.session_state.get("quiz_score", 0)
             rate = (score / total_in_set) * 100
-            st.success(f"🎊 10問セット完了！ 成績: **{score} / {total_in_set} 問正解（正答率 {rate:.1f}%）**")
-            if st.button("🔄 次の10問セットを解く", type="primary"):
-                st.session_state["quiz_queue"] = build_21_quiz_set(cur, num_questions)
+            st.success(f"🎊 第 {current_round} 周目（全 {total_in_set} 問）完了！ 成績: **{score} / {total_in_set} 問正解（正答率 {rate:.1f}%）**")
+            st.markdown("全21問の演習を1周終えました。引き続き順番をシャッフルして次の周回に取り組めます。")
+            if st.button(f"🔄 第 {current_round + 1} 周目（全{total_in_set}問シャッフル）を始める", type="primary"):
+                st.session_state["quiz_round"] = current_round + 1
+                st.session_state["quiz_queue"] = build_full_shuffled_set(cur)
                 st.session_state["quiz_index"] = 0
                 st.session_state["quiz_score"] = 0
                 st.session_state["quiz_answered"] = False
                 st.session_state["q_start_time"] = time.time()
                 st.rerun()
         else:
-            st.progress((idx + 1) / total_in_set, text=f"進捗: 第 {idx + 1} 問 / 全 {total_in_set} 問 （現在の正解数: {st.session_state.get('quiz_score', 0)}問）")
             current_term, _ = queue[idx]
+            st.progress(
+                (idx + 1) / total_in_set,
+                text=f"【第{current_round}周目】 進捗: 第 {idx + 1} 問 / 全 {total_in_set} 問 （現在の正解数: {st.session_state.get('quiz_score', 0)}問）"
+            )
             cur.execute("SELECT * FROM terms_master WHERE term_name = ?;", (current_term,))
             q_data = cur.fetchone()
 
@@ -733,9 +513,9 @@ elif mode == "📝 問題演習":
                     f"ウ: {q_data['choice_c']}",
                     f"エ: {q_data['choice_d']}"
                 ]
-                ans = st.radio("あなたの回答:", choices, key=f"q1_{idx}_{q_data['term_name']}")
+                ans = st.radio("あなたの回答:", choices, key=f"q1_r{current_round}_{idx}_{q_data['term_name']}")
 
-                if st.button("解答を送信", type="primary", key=f"btn_submit_q1_{idx}", disabled=st.session_state.get("quiz_answered", False)):
+                if st.button("解答を送信", type="primary", key=f"btn_submit_r{current_round}_{idx}", disabled=st.session_state.get("quiz_answered", False)):
                     resp_sec = round(time.time() - st.session_state.get("q_start_time", time.time()), 1)
                     correct = q_data["correct_ans"]
                     is_corr = 1 if ans.startswith(correct) else 0
@@ -751,7 +531,7 @@ elif mode == "📝 問題演習":
                     lconn.commit()
                     lconn.close()
 
-                    append_log_to_github(ts, uid, "QUIZ_Q1", q_data["term_name"], ans[:1], is_corr, resp_sec)
+                    append_log_to_github(ts, uid, "QUIZ_Q1", q_data["term_name"], f"r{current_round}_{ans[:1]}", is_corr, resp_sec)
 
                     st.session_state["quiz_answered"] = True
                     st.session_state["last_is_corr"] = is_corr
@@ -776,41 +556,10 @@ elif mode == "📝 問題演習":
                         with st.expander("📖 解説（標準・技術的詳細解説）", expanded=True):
                             st.write(q_data["explanation_advanced"] or q_data["explanation_beginner"])
 
-                    if st.button("➡️ 次の問題へ進む", type="primary", key=f"next_q1_{idx}"):
+                    if st.button("➡️ 次の問題へ進む", type="primary", key=f"next_r{current_round}_{idx}"):
                         st.session_state["quiz_index"] += 1
                         st.session_state["quiz_answered"] = False
                         st.session_state["q_start_time"] = time.time()
                         st.rerun()
-
-# ---------------------------------------------------------
-# C. 学習履歴・分析ダッシュボード
-# ---------------------------------------------------------
-elif mode == "📊 学習履歴・分析":
-    st.title(f"📊 学習履歴: {st.session_state['user_id']}")
-
-    log_conn = get_log_db()
-    log_cur = log_conn.cursor()
-    log_cur.execute("SELECT * FROM quiz_logs WHERE user_id = ? ORDER BY answered_at DESC;", (st.session_state["user_id"],))
-    logs = log_cur.fetchall()
-    log_conn.close()
-
-    if logs:
-        df_logs = pd.DataFrame([dict(r) for r in logs])
-        total_q = len(df_logs)
-        correct_q = df_logs["is_correct"].sum()
-        acc = (correct_q / total_q) * 100 if total_q > 0 else 0
-
-        m1, m2, m3 = st.columns(3)
-        m1.metric("総回答数", f"{total_q} 問")
-        m2.metric("正解数", f"{correct_q} 問")
-        m3.metric("正答率", f"{acc:.1f} %")
-
-        show_cols = ["term_name", "question_type", "selected_choice", "is_correct", "response_time_seconds", "answered_at"]
-        available_cols = [c for c in show_cols if c in df_logs.columns]
-
-        st.subheader("直近の回答履歴")
-        st.dataframe(df_logs[available_cols], use_container_width=True)
-    else:
-        st.info("まだ演習履歴がありません。『📝 問題演習』から問題を解いてみましょう！")
 
 conn.close()

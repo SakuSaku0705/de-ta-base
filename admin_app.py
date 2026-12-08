@@ -7,10 +7,17 @@ import sqlite3
 import pandas as pd
 import os
 import re
+import io
+import base64
+import json
+import requests
 
 st.set_page_config(page_title="FE-AI Tutor 管理者ダッシュボード", layout="wide", page_icon="📊")
 
 DB_FILE = "fe_study.db"
+GITHUB_REPO = "SakuSaku0705/de-ta-base"
+GITHUB_BRANCH = "main"
+GITHUB_CSV_PATH = "experiment_logs.csv"
 
 if not os.path.exists(DB_FILE):
     st.error("⚠️ データベース（fe_study.db）が見つかりません。")
@@ -19,13 +26,65 @@ if not os.path.exists(DB_FILE):
 def get_conn():
     return sqlite3.connect(DB_FILE)
 
+def get_github_token():
+    token = None
+    try:
+        token = st.secrets.get("GITHUB_TOKEN") or st.secrets.get("github_token")
+    except Exception:
+        token = os.environ.get("GITHUB_TOKEN")
+    return token
+
+def fetch_github_experiment_logs_with_sha():
+    """GitHubリポジトリから experiment_logs.csv の DataFrame と最新の sha を取得する"""
+    token = get_github_token()
+    api_url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{GITHUB_CSV_PATH}?ref={GITHUB_BRANCH}"
+    headers = {
+        "Accept": "application/vnd.github.v3+json",
+        "User-Agent": "FE-AI-Tutor-Admin"
+    }
+    if token:
+        headers["Authorization"] = f"token {token}"
+
+    res = requests.get(api_url, headers=headers, timeout=10)
+    res.raise_for_status()
+    payload = res.json()
+    sha = payload.get("sha")
+    csv_bytes = base64.b64decode(payload["content"])
+    df = pd.read_csv(io.BytesIO(csv_bytes))
+    return df, sha
+
+def update_github_experiment_logs(df_updated, sha, commit_message):
+    """更新後の DataFrame を CSV 化して GitHub 上の experiment_logs.csv にコミットする"""
+    token = get_github_token()
+    if not token:
+        raise RuntimeError("GitHubへの書き込みには GITHUB_TOKEN が必要です（.streamlit/secrets.toml に設定してください）。")
+
+    api_url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{GITHUB_CSV_PATH}"
+    headers = {
+        "Authorization": f"token {token}",
+        "Accept": "application/vnd.github.v3+json",
+        "User-Agent": "FE-AI-Tutor-Admin"
+    }
+    csv_str = df_updated.to_csv(index=False)
+    b64_content = base64.b64encode(csv_str.encode("utf-8")).decode("utf-8")
+
+    body = {
+        "message": commit_message,
+        "content": b64_content,
+        "sha": sha,
+        "branch": GITHUB_BRANCH
+    }
+    res = requests.put(api_url, headers=headers, json=body, timeout=15)
+    res.raise_for_status()
+    return res.json()
+
 conn = get_conn()
 
 st.title("📊 FE-AI Tutor 管理者ダッシュボード")
-st.caption("データベース登録コンテンツ（用語・問題・図解）の網羅性可視化 ＆ 実験ログ集計基盤")
+st.caption("データベース登録コンテンツ（用語・問題・図解）の網羅性可視化 ＆ GitHub実験ログ管理")
 
 # =========================================================
-# 1. 全体サマリー指標（DBコンテンツ ＆ 実験ログ）
+# 1. 全体サマリー指標（DBコンテンツ）
 # =========================================================
 col1, col2, col3, col4 = st.columns(4)
 
@@ -40,19 +99,6 @@ try:
 except Exception:
     total_q1, total_q2 = 0, 0
 
-try:
-    df_users = pd.read_sql("""
-        SELECT DISTINCT user_id FROM (
-            SELECT user_id FROM term_logs
-            UNION
-            SELECT user_id FROM quiz_logs
-        ) WHERE user_id IS NOT NULL AND user_id != ''
-    """, conn)
-    user_cnt = len(df_users)
-except Exception:
-    df_users = pd.DataFrame(columns=["user_id"])
-    user_cnt = 0
-
 col1.metric("DB登録 総用語数", f"{total_terms:,} 用語")
 col2.metric("Q1問題（基本）登録数", f"{total_q1:,} 問")
 col3.metric("Q2問題（応用）登録数", f"{total_q2:,} 問")
@@ -60,15 +106,23 @@ col4.metric("合計問題数（Q1+Q2）", f"{(total_q1 + total_q2):,} 問")
 
 st.markdown("---")
 
-tab_db, tab_summary, tab_timeline, tab_manage = st.tabs([
+# GitHub CSV を事前に1回取得（タブ2とタブ3で共有）
+df_gh = pd.DataFrame()
+gh_sha = None
+gh_error = None
+try:
+    df_gh, gh_sha = fetch_github_experiment_logs_with_sha()
+except Exception as e:
+    gh_error = str(e)
+
+tab_db, tab_timeline, tab_manage = st.tabs([
     "📚 DB登録コンテンツ可視化（用語・問題数）",
-    "👤 被験者ID別 学習サマリー",
-    "🕒 時系列アクションログ",
-    "🗑️ テストデータ管理"
+    "🕒 時系列アクションログ（GitHub CSV）",
+    "🗑️ テストデータ管理（GitHub CSV削除）"
 ])
 
 # =========================================================
-# TAB 1: DB登録コンテンツの可視化（新設）
+# TAB 1: DB登録コンテンツの可視化（そのまま維持）
 # =========================================================
 with tab_db:
     st.subheader("📚 分野別 登録用語数・問題数・解説完備状況")
@@ -102,7 +156,6 @@ with tab_db:
             Q2問題数=("Q2問題あり", "sum")
         )
 
-        # 分野番号順にソート
         def extract_num(cat_str):
             m = re.match(r"^(\d+)", str(cat_str))
             return int(m.group(1)) if m else 999
@@ -127,79 +180,102 @@ with tab_db:
         st.error(f"DB可視化エラー: {e}")
 
 # =========================================================
-# TAB 2: 被験者ID別 学習サマリー
-# =========================================================
-with tab_summary:
-    st.subheader("👤 被験者ID別の学習時間・演習成績一覧")
-    try:
-        query_summary = """
-        WITH all_ids AS (
-            SELECT DISTINCT user_id FROM term_logs WHERE user_id IS NOT NULL
-            UNION
-            SELECT DISTINCT user_id FROM quiz_logs WHERE user_id IS NOT NULL
-        ),
-        t_agg AS (
-            SELECT user_id, COUNT(*) AS 用語閲覧回数, COUNT(DISTINCT term_name) AS 学習用語数,
-                   ROUND(COALESCE(SUM(duration_seconds), 0), 1) AS 用語学習合計_秒
-            FROM term_logs GROUP BY user_id
-        ),
-        q_agg AS (
-            SELECT user_id, COUNT(*) AS 問題解答数, SUM(COALESCE(is_correct, 0)) AS 正解数,
-                   ROUND(AVG(COALESCE(is_correct, 0)) * 100, 1) AS 正答率_パーセント,
-                   ROUND(COALESCE(SUM(response_time_seconds), 0), 1) AS 問題演習合計_秒
-            FROM quiz_logs GROUP BY user_id
-        )
-        SELECT a.user_id AS ユーザID, COALESCE(t.学習用語数, 0) AS 学習用語数,
-               COALESCE(t.用語閲覧回数, 0) AS 用語閲覧回数, COALESCE(t.用語学習合計_秒, 0) AS 用語学習合計_秒,
-               COALESCE(q.問題解答数, 0) AS 問題解答数, COALESCE(q.正解数, 0) AS 正解数,
-               COALESCE(q.正答率_パーセント, 0) AS 正答率_パーセント, COALESCE(q.問題演習合計_秒, 0) AS 問題演習合計_秒
-        FROM all_ids a LEFT JOIN t_agg t ON a.user_id = t.user_id LEFT JOIN q_agg q ON a.user_id = q.user_id
-        ORDER BY a.user_id ASC
-        """
-        df_sum = pd.read_sql(query_summary, conn)
-        st.dataframe(df_sum, use_container_width=True)
-    except Exception as e:
-        st.error(f"サマリー集計エラー: {e}")
-
-# =========================================================
-# TAB 3: 時系列アクションログ
+# TAB 2: 時系列アクションログ（GitHub experiment_logs.csv）
 # =========================================================
 with tab_timeline:
-    st.subheader("🕒 時系列アクションログ")
-    try:
-        query_timeline = """
-        SELECT viewed_at AS 日時, user_id AS ユーザID, '💡 用語学習' AS アクション種別,
-               term_name AS 対象用語, '-' AS 解答結果, ROUND(COALESCE(duration_seconds, 0), 1) AS 所要時間_秒
-        FROM term_logs
-        UNION ALL
-        SELECT answered_at AS 日時, user_id AS ユーザID, '📝 問題演習 (' || COALESCE(question_type, 'Q1') || ')' AS アクション種別,
-               term_name AS 対象用語,
-               CASE is_correct WHEN 1 THEN '✅ 正解 (' || selected_choice || ')' ELSE '❌ 不正解 (' || selected_choice || ')' END AS 解答結果,
-               ROUND(COALESCE(response_time_seconds, 0), 1) AS 所要時間_秒
-        FROM quiz_logs
-        ORDER BY 日時 DESC
-        """
-        df_tl = pd.read_sql(query_timeline, conn)
-        st.dataframe(df_tl, use_container_width=True)
-    except Exception as e:
-        st.error(f"時系列ログ取得エラー: {e}")
+    col_h1, col_h2 = st.columns([4, 1])
+    with col_h1:
+        st.subheader("🕒 時系列アクションログ（GitHub: experiment_logs.csv）")
+        st.caption(f"取得元: `https://github.com/{GITHUB_REPO}/blob/{GITHUB_BRANCH}/{GITHUB_CSV_PATH}`")
+    with col_h2:
+        if st.button("🔄 最新ログを再取得", use_container_width=True):
+            st.rerun()
+
+    if gh_error:
+        st.error(f"GitHubからのログ取得エラー: {gh_error}")
+    elif df_gh.empty:
+        st.info("experiment_logs.csv にまだログデータがありません。")
+    else:
+        f_col1, f_col2 = st.columns(2)
+        filtered_gh = df_gh.copy()
+
+        if "user_id" in filtered_gh.columns:
+            users = ["すべて"] + sorted(filtered_gh["user_id"].dropna().astype(str).unique().tolist())
+            sel_user = f_col1.selectbox("被験者IDで絞り込み:", users, key="filter_user_timeline")
+            if sel_user != "すべて":
+                filtered_gh = filtered_gh[filtered_gh["user_id"].astype(str) == sel_user]
+
+        if "action_type" in filtered_gh.columns:
+            actions = ["すべて"] + sorted(filtered_gh["action_type"].dropna().astype(str).unique().tolist())
+            sel_act = f_col2.selectbox("アクション種別で絞り込み:", actions, key="filter_act_timeline")
+            if sel_act != "すべて":
+                filtered_gh = filtered_gh[filtered_gh["action_type"].astype(str) == sel_act]
+
+        if "timestamp" in filtered_gh.columns:
+            filtered_gh = filtered_gh.sort_values("timestamp", ascending=False)
+
+        st.write(f"表示件数: **{len(filtered_gh):,} 件**（全 {len(df_gh):,} 件中）")
+        st.dataframe(filtered_gh, use_container_width=True, hide_index=True)
+
+        csv_download = filtered_gh.to_csv(index=False).encode("utf-8-sig")
+        st.download_button(
+            label="📥 表示中のログをCSVで保存（バックアップ用）",
+            data=csv_download,
+            file_name="experiment_logs_backup.csv",
+            mime="text/csv"
+        )
 
 # =========================================================
-# TAB 4: データ管理・削除
+# TAB 3: データ管理・削除（GitHub experiment_logs.csv 連携）
 # =========================================================
 with tab_manage:
-    st.subheader("🗑️ テスト用アカウント・ログデータの削除")
-    all_id_list = sorted(df_users["user_id"].tolist()) if not df_users.empty else []
-    if all_id_list:
-        del_target = st.selectbox("削除するユーザIDを選択:", all_id_list)
-        if st.button("🗑️ このIDの全ログを削除", type="primary"):
-            cur = conn.cursor()
-            cur.execute("DELETE FROM term_logs WHERE user_id = ?", (del_target,))
-            cur.execute("DELETE FROM quiz_logs WHERE user_id = ?", (del_target,))
-            conn.commit()
-            st.success(f"ユーザID `{del_target}` のログを削除しました。")
-            st.rerun()
+    st.subheader("🗑️ GitHub実験ログ（experiment_logs.csv）のテストデータ削除")
+    st.caption(f"対象ファイル: `https://github.com/{GITHUB_REPO}/blob/{GITHUB_BRANCH}/{GITHUB_CSV_PATH}`")
+
+    if gh_error:
+        st.error(f"GitHubからのログ取得エラー: {gh_error}")
+    elif df_gh.empty or "user_id" not in df_gh.columns:
+        st.info("削除可能なログデータ（user_id）が experiment_logs.csv にありません。")
     else:
-        st.info("削除可能なローカルログデータはありません。")
+        gh_id_list = sorted(df_gh["user_id"].dropna().astype(str).unique().tolist())
+        if not gh_id_list:
+            st.info("削除可能な被験者IDがありません。")
+        else:
+            del_target = st.selectbox("削除する被験者IDを選択（GitHub CSV内）:", gh_id_list, key="del_target_gh")
+            target_rows = df_gh[df_gh["user_id"].astype(str) == del_target]
+            st.warning(f"被験者ID **`{del_target}`** のログは現在 **{len(target_rows)} 件** 登録されています。削除すると GitHub 上の `experiment_logs.csv` から直接削除されます。")
+
+            with st.expander(f"削除対象（{del_target}）のログプレビューを見る"):
+                st.dataframe(target_rows, use_container_width=True, hide_index=True)
+
+            confirm_del = st.checkbox(f"本当に `{del_target}` の全ログ（{len(target_rows)}件）を GitHub CSV から削除する", key="confirm_del_gh")
+
+            if st.button("🗑️ この被験者IDのテストデータをGitHub CSVから削除", type="primary", disabled=not confirm_del):
+                try:
+                    # 最新の sha を再取得して競合を防止
+                    latest_df, latest_sha = fetch_github_experiment_logs_with_sha()
+                    df_remaining = latest_df[latest_df["user_id"].astype(str) != del_target].copy()
+                    deleted_count = len(latest_df) - len(df_remaining)
+
+                    update_github_experiment_logs(
+                        df_remaining,
+                        latest_sha,
+                        f"Delete test logs for user_id={del_target} ({deleted_count} rows) via admin_app"
+                    )
+
+                    # 念のためローカルSQLite側にも同IDがあれば同時に掃除
+                    try:
+                        cur = conn.cursor()
+                        cur.execute("DELETE FROM term_logs WHERE user_id = ?", (del_target,))
+                        cur.execute("DELETE FROM quiz_logs WHERE user_id = ?", (del_target,))
+                        conn.commit()
+                    except Exception:
+                        pass
+
+                    st.success(f"✅ 被験者ID `{del_target}` のログ（{deleted_count} 件）を GitHub の `experiment_logs.csv` から削除しました！")
+                    st.rerun()
+                except Exception as e:
+                    st.error(f"GitHub CSV の更新に失敗しました: {e}")
+                    st.info("※ `.streamlit/secrets.toml` に有効な `GITHUB_TOKEN`（repo書き込み権限）が設定されているか確認してください。")
 
 conn.close()
