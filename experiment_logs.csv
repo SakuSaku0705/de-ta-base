@@ -1917,3 +1917,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 22:39:08","Tera06","QUIZ_Q1","BLE","r2_エ","1",2.5
 "2026-12-08 22:39:20","Tera06","QUIZ_Q1","DHCP","r2_ア","1",8.9
 "2026-12-08 22:39:32","Tera06","QUIZ_Q1","DMZ","r2_ウ","1",4.8
+"2026-12-08 22:39:40","Tera06","QUIZ_Q1","UML","r2_ウ","1",5.2
