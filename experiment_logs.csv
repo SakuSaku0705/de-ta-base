@@ -1620,3 +1620,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 16:59:57","user13","TERM_STUDY","ACID特性","view_proposed","-",62.6
 "2026-12-08 17:00:54","user13","TERM_STUDY","API","view_proposed","-",54.3
 "2026-12-08 17:01:31","user13","TERM_STUDY","ARP","view_proposed","-",35.7
+"2026-12-08 17:01:58","user13","TERM_STUDY","B-treeインデックス","view_proposed","-",24.7
