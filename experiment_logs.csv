@@ -1607,3 +1607,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 14:59:04","test01","LOGIN","-","login_proposed","-",0
 "2026-12-08 14:59:06","test01","TIMER_START","ACID特性","first_term_displayed_25m","-",0
 "2026-12-08 15:10:34","test01","LOGIN","-","login_proposed","-",0
+"2026-12-08 15:10:39","test01","TERM_STUDY","ACID特性","view_proposed","-",4.4
