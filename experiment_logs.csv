@@ -1562,3 +1562,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:45:56","user14","QUIZ_Q1","BI","エ","1",12.4
 "2026-12-08 13:46:03","user12","QUIZ_Q1","BI","エ","1",7.6
 "2026-12-08 13:46:19","user12","QUIZ_Q1","WAF","ウ","0",11.7
+"2026-12-08 13:46:21","user14","QUIZ_Q1","BCP","ア","1",4.5
