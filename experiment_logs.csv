@@ -1553,3 +1553,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:44:35","user14","QUIZ_Q1","ARP","ア","1",4.5
 "2026-12-08 13:44:49","user12","QUIZ_Q1","UML","ウ","1",8.2
 "2026-12-08 13:44:57","user12","QUIZ_Q1","CISC","エ","1",4.5
+"2026-12-08 13:45:00","user14","QUIZ_Q1","PKI","ウ","1",12.0
