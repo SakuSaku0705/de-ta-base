@@ -1556,3 +1556,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:45:00","user14","QUIZ_Q1","PKI","ウ","1",12.0
 "2026-12-08 13:45:10","user12","QUIZ_Q1","API","イ","1",7.9
 "2026-12-08 13:45:11","user14","QUIZ_Q1","DNS","イ","1",6.3
+"2026-12-08 13:45:23","user12","QUIZ_Q1","DFD","イ","1",8.1
