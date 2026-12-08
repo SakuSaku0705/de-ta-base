@@ -1888,3 +1888,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 22:31:01","Tera06","QUIZ_Q1","WAF","r1_ア","1",46.3
 "2026-12-08 22:31:20","Tera06","QUIZ_Q1","E-R図","r2_ウ","1",8.9
 "2026-12-08 22:31:27","Tera06","QUIZ_Q1","WAF","r2_ア","1",2.9
+"2026-12-08 22:31:34","Tera06","QUIZ_Q1","OSI基本参照モデル","r2_ア","1",3.8
