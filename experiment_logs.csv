@@ -1500,3 +1500,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:36:24","user14","TERM_STUDY","DFD","view_baseline","-",9.6
 "2026-12-08 13:36:42","user15","QUIZ_Q1","BLE","エ","1",13.3
 "2026-12-08 13:36:48","user14","TERM_STUDY","DHCP","view_baseline","-",21.8
+"2026-12-08 13:36:51","user15","QUIZ_Q1","ARP","ア","1",5.8
