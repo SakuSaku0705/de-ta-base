@@ -1956,3 +1956,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 22:44:50","Tera06","QUIZ_Q1","UML","r2_ウ","1",2.7
 "2026-12-08 22:45:00","Tera06","QUIZ_Q1","DHCP","r2_ア","1",6.5
 "2026-12-08 22:45:13","Tera06","QUIZ_Q1","DNS","r2_イ","1",4.7
+"2026-12-08 22:45:18","Tera06","QUIZ_Q1","DNS","r2_イ","1",10.0
