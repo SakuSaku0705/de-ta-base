@@ -1963,3 +1963,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 22:46:12","Tera06","QUIZ_Q1","E-R図","r2_ウ","1",4.5
 "2026-12-08 22:46:28","Tera06","QUIZ_Q1","ACID特性","r2_イ","1",11.5
 "2026-12-08 22:46:34","Tera06","QUIZ_Q1","OSI基本参照モデル","r2_ア","1",2.3
+"2026-12-08 22:47:00","Tera06","LOGIN","-","login_baseline","-",0
