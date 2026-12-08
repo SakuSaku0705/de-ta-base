@@ -1744,3 +1744,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 19:29:52","Tera02","QUIZ_Q1","CISC","r2_エ","1",7.0
 "2026-12-08 19:30:01","Tera02","QUIZ_Q1","UML","r2_ウ","1",5.2
 "2026-12-08 19:30:08","Tera02","QUIZ_Q1","BCP","r2_ア","1",3.0
+"2026-12-08 19:30:18","Tera02","QUIZ_Q1","BI","r2_エ","1",4.1
