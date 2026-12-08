@@ -1645,3 +1645,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 17:13:01","user13","TERM_STUDY","BLE","view_proposed","-",10.6
 "2026-12-08 17:13:51","user13","TERM_STUDY","CISC","view_proposed","-",47.9
 "2026-12-08 17:14:15","user13","TERM_STUDY","DFD","view_proposed","-",22.6
+"2026-12-08 17:14:45","user13","TERM_STUDY","DHCP","view_proposed","-",28.0
