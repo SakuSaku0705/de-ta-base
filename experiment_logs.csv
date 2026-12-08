@@ -1546,3 +1546,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:43:40","user12","QUIZ_Q1","ARP","ア","1",11.5
 "2026-12-08 13:43:43","user15","QUIZ_Q1","DFD","イ","1",3.9
 "2026-12-08 13:43:50","user15","QUIZ_Q1","OC曲線","イ","1",3.4
+"2026-12-08 13:44:00","user15","QUIZ_Q1","CISC","エ","1",6.3
