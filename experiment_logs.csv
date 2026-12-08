@@ -1597,3 +1597,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 13:59:07","test03","TERM_STUDY","DNS","view_proposed","-",14.0
 "2026-12-08 13:59:31","test03","TERM_STUDY","BI","view_proposed","-",22.1
 "2026-12-08 13:59:33","test03","LOGOUT","-","end_proposed","-",0
+"2026-12-08 14:46:52","test01","LOGIN","-","login_proposed","-",0
