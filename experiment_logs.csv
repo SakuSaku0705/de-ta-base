@@ -1903,3 +1903,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 22:35:14","あおい","LOGOUT","-","end_proposed","-",0
 "2026-12-08 22:35:51","Tera06","QUIZ_Q1","OSI基本参照モデル","r2_ア","1",58.0
 "2026-12-08 22:35:53","Tera06","QUIZ_Q1","OSI基本参照モデル","r2_ア","1",59.9
+"2026-12-08 22:36:01","Tera06","QUIZ_Q1","UML","r2_ウ","1",4.6
