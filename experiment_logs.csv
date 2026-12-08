@@ -1679,3 +1679,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 17:27:00","user13","QUIZ_Q1","CISC","r1_エ","1",35.8
 "2026-12-08 17:27:18","user13","QUIZ_Q1","ARP","r1_ア","1",12.9
 "2026-12-08 17:27:30","user13","QUIZ_Q1","UML","r1_ウ","1",7.9
+"2026-12-08 17:28:11","user13","QUIZ_Q1","DFD","r1_ア","1",34.9
