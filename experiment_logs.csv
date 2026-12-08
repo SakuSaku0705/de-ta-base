@@ -1911,3 +1911,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 22:37:50","Tera06","QUIZ_Q1","GRANT文","r2_ウ","1",2.9
 "2026-12-08 22:38:06","Tera06","QUIZ_Q1","DHCP","r2_ア","1",12.7
 "2026-12-08 22:38:24","Tera06","QUIZ_Q1","BLE","r2_エ","1",2.8
+"2026-12-08 22:38:43","Tera06","QUIZ_Q1","BI","r2_エ","1",6.3
