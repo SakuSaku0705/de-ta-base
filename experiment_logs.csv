@@ -1759,3 +1759,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-08 19:34:01","Tera02","QUIZ_Q1","DNS","r2_イ","1",6.4
 "2026-12-08 19:34:29","Tera02","QUIZ_Q1","DHCP","r2_ア","1",17.4
 "2026-12-08 19:34:58","Tera02","QUIZ_Q1","ACID特性","r2_イ","1",14.9
+"2026-12-08 19:35:27","Tera02","QUIZ_Q1","PKI","r3_ウ","1",5.8
