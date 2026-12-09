@@ -2026,3 +2026,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-09 19:42:42","Tera05","LOGOUT","-","end_proposed","-",0
 "2026-12-09 19:42:50","Tera05","LOGIN","-","login_proposed","-",0
 "2026-12-09 19:43:21","Tera05","QUIZ_Q1","OC曲線","r1_イ","1",56.4
+"2026-12-09 19:43:39","Tera05","QUIZ_Q1","BCP","r1_ア","1",9.7
