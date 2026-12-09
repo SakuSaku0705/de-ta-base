@@ -2025,3 +2025,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-09 19:42:21","Tera05","QUIZ_Q1","E-R図","r1_ウ","1",5.1
 "2026-12-09 19:42:42","Tera05","LOGOUT","-","end_proposed","-",0
 "2026-12-09 19:42:50","Tera05","LOGIN","-","login_proposed","-",0
+"2026-12-09 19:43:21","Tera05","QUIZ_Q1","OC曲線","r1_イ","1",56.4
