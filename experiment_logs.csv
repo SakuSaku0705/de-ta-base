@@ -2021,3 +2021,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-09 19:39:01","Tera05","QUIZ_Q1","BI","r1_エ","1",28.2
 "2026-12-09 19:39:27","Tera05","QUIZ_Q1","API","r1_ア","0",21.9
 "2026-12-09 19:41:22","Tera05","LOGOUT","-","end_proposed","-",0
+"2026-12-09 19:41:39","Tera05","LOGIN","-","login_proposed","-",0
