@@ -64,6 +64,9 @@ st.markdown("""
     [data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: 0.45rem !important; }
     [data-testid="stSidebar"] hr { margin: 4px 0 16px 0 !important; }
     [data-testid="stSidebar"] h3 { margin-top: 0.7rem !important; margin-bottom: 0.2rem !important; padding-top: 0 !important; }
+
+    section[data-testid="stMain"] div[data-testid="stRadio"] div[role="radiogroup"] { gap: 22px !important; }
+    section[data-testid="stMain"] div[data-testid="stRadio"] div[role="radiogroup"] > label { margin-bottom: 0 !important; padding: 10px 14px !important; border: 1px solid #E2E8F0 !important; border-radius: 8px !important; background-color: #F8FAFC !important; line-height: 1.7 !important; }
 </style>
 """, unsafe_allow_html=True)
 
