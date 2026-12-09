@@ -1975,3 +1975,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-09 18:52:55","Tera05","LOGIN","-","login_proposed","-",0
 "2026-12-09 18:54:20","Tera05","TIMER_START","ACID特性","first_term_selected","-",0
 "2026-12-09 18:56:26","Tera05","TERM_STUDY","ACID特性","view_proposed","-",126.3
+"2026-12-09 18:57:08","Tera05","TERM_STUDY","API","view_proposed","-",40.7
