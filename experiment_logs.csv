@@ -1983,3 +1983,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-09 19:02:29","Tera05","TERM_STUDY","UML","view_proposed","-",28.0
 "2026-12-09 19:03:12","Tera05","TERM_STUDY","ROM","view_proposed","-",40.8
 "2026-12-09 19:03:54","Tera05","TERM_STUDY","PKI","view_proposed","-",39.6
+"2026-12-09 19:04:50","Tera05","TERM_STUDY","OSI基本参照モデル","view_proposed","-",54.0
