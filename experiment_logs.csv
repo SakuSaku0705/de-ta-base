@@ -2005,3 +2005,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-09 19:29:20","Tera05","TERM_STUDY","ACID特性","view_proposed","-",41.4
 "2026-12-09 19:29:22","Tera05","EXP_FINISH","-","auto_finish_35m","-",0
 "2026-12-09 19:29:42","Tera05","LOGOUT","-","end_proposed","-",0
+"2026-12-09 19:32:57","Tera05","LOGIN","-","login_proposed","-",0
