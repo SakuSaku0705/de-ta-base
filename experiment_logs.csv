@@ -1971,3 +1971,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-09 14:27:01","test01","QUIZ_Q1","BCP","r1_ウ","0",2.1
 "2026-12-09 14:27:07","test01","QUIZ_Q1","OC曲線","r1_ウ","0",2.5
 "2026-12-09 14:27:54","test01","QUIZ_Q1","E-R図","r1_ア","0",1.4
+"2026-12-09 14:28:24","test01","LOGOUT","-","end_proposed","-",0
