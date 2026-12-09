@@ -2013,3 +2013,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-09 19:34:59","Tera05","QUIZ_Q1","GPL","r1_エ","0",26.0
 "2026-12-09 19:35:23","Tera05","QUIZ_Q1","BLE","r1_エ","1",15.6
 "2026-12-09 19:36:10","Tera05","QUIZ_Q1","DHCP","r1_ア","1",39.7
+"2026-12-09 19:36:51","Tera05","QUIZ_Q1","B-treeインデックス","r1_ア","1",33.1
