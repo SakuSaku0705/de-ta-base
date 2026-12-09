@@ -1994,3 +1994,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-09 19:13:17","Tera05","TERM_STUDY","BI","view_proposed","-",181.5
 "2026-12-09 19:15:25","Tera05","TERM_STUDY","BLE","view_proposed","-",125.1
 "2026-12-09 19:16:13","Tera05","TERM_STUDY","ACID特性","view_proposed","-",45.5
+"2026-12-09 19:17:46","Tera05","TERM_STUDY","DMZ","view_proposed","-",90.3
