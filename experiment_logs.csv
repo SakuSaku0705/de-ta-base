@@ -1979,3 +1979,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-09 18:58:21","Tera05","TERM_STUDY","ARP","view_proposed","-",71.0
 "2026-12-09 18:59:34","Tera05","TERM_STUDY","B-treeインデックス","view_proposed","-",71.0
 "2026-12-09 19:00:56","Tera05","TERM_STUDY","BCP","view_proposed","-",79.6
+"2026-12-09 19:02:00","Tera05","TERM_STUDY","WAF","view_proposed","-",62.0
