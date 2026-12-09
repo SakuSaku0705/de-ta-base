@@ -2015,3 +2015,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-09 19:36:10","Tera05","QUIZ_Q1","DHCP","r1_ア","1",39.7
 "2026-12-09 19:36:51","Tera05","QUIZ_Q1","B-treeインデックス","r1_ア","1",33.1
 "2026-12-09 19:37:16","Tera05","QUIZ_Q1","DNS","r1_イ","1",18.5
+"2026-12-09 19:37:31","Tera05","QUIZ_Q1","DFD","r1_イ","0",10.3
