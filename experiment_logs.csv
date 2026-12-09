@@ -2001,3 +2001,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-09 19:24:13","Tera05","TERM_STUDY","WAF","view_proposed","-",92.1
 "2026-12-09 19:25:26","Tera05","TERM_STUDY","ROM","view_proposed","-",70.5
 "2026-12-09 19:27:40","Tera05","TERM_STUDY","DFD","view_proposed","-",131.9
+"2026-12-09 19:28:37","Tera05","TERM_STUDY","BCP","view_proposed","-",55.4
