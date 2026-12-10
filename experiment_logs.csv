@@ -2244,3 +2244,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:36:59","user20","TERM_STUDY","UML","view_baseline","-",70.5
 "2026-12-10 15:37:15","user19","TERM_STUDY","DNS","view_proposed","-",65.4
 "2026-12-10 15:37:19","user17","TERM_STUDY","OC曲線","view_proposed","-",96.6
+"2026-12-10 15:37:28","user18","TERM_STUDY","ROM","view_baseline","-",39.7
