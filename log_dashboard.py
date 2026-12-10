@@ -2,7 +2,13 @@ import io
 import json
 import base64
 import urllib.request
+import ssl
 import urllib.error
+try:
+    import certifi
+    SSL_CTX = ssl.create_default_context(cafile=certifi.where())
+except Exception:
+    SSL_CTX = ssl.create_default_context()
 import pandas as pd
 import streamlit as st
 
@@ -34,7 +40,7 @@ def load_logs_from_github():
 
     try:
         req = urllib.request.Request(api_url, headers=headers, method="GET")
-        with urllib.request.urlopen(req, timeout=10) as res:
+        with urllib.request.urlopen(req, timeout=10, context=SSL_CTX) as res:
             data = json.loads(res.read().decode("utf-8"))
             csv_text = base64.b64decode(data.get("content", "")).decode("utf-8")
             df = pd.read_csv(io.StringIO(csv_text))
