@@ -2307,3 +2307,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:45:52","user21","TERM_STUDY","DHCP","view_proposed","-",41.9
 "2026-12-10 15:45:57","user19","TERM_STUDY","GPL","view_proposed","-",5.5
 "2026-12-10 15:46:02","user22","TERM_STUDY","DHCP","view_baseline","-",396.9
+"2026-12-10 15:46:07","user22","TERM_STUDY","DFD","view_baseline","-",2.5
