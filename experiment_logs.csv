@@ -2297,3 +2297,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:44:51","user18","TERM_STUDY","BI","view_baseline","-",73.1
 "2026-12-10 15:44:54","user20","TERM_STUDY","DFD","view_baseline","-",14.0
 "2026-12-10 15:44:56","user17","TERM_STUDY","DFD","view_proposed","-",71.7
+"2026-12-10 15:45:08","user21","TERM_STUDY","DFD","view_proposed","-",41.3
