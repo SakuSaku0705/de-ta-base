@@ -2408,3 +2408,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:54:52","user17","QUIZ_Q1","ACID特性","r1_イ","1",7.1
 "2026-12-10 15:54:55","user18","QUIZ_Q1","OC曲線","r1_イ","1",10.3
 "2026-12-10 15:54:58","user20","QUIZ_Q1","BCP","r1_ア","1",32.3
+"2026-12-10 15:55:02","user22","QUIZ_Q1","GRANT文","r1_ウ","1",10.0
