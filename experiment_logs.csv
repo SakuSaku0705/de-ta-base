@@ -2092,3 +2092,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 12:57:32","user16","TERM_STUDY","DFD","view_baseline","-",6.7
 "2026-12-10 12:58:15","user16","TERM_STUDY","DHCP","view_baseline","-",41.6
 "2026-12-10 12:58:22","user16","TERM_STUDY","DMZ","view_baseline","-",5.4
+"2026-12-10 12:58:30","user16","TERM_STUDY","DNS","view_baseline","-",5.6
