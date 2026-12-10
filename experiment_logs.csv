@@ -2122,3 +2122,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 13:08:20","user16","QUIZ_Q1","OC曲線","r1_イ","1",4.0
 "2026-12-10 13:08:26","えしる","EXP_FINISH","-","auto_finish_35m","-",0
 "2026-12-10 13:08:28","user16","QUIZ_Q1","ARP","r1_ア","1",3.8
+"2026-12-10 13:08:34","user16","EXP_FINISH","-","auto_finish_35m","-",0
