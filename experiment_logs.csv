@@ -2239,3 +2239,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:35:47","user20","TERM_STUDY","ROM","view_baseline","-",48.3
 "2026-12-10 15:36:07","user19","TERM_STUDY","E-R図","view_proposed","-",86.9
 "2026-12-10 15:36:19","user21","TERM_STUDY","OC曲線","view_proposed","-",56.5
+"2026-12-10 15:36:42","user21","TERM_STUDY","OSI基本参照モデル","view_proposed","-",20.4
