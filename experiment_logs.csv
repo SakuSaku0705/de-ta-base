@@ -2247,3 +2247,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:37:28","user18","TERM_STUDY","ROM","view_baseline","-",39.7
 "2026-12-10 15:37:32","user20","TERM_STUDY","WAF","view_baseline","-",30.6
 "2026-12-10 15:37:59","user19","TERM_STUDY","DMZ","view_proposed","-",42.0
+"2026-12-10 15:38:03","user19","TERM_STUDY","WAF","view_proposed","-",3.0
