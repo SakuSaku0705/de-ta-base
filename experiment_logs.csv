@@ -2526,3 +2526,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 21:56:35","Tera01","QUIZ_Q1","DHCP","r1_イ","0",11.6
 "2026-12-10 21:56:45","Tera01","QUIZ_Q1","PKI","r1_エ","0",5.8
 "2026-12-10 21:56:57","Tera01","QUIZ_Q1","WAF","r1_ウ","0",5.5
+"2026-12-10 21:57:14","Tera01","QUIZ_Q1","BCP","r1_イ","0",9.7
