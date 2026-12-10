@@ -2503,3 +2503,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 21:48:59","Tera01","TERM_STUDY","DMZ","view_proposed","-",89.8
 "2026-12-10 21:49:09","Tera01","TERM_STUDY","DNS","view_proposed","-",8.5
 "2026-12-10 21:49:21","Tera01","TERM_STUDY","E-R図","view_proposed","-",9.7
+"2026-12-10 21:49:47","user10","TERM_STUDY","DHCP","view_baseline","-",57.7
