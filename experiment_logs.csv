@@ -2493,3 +2493,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 21:44:43","user10","TERM_STUDY","API","view_baseline","-",39.6
 "2026-12-10 21:45:10","user10","TERM_STUDY","ARP","view_baseline","-",25.1
 "2026-12-10 21:46:01","user10","TERM_STUDY","B-treeインデックス","view_baseline","-",49.4
+"2026-12-10 21:46:29","user10","TERM_STUDY","BCP","view_baseline","-",25.6
