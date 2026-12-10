@@ -2563,3 +2563,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 22:06:39","user10","TERM_STUDY","GRANT文","view_baseline","-",26.9
 "2026-12-10 22:06:41","Tera01","QUIZ_Q1","BLE","r2_エ","1",7.0
 "2026-12-10 22:07:05","user10","TERM_STUDY","OC曲線","view_baseline","-",24.4
+"2026-12-10 22:07:11","Tera01","QUIZ_Q1","DMZ","r2_エ","0",11.7
