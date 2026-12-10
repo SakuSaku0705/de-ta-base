@@ -2438,3 +2438,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:57:08","user21","QUIZ_Q1","DFD","r1_ア","1",12.2
 "2026-12-10 15:57:10","user19","QUIZ_Q1","GRANT文","r2_ウ","1",5.4
 "2026-12-10 15:57:14","user18","QUIZ_Q1","DMZ","r2_ウ","1",6.6
+"2026-12-10 15:57:18","user17","QUIZ_Q1","ARP","r2_ア","1",12.8
