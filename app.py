@@ -505,8 +505,16 @@ elif mode == "📝 問題演習":
                 (idx + 1) / total_in_set,
                 text=f"【第{current_round}周目】 進捗: 第 {idx + 1} 問 / 全 {total_in_set} 問 （現在の正解数: {st.session_state.get('quiz_score', 0)}問）"
             )
-            cur.execute("SELECT * FROM terms_master WHERE term_name = ?;", (current_term,))
-            q_data = cur.fetchone()
+q_data = None
+            for _attempt in range(5):
+                try:
+                    cur.execute("SELECT * FROM terms_master WHERE term_name = ?;", (current_term,))
+                    q_data = cur.fetchone()
+                    break
+                except sqlite3.OperationalError:
+                    time.sleep(0.3)
+                    conn = get_db()
+                    cur = conn.cursor()
 
             if q_data:
                 st.markdown(f"#### Q{idx + 1}. {q_data['question_text']}")
