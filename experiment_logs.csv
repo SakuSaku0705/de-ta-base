@@ -2208,3 +2208,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:30:42","user18","TERM_STUDY","DFD","view_baseline","-",57.3
 "2026-12-10 15:30:44","user20","TERM_STUDY","DMZ","view_baseline","-",26.2
 "2026-12-10 15:30:48","user22","TERM_STUDY","GPL","view_baseline","-",38.5
+"2026-12-10 15:31:08","user20","TERM_STUDY","DNS","view_baseline","-",21.7
