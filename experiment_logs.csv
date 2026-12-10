@@ -2429,3 +2429,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:56:30","user18","QUIZ_Q1","DFD","r2_ア","1",6.1
 "2026-12-10 15:56:39","user17","QUIZ_Q1","CISC","r2_エ","1",10.9
 "2026-12-10 15:56:42","user18","QUIZ_Q1","ACID特性","r2_イ","1",8.1
+"2026-12-10 15:56:46","user19","QUIZ_Q1","PKI","r2_ウ","1",3.4
