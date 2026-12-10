@@ -2411,3 +2411,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:55:02","user22","QUIZ_Q1","GRANT文","r1_ウ","1",10.0
 "2026-12-10 15:55:07","user18","QUIZ_Q1","BLE","r1_エ","1",6.7
 "2026-12-10 15:55:11","user19","QUIZ_Q1","WAF","r1_ウ","0",21.3
+"2026-12-10 15:55:14","user17","QUIZ_Q1","DMZ","r1_ウ","1",18.8
