@@ -2328,3 +2328,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:48:13","user21","TERM_STUDY","WAF","view_proposed","-",12.8
 "2026-12-10 15:48:23","user18","TERM_STUDY","DMZ","view_baseline","-",20.6
 "2026-12-10 15:48:26","user21","TERM_STUDY","GPL","view_proposed","-",11.7
+"2026-12-10 15:48:32","user17","TERM_STUDY","UML","view_proposed","-",17.5
