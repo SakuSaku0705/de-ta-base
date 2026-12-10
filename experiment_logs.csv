@@ -2450,3 +2450,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:57:50","user19","QUIZ_Q1","OC曲線","r2_イ","1",7.2
 "2026-12-10 15:57:53","user18","QUIZ_Q1","OSI基本参照モデル","r2_ア","1",4.5
 "2026-12-10 15:57:58","user19","QUIZ_Q1","API","r2_イ","1",4.3
+"2026-12-10 15:58:01","user17","QUIZ_Q1","DMZ","r2_ウ","1",5.8
