@@ -508,7 +508,16 @@ elif mode == "📝 問題演習":
 q_data = None
             for _attempt in range(5):
                 try:
+                    q_data = None
+            for _attempt in range(5):
+                try:
                     cur.execute("SELECT * FROM terms_master WHERE term_name = ?;", (current_term,))
+                    q_data = cur.fetchone()
+                    break
+                except sqlite3.OperationalError:
+                    time.sleep(0.3)
+                    conn = get_db()
+                    cur = conn.cursor()
                     q_data = cur.fetchone()
                     break
                 except sqlite3.OperationalError:
