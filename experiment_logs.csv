@@ -2125,3 +2125,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 13:08:34","user16","EXP_FINISH","-","auto_finish_35m","-",0
 "2026-12-10 13:08:47","user16","LOGOUT","-","end_baseline","-",0
 "2026-12-10 14:21:45","test01","LOGIN","-","login_proposed","-",0
+"2026-12-10 14:22:04","test01","TIMER_START","OSI基本参照モデル","first_term_selected","-",0
