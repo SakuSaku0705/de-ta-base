@@ -2185,3 +2185,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:28:06","user20","TERM_STUDY","BLE","view_baseline","-",37.4
 "2026-12-10 15:28:11","user19","TERM_STUDY","WAF","view_proposed","-",73.2
 "2026-12-10 15:28:15","user21","TERM_STUDY","ARP","view_proposed","-",60.7
+"2026-12-10 15:28:29","user20","TERM_STUDY","CISC","view_baseline","-",21.1
