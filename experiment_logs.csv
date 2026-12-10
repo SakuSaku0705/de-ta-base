@@ -2049,3 +2049,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 12:37:44","user16","TERM_STUDY","BCP","view_baseline","-",29.1
 "2026-12-10 12:38:51","user16","TERM_STUDY","BI","view_baseline","-",65.0
 "2026-12-10 12:39:19","user16","TERM_STUDY","BLE","view_baseline","-",27.0
+"2026-12-10 12:40:35","user16","TERM_STUDY","CISC","view_baseline","-",73.2
