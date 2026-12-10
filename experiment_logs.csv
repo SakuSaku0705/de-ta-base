@@ -2518,3 +2518,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 21:53:55","Tera01","TERM_STUDY","GPL","view_proposed","-",30.0
 "2026-12-10 21:54:46","user10","TERM_STUDY","OC曲線","view_baseline","-",60.0
 "2026-12-10 21:55:08","Tera01","TERM_STUDY","E-R図","view_proposed","-",70.8
+"2026-12-10 21:55:16","Tera01","TERM_STUDY","DNS","view_proposed","-",6.6
