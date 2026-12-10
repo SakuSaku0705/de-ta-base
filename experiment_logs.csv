@@ -2263,3 +2263,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:39:39","user19","TERM_STUDY","ACID特性","view_proposed","-",2.7
 "2026-12-10 15:39:44","user17","TERM_STUDY","ROM","view_proposed","-",19.6
 "2026-12-10 15:39:47","user19","TERM_STUDY","API","view_proposed","-",6.5
+"2026-12-10 15:39:59","user21","TERM_STUDY","UML","view_proposed","-",79.6
