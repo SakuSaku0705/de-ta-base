@@ -2555,3 +2555,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 22:04:45","user10","TERM_STUDY","DHCP","view_baseline","-",80.2
 "2026-12-10 22:05:04","user10","TERM_STUDY","DMZ","view_baseline","-",17.1
 "2026-12-10 22:05:19","Tera01","QUIZ_Q1","ACID特性","r2_ア","0",86.5
+"2026-12-10 22:05:25","user10","TERM_STUDY","DNS","view_baseline","-",18.8
