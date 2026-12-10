@@ -2062,3 +2062,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 12:47:22","user16","TERM_STUDY","PKI","view_baseline","-",13.6
 "2026-12-10 12:47:52","user16","TERM_STUDY","ROM","view_baseline","-",28.9
 "2026-12-10 12:49:12","user16","TERM_STUDY","UML","view_baseline","-",78.5
+"2026-12-10 12:49:56","user16","TERM_STUDY","WAF","view_baseline","-",42.0
