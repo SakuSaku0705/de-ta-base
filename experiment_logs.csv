@@ -2133,3 +2133,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 14:38:30","test01","QUIZ_Q1","UML","r1_ア","0",1.2
 "2026-12-10 14:38:35","test01","QUIZ_Q1","B-treeインデックス","r1_ア","1",1.1
 "2026-12-10 14:38:40","test01","QUIZ_Q1","OC曲線","r1_ア","0",1.1
+"2026-12-10 14:39:06","test01","QUIZ_Q1","BI","r1_ア","0",8.7
