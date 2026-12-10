@@ -2348,3 +2348,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:49:36","user17","QUIZ_Q1","ARP","r1_ウ","0",19.3
 "2026-12-10 15:49:38","user20","QUIZ_Q1","DHCP","r1_ア","1",21.8
 "2026-12-10 15:49:50","user17","QUIZ_Q1","BCP","r1_ア","1",3.1
+"2026-12-10 15:49:58","user22","QUIZ_Q1","WAF","r1_ウ","0",19.5
