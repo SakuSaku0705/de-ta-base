@@ -2258,3 +2258,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:38:40","user19","TERM_STUDY","OC曲線","view_proposed","-",5.5
 "2026-12-10 15:39:20","user20","TERM_STUDY","API","view_baseline","-",65.8
 "2026-12-10 15:39:23","user17","TERM_STUDY","PKI","view_proposed","-",75.3
+"2026-12-10 15:39:28","user19","TERM_STUDY","E-R図","view_proposed","-",3.6
