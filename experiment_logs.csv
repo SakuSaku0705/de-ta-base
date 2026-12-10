@@ -2198,3 +2198,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:29:43","user18","TERM_STUDY","CISC","view_baseline","-",57.1
 "2026-12-10 15:29:50","user21","TERM_STUDY","BCP","view_proposed","-",21.9
 "2026-12-10 15:29:55","user17","TERM_STUDY","BI","view_proposed","-",33.8
+"2026-12-10 15:30:05","user21","TERM_STUDY","BI","view_proposed","-",13.4
