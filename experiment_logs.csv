@@ -2102,3 +2102,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 13:01:09","user16","QUIZ_Q1","GPL","r1_イ","1",19.3
 "2026-12-10 13:01:48","user16","QUIZ_Q1","CISC","r1_エ","1",21.4
 "2026-12-10 13:02:03","user16","QUIZ_Q1","BCP","r1_ア","1",6.8
+"2026-12-10 13:02:26","user16","QUIZ_Q1","UML","r1_ア","0",19.0
