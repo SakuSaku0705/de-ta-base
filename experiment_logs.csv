@@ -2535,3 +2535,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 21:58:36","Tera01","QUIZ_Q1","GPL","r1_エ","0",8.7
 "2026-12-10 21:58:46","Tera01","QUIZ_Q1","ARP","r1_イ","0",6.2
 "2026-12-10 21:59:07","Tera01","QUIZ_Q1","DNS","r1_イ","1",15.7
+"2026-12-10 21:59:09","user10","TERM_STUDY","ACID特性","view_baseline","-",34.1
