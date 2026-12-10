@@ -2266,3 +2266,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:39:59","user21","TERM_STUDY","UML","view_proposed","-",79.6
 "2026-12-10 15:40:23","user19","TERM_STUDY","ARP","view_proposed","-",33.6
 "2026-12-10 15:40:46","user20","TERM_STUDY","ARP","view_baseline","-",83.7
+"2026-12-10 15:40:57","user18","TERM_STUDY","API","view_baseline","-",86.6
