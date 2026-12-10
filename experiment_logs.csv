@@ -2256,3 +2256,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:38:34","user18","TERM_STUDY","WAF","view_baseline","-",28.6
 "2026-12-10 15:38:37","user21","TERM_STUDY","ROM","view_proposed","-",63.7
 "2026-12-10 15:38:40","user19","TERM_STUDY","OC曲線","view_proposed","-",5.5
+"2026-12-10 15:39:20","user20","TERM_STUDY","API","view_baseline","-",65.8
