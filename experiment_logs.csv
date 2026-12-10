@@ -2423,3 +2423,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:56:02","user17","QUIZ_Q1","ROM","r2_エ","1",5.1
 "2026-12-10 15:56:08","user18","QUIZ_Q1","BI","r1_エ","1",11.4
 "2026-12-10 15:56:14","user22","QUIZ_Q1","DFD","r1_ア","1",21.9
+"2026-12-10 15:56:22","user19","QUIZ_Q1","DNS","r2_ア","0",9.7
