@@ -2043,3 +2043,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 12:33:34","user16","TIMER_START","ACID特性","first_term_selected","-",0
 "2026-12-10 12:35:08","user16","TERM_STUDY","ACID特性","view_baseline","-",94.4
 "2026-12-10 12:35:51","user16","TERM_STUDY","API","view_baseline","-",41.1
+"2026-12-10 12:36:06","user16","TERM_STUDY","ARP","view_baseline","-",13.5
