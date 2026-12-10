@@ -2592,3 +2592,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 22:14:28","user10","QUIZ_Q1","ROM","r1_エ","1",4.6
 "2026-12-10 22:14:48","user10","QUIZ_Q1","WAF","r1_ア","1",15.9
 "2026-12-10 22:15:19","user10","QUIZ_Q1","DHCP","r1_ア","1",19.1
+"2026-12-10 22:15:47","user10","QUIZ_Q1","DNS","r1_イ","1",7.8
