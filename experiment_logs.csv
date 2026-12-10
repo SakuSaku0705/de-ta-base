@@ -2217,3 +2217,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:32:17","user20","TERM_STUDY","GPL","view_baseline","-",45.4
 "2026-12-10 15:32:20","user21","TERM_STUDY","DFD","view_proposed","-",41.7
 "2026-12-10 15:32:37","user18","TERM_STUDY","E-R図","view_baseline","-",17.5
+"2026-12-10 15:32:40","user21","TERM_STUDY","DHCP","view_proposed","-",18.1
