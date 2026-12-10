@@ -2152,3 +2152,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:24:18","user18","TIMER_START","API","first_term_selected","-",0
 "2026-12-10 15:24:32","user22","TERM_STUDY","ACID特性","view_baseline","-",17.5
 "2026-12-10 15:24:42","user20","TERM_STUDY","ACID特性","view_baseline","-",28.2
+"2026-12-10 15:24:58","user22","TERM_STUDY","API","view_baseline","-",24.7
