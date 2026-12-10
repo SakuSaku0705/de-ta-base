@@ -2214,3 +2214,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:31:36","user21","TERM_STUDY","CISC","view_proposed","-",58.4
 "2026-12-10 15:31:58","user19","TERM_STUDY","OC曲線","view_proposed","-",74.5
 "2026-12-10 15:32:07","user17","TERM_STUDY","DFD","view_proposed","-",52.8
+"2026-12-10 15:32:17","user20","TERM_STUDY","GPL","view_baseline","-",45.4
