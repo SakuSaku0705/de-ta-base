@@ -2144,3 +2144,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 14:40:51","test01","QUIZ_Q1","GRANT文","r1_ア","0",1.3
 "2026-12-10 15:21:51","test01","LOGIN","-","login_proposed","-",0
 "2026-12-10 15:23:23","user20","LOGIN","-","login_baseline","-",0
+"2026-12-10 15:23:25","user18","LOGIN","-","login_baseline","-",0
