@@ -2549,3 +2549,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 22:02:13","Tera01","QUIZ_Q1","BLE","r1_エ","1",5.5
 "2026-12-10 22:02:30","Tera01","QUIZ_Q1","BI","r1_エ","1",11.9
 "2026-12-10 22:02:51","user10","TERM_STUDY","CISC","view_baseline","-",60.2
+"2026-12-10 22:03:23","user10","TERM_STUDY","DFD","view_baseline","-",30.1
