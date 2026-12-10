@@ -2511,3 +2511,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 21:51:47","Tera01","TERM_STUDY","PKI","view_proposed","-",6.2
 "2026-12-10 21:51:51","user10","TERM_STUDY","E-R図","view_baseline","-",62.3
 "2026-12-10 21:52:31","Tera01","TERM_STUDY","OSI基本参照モデル","view_proposed","-",41.8
+"2026-12-10 21:52:44","Tera01","TERM_STUDY","OC曲線","view_proposed","-",11.0
