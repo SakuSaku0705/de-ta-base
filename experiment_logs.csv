@@ -2367,3 +2367,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:51:19","user19","QUIZ_Q1","ROM","r1_エ","1",4.8
 "2026-12-10 15:51:31","user22","QUIZ_Q1","GPL","r1_エ","0",18.4
 "2026-12-10 15:51:33","user20","QUIZ_Q1","DMZ","r1_ウ","1",6.5
+"2026-12-10 15:51:37","user19","QUIZ_Q1","CISC","r1_エ","1",13.7
