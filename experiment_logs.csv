@@ -2039,3 +2039,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 12:28:08","えしる","TERM_STUDY","API","view_baseline","-",86.4
 "2026-12-10 12:32:44","user16","LOGIN","-","login_baseline","-",0
 "2026-12-10 12:32:51","えしる","LOGIN","-","login_baseline","-",0
+"2026-12-10 12:33:25","えしる","TIMER_START","ACID特性","first_term_selected","-",0
