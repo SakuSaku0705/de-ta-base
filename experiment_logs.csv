@@ -2073,3 +2073,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 12:52:26","user16","TERM_STUDY","BLE","view_baseline","-",6.2
 "2026-12-10 12:52:41","user16","TERM_STUDY","CISC","view_baseline","-",14.1
 "2026-12-10 12:53:05","user16","TERM_STUDY","DFD","view_baseline","-",21.9
+"2026-12-10 12:53:26","user16","TERM_STUDY","DHCP","view_baseline","-",19.4
