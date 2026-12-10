@@ -2379,3 +2379,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:52:14","user18","QUIZ_Q1","ARP","r1_ア","1",13.5
 "2026-12-10 15:52:23","user22","QUIZ_Q1","API","r1_イ","1",15.2
 "2026-12-10 15:52:24","user19","QUIZ_Q1","ACID特性","r1_ア","0",8.9
+"2026-12-10 15:52:29","user21","QUIZ_Q1","CISC","r1_エ","1",14.8
