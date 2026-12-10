@@ -2316,3 +2316,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:46:42","user19","TERM_STUDY","DNS","view_proposed","-",42.9
 "2026-12-10 15:46:51","user17","TERM_STUDY","E-R図","view_proposed","-",7.7
 "2026-12-10 15:47:08","user17","TERM_STUDY","GPL","view_proposed","-",14.6
+"2026-12-10 15:47:19","user17","TERM_STUDY","GRANT文","view_proposed","-",9.7
