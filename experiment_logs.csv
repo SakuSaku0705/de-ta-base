@@ -2080,3 +2080,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 12:54:39","user16","TERM_STUDY","OC曲線","view_baseline","-",10.2
 "2026-12-10 12:54:50","user16","TERM_STUDY","PKI","view_baseline","-",8.2
 "2026-12-10 12:55:00","user16","TERM_STUDY","ROM","view_baseline","-",9.1
+"2026-12-10 12:55:20","user16","TERM_STUDY","UML","view_baseline","-",17.8
