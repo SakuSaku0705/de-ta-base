@@ -2035,3 +2035,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-09 19:45:43","Tera05","QUIZ_Q1","ROM","r1_エ","1",7.8
 "2026-12-09 19:47:53","Tera05","LOGOUT","-","end_proposed","-",0
 "2026-12-10 12:26:24","えしる","LOGIN","-","login_baseline","-",0
+"2026-12-10 12:26:41","えしる","TIMER_START","API","first_term_selected","-",0
