@@ -2046,3 +2046,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 12:36:06","user16","TERM_STUDY","ARP","view_baseline","-",13.5
 "2026-12-10 12:37:13","user16","TERM_STUDY","B-treeインデックス","view_baseline","-",64.7
 "2026-12-10 12:37:25","えしる","TERM_STUDY","ACID特性","view_baseline","-",239.2
+"2026-12-10 12:37:44","user16","TERM_STUDY","BCP","view_baseline","-",29.1
