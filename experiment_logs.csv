@@ -2192,3 +2192,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:28:44","user18","TERM_STUDY","BLE","view_baseline","-",30.8
 "2026-12-10 15:29:01","user19","TERM_STUDY","ROM","view_proposed","-",28.4
 "2026-12-10 15:29:19","user17","TERM_STUDY","BCP","view_proposed","-",36.5
+"2026-12-10 15:29:23","user20","TERM_STUDY","DFD","view_baseline","-",52.4
