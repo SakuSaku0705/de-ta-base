@@ -2499,3 +2499,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 21:47:05","user10","TERM_STUDY","BI","view_baseline","-",34.2
 "2026-12-10 21:47:27","user10","TERM_STUDY","BLE","view_baseline","-",20.4
 "2026-12-10 21:48:13","user10","TERM_STUDY","CISC","view_baseline","-",44.6
+"2026-12-10 21:48:48","user10","TERM_STUDY","DFD","view_baseline","-",32.4
