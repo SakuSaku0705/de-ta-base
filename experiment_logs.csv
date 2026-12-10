@@ -2480,3 +2480,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 21:34:58","Tera01","TIMER_START","API","first_term_selected","-",0
 "2026-12-10 21:36:34","Tera01","TERM_STUDY","API","view_proposed","-",96.1
 "2026-12-10 21:37:07","Tera01","TERM_STUDY","B-treeインデックス","view_proposed","-",31.3
+"2026-12-10 21:37:31","Tera01","TERM_STUDY","ACID特性","view_proposed","-",22.6
