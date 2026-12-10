@@ -2270,3 +2270,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:41:13","user21","TERM_STUDY","ACID特性","view_proposed","-",14.2
 "2026-12-10 15:41:20","user17","TERM_STUDY","WAF","view_proposed","-",21.0
 "2026-12-10 15:41:26","user17","TERM_STUDY","ACID特性","view_proposed","-",4.1
+"2026-12-10 15:41:28","user21","TERM_STUDY","API","view_proposed","-",13.2
