@@ -2210,3 +2210,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:30:48","user22","TERM_STUDY","GPL","view_baseline","-",38.5
 "2026-12-10 15:31:08","user20","TERM_STUDY","DNS","view_baseline","-",21.7
 "2026-12-10 15:31:13","user17","TERM_STUDY","CISC","view_proposed","-",55.1
+"2026-12-10 15:31:30","user20","TERM_STUDY","E-R図","view_baseline","-",20.4
