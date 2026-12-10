@@ -2268,3 +2268,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:40:46","user20","TERM_STUDY","ARP","view_baseline","-",83.7
 "2026-12-10 15:40:57","user18","TERM_STUDY","API","view_baseline","-",86.6
 "2026-12-10 15:41:13","user21","TERM_STUDY","ACID特性","view_proposed","-",14.2
+"2026-12-10 15:41:20","user17","TERM_STUDY","WAF","view_proposed","-",21.0
