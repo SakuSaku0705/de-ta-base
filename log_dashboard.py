@@ -45,6 +45,8 @@ if st.sidebar.button("🔄 データを最新に更新", type="primary", use_con
     st.cache_data.clear()
     st.rerun()
 
+exclude_test = st.sidebar.checkbox("テスト用ID（test系）を除外して集計", value=True)
+
 st.sidebar.divider()
 if st.sidebar.button("ログアウト", use_container_width=True):
     st.session_state["dashboard_auth"] = False
@@ -78,7 +80,6 @@ def load_logs_from_github():
             if raw_b64:
                 csv_text = base64.b64decode(raw_b64).decode("utf-8")
             else:
-                # 1MB超やcontent空の場合はGit Blobs APIから取得
                 blob_sha = data.get("sha")
                 blob_url = f"https://api.github.com/repos/{repo}/git/blobs/{blob_sha}"
                 blob_req = urllib.request.Request(blob_url, headers=headers, method="GET")
@@ -107,6 +108,13 @@ df = df.reset_index().rename(columns={"index": "row_order"})
 df["user_id"] = df["user_id"].astype(str)
 df["duration_seconds"] = pd.to_numeric(df["duration_seconds"], errors="coerce").fillna(0)
 
+if exclude_test:
+    df = df[~df["user_id"].str.lower().str.startswith("test")].copy()
+
+if df.empty:
+    st.info("表示対象のログデータがまだありません（左メニューのテストID除外をオフにすると確認できます）。")
+    st.stop()
+
 # --- 全体KPI ---
 quiz_df = df[df["action_type"].str.startswith("QUIZ", na=False)].copy()
 quiz_df["is_correct_num"] = pd.to_numeric(quiz_df["is_correct"], errors="coerce")
@@ -122,7 +130,7 @@ m4.metric("全体平均正答率", f"{avg_acc:.1f} %")
 st.divider()
 
 # --- タブ切り替え ---
-tab1, tab2, tab3 = st.tabs(["👤 被験者別サマリー（最新順）", "📚 用語別の正答率・閲覧時間", "📄 生ログ一覧（最新順）＆ CSV出力"])
+tab1, tab2, tab3 = st.tabs(["👤 被験者別サマリー（最新順）", "📚 用語別の閲覧時間", "📄 生ログ一覧（最新順）＆ CSV出力"])
 
 with tab1:
     st.subheader("👤 被験者ごとの学習進捗・成績一覧（最終アクセスが新しい順）")
@@ -166,37 +174,20 @@ with tab1:
         })
 
     summary_df = pd.DataFrame(summary_rows)
-    # 最終アクセス日時・最新行順でソート（一番上が最新）
     summary_df = summary_df.sort_values(by=["最終アクセス日時", "_last_row"], ascending=[False, False]).drop(columns=["_last_row"])
     st.dataframe(summary_df, use_container_width=True, hide_index=True)
 
 with tab2:
-    st.subheader("📚 用語ごとの問題正答率と学習閲覧時間")
-    col_t1, col_t2 = st.columns(2)
-    with col_t1:
-        st.markdown("**問題演習：用語別 正答率 (%)**")
-        if not quiz_df.empty:
-            t_quiz_grp = quiz_df.groupby("term_name").agg(
-                解答数=("is_correct_num", "count"),
-                正解数=("is_correct_num", "sum"),
-                正答率=("is_correct_num", lambda s: round(s.mean() * 100, 1)),
-                平均解答秒=("duration_seconds", lambda s: round(s.mean(), 1))
-            ).reset_index().rename(columns={"term_name": "用語名"})
-            st.dataframe(t_quiz_grp, use_container_width=True, hide_index=True)
-        else:
-            st.info("問題演習データがまだありません。")
-
-    with col_t2:
-        st.markdown("**用語学習：用語別 閲覧回数・平均閲覧時間 (秒)**")
-        if not term_df.empty:
-            t_view_grp = term_df.groupby("term_name").agg(
-                閲覧回数=("duration_seconds", "count"),
-                合計閲覧秒=("duration_seconds", lambda s: round(s.sum(), 1)),
-                平均閲覧秒=("duration_seconds", lambda s: round(s.mean(), 1))
-            ).reset_index().rename(columns={"term_name": "用語名"})
-            st.dataframe(t_view_grp, use_container_width=True, hide_index=True)
-        else:
-            st.info("用語学習の閲覧データがまだありません。")
+    st.subheader("📚 用語学習：用語別 閲覧回数・平均閲覧時間 (秒)")
+    if not term_df.empty:
+        t_view_grp = term_df.groupby("term_name").agg(
+            閲覧回数=("duration_seconds", "count"),
+            合計閲覧秒=("duration_seconds", lambda s: round(s.sum(), 1)),
+            平均閲覧秒=("duration_seconds", lambda s: round(s.mean(), 1))
+        ).reset_index().rename(columns={"term_name": "用語名"}).sort_values(by="合計閲覧秒", ascending=False)
+        st.dataframe(t_view_grp, use_container_width=True, hide_index=True)
+    else:
+        st.info("用語学習の閲覧データがまだありません。")
 
 with tab3:
     st.subheader("📄 全ログデータ一覧（最新が1行目・絞り込み・CSV出力）")
@@ -206,7 +197,6 @@ with tab3:
     with f_col2:
         sel_actions = st.multiselect("アクション種別で絞り込み:", options=sorted(df["action_type"].dropna().unique()), default=[])
 
-    # 最新ログ（行番号が大きい順・タイムスタンプ降順）を一番上に並べる
     filtered = df.sort_values(by=["timestamp", "row_order"], ascending=[False, False]).copy()
     if sel_users:
         filtered = filtered[filtered["user_id"].isin(sel_users)]
