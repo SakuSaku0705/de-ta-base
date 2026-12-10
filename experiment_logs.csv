@@ -2236,3 +2236,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:35:11","user17","TERM_STUDY","GPL","view_proposed","-",40.6
 "2026-12-10 15:35:21","user21","TERM_STUDY","GRANT文","view_proposed","-",48.9
 "2026-12-10 15:35:41","user17","TERM_STUDY","GRANT文","view_proposed","-",28.3
+"2026-12-10 15:35:47","user20","TERM_STUDY","ROM","view_baseline","-",48.3
