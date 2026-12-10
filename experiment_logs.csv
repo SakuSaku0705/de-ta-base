@@ -2277,3 +2277,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:41:55","user17","TERM_STUDY","ARP","view_proposed","-",7.8
 "2026-12-10 15:41:58","user21","TERM_STUDY","B-treeインデックス","view_proposed","-",20.3
 "2026-12-10 15:42:01","user18","TERM_STUDY","ARP","view_baseline","-",62.7
+"2026-12-10 15:42:21","user17","TERM_STUDY","B-treeインデックス","view_proposed","-",24.6
