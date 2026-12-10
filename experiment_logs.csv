@@ -2171,3 +2171,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:26:51","user22","TERM_STUDY","OSI基本参照モデル","view_baseline","-",8.3
 "2026-12-10 15:26:56","user19","TERM_STUDY","API","view_proposed","-",57.5
 "2026-12-10 15:27:01","user17","TERM_STUDY","API","view_proposed","-",86.7
+"2026-12-10 15:27:06","user22","TERM_STUDY","OC曲線","view_baseline","-",13.4
