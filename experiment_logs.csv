@@ -2436,3 +2436,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:56:59","user19","QUIZ_Q1","GPL","r2_イ","1",8.6
 "2026-12-10 15:57:03","user18","QUIZ_Q1","PKI","r2_ウ","1",5.0
 "2026-12-10 15:57:08","user21","QUIZ_Q1","DFD","r1_ア","1",12.2
+"2026-12-10 15:57:10","user19","QUIZ_Q1","GRANT文","r2_ウ","1",5.4
