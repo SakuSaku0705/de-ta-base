@@ -2234,3 +2234,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:34:57","user20","TERM_STUDY","PKI","view_baseline","-",66.5
 "2026-12-10 15:35:00","user18","TERM_STUDY","OC曲線","view_baseline","-",29.2
 "2026-12-10 15:35:11","user17","TERM_STUDY","GPL","view_proposed","-",40.6
+"2026-12-10 15:35:21","user21","TERM_STUDY","GRANT文","view_proposed","-",48.9
