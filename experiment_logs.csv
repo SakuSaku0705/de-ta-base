@@ -2350,3 +2350,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:49:50","user17","QUIZ_Q1","BCP","r1_ア","1",3.1
 "2026-12-10 15:49:58","user22","QUIZ_Q1","WAF","r1_ウ","0",19.5
 "2026-12-10 15:50:09","user19","QUIZ_Q1","OSI基本参照モデル","r1_エ","0",18.3
+"2026-12-10 15:50:11","user18","QUIZ_Q1","PKI","r1_ウ","1",14.9
