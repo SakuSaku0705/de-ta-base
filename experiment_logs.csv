@@ -2548,3 +2548,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 22:02:01","Tera01","QUIZ_Q1","OC曲線","r1_ア","0",66.6
 "2026-12-10 22:02:13","Tera01","QUIZ_Q1","BLE","r1_エ","1",5.5
 "2026-12-10 22:02:30","Tera01","QUIZ_Q1","BI","r1_エ","1",11.9
+"2026-12-10 22:02:51","user10","TERM_STUDY","CISC","view_baseline","-",60.2
