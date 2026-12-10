@@ -2596,3 +2596,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 22:15:58","user10","QUIZ_Q1","DMZ","r1_ウ","1",5.8
 "2026-12-10 22:16:09","user10","QUIZ_Q1","BLE","r1_エ","1",6.2
 "2026-12-10 22:16:18","user10","QUIZ_Q1","B-treeインデックス","r1_ア","1",4.7
+"2026-12-10 22:16:53","user10","QUIZ_Q1","GPL","r1_エ","0",30.1
