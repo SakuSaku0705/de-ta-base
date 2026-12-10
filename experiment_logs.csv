@@ -2261,3 +2261,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:39:28","user19","TERM_STUDY","E-R図","view_proposed","-",3.6
 "2026-12-10 15:39:35","user19","TERM_STUDY","DNS","view_proposed","-",4.4
 "2026-12-10 15:39:39","user19","TERM_STUDY","ACID特性","view_proposed","-",2.7
+"2026-12-10 15:39:44","user17","TERM_STUDY","ROM","view_proposed","-",19.6
