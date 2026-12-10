@@ -2473,3 +2473,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:59:11","user21","EXP_FINISH","-","auto_finish_35m","-",0
 "2026-12-10 15:59:14","user20","EXP_FINISH","-","auto_finish_35m","-",0
 "2026-12-10 15:59:17","user17","EXP_FINISH","-","auto_finish_35m","-",0
+"2026-12-10 15:59:18","user18","EXP_FINISH","-","auto_finish_35m","-",0
