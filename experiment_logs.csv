@@ -2490,3 +2490,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 21:44:02","user10","TERM_STUDY","ACID特性","view_baseline","-",50.1
 "2026-12-10 21:44:05","Tera01","TERM_STUDY","BI","view_proposed","-",83.0
 "2026-12-10 21:44:37","Tera01","TERM_STUDY","BLE","view_proposed","-",30.3
+"2026-12-10 21:44:43","user10","TERM_STUDY","API","view_baseline","-",39.6
