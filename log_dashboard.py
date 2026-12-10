@@ -1,16 +1,17 @@
 import io
+import ssl
 import json
 import base64
 import urllib.request
-import ssl
 import urllib.error
+import pandas as pd
+import streamlit as st
+
 try:
     import certifi
     SSL_CTX = ssl.create_default_context(cafile=certifi.where())
 except Exception:
     SSL_CTX = ssl.create_default_context()
-import pandas as pd
-import streamlit as st
 
 st.set_page_config(
     page_title="FE-AI Tutor | 評価実験ログダッシュボード",
@@ -18,8 +19,39 @@ st.set_page_config(
     layout="wide"
 )
 
+# --- 管理者ログイン認証（パスワード: admin） ---
+if "dashboard_auth" not in st.session_state:
+    st.session_state["dashboard_auth"] = False
+
+if not st.session_state["dashboard_auth"]:
+    st.title("🔐 管理者ログイン（評価実験ログダッシュボード）")
+    st.caption("卒論チーム共有用：閲覧するには管理者パスワードを入力してください。")
+    col_login, _ = st.columns([1, 2])
+    with col_login:
+        with st.form("login_form"):
+            pw = st.text_input("管理者パスワード:", type="password", placeholder="パスワードを入力")
+            submitted = st.form_submit_button("ログイン", type="primary", use_container_width=True)
+            if submitted:
+                if pw == "admin":
+                    st.session_state["dashboard_auth"] = True
+                    st.rerun()
+                else:
+                    st.error("パスワードが正しくありません。")
+    st.stop()
+
+# --- サイドバー（管理者メニュー） ---
+st.sidebar.markdown("### 🛠️ 管理者メニュー")
+if st.sidebar.button("🔄 データを最新に更新", type="primary", use_container_width=True):
+    st.cache_data.clear()
+    st.rerun()
+
+st.sidebar.divider()
+if st.sidebar.button("ログアウト", use_container_width=True):
+    st.session_state["dashboard_auth"] = False
+    st.rerun()
+
 st.title("📊 FE-AI Tutor 評価実験ログダッシュボード（卒論チーム共有用）")
-st.caption("GitHub リポジトリ（SakuSaku0705/de-ta-base）の experiment_logs.csv をリアルタイム集計します。")
+st.caption("GitHub リポジトリ（SakuSaku0705/de-ta-base）の experiment_logs.csv を最新順でリアルタイム集計します。")
 
 def load_logs_from_github():
     token = st.secrets.get("GITHUB_TOKEN")
@@ -42,12 +74,22 @@ def load_logs_from_github():
         req = urllib.request.Request(api_url, headers=headers, method="GET")
         with urllib.request.urlopen(req, timeout=10, context=SSL_CTX) as res:
             data = json.loads(res.read().decode("utf-8"))
-            csv_text = base64.b64decode(data.get("content", "")).decode("utf-8")
+            raw_b64 = data.get("content", "")
+            if raw_b64:
+                csv_text = base64.b64decode(raw_b64).decode("utf-8")
+            else:
+                # 1MB超やcontent空の場合はGit Blobs APIから取得
+                blob_sha = data.get("sha")
+                blob_url = f"https://api.github.com/repos/{repo}/git/blobs/{blob_sha}"
+                blob_req = urllib.request.Request(blob_url, headers=headers, method="GET")
+                with urllib.request.urlopen(blob_req, timeout=10, context=SSL_CTX) as bres:
+                    bdata = json.loads(bres.read().decode("utf-8"))
+                    csv_text = base64.b64decode(bdata.get("content", "")).decode("utf-8")
             df = pd.read_csv(io.StringIO(csv_text))
             return df
     except urllib.error.HTTPError as e:
         if e.code == 404:
-            st.warning("まだ experiment_logs.csv が作成されていません（実験ログが1件も記録されていません）。")
+            st.warning("まだ experiment_logs.csv が作成されていません。")
         else:
             st.error(f"GitHub API エラー: HTTP {e.code}")
         return pd.DataFrame()
@@ -55,18 +97,13 @@ def load_logs_from_github():
         st.error(f"データの読み込みに失敗しました: {e}")
         return pd.DataFrame()
 
-col_top1, col_top2 = st.columns([1, 4])
-with col_top1:
-    if st.button("🔄 最新データに更新", type="primary", use_container_width=True):
-        st.cache_data.clear()
-        st.rerun()
-
 df = load_logs_from_github()
 
 if df.empty:
     st.stop()
 
-# データ整形
+# データ整形（元の行番号を保持して最新順ソートに使う）
+df = df.reset_index().rename(columns={"index": "row_order"})
 df["user_id"] = df["user_id"].astype(str)
 df["duration_seconds"] = pd.to_numeric(df["duration_seconds"], errors="coerce").fillna(0)
 
@@ -85,18 +122,17 @@ m4.metric("全体平均正答率", f"{avg_acc:.1f} %")
 st.divider()
 
 # --- タブ切り替え ---
-tab1, tab2, tab3 = st.tabs(["👤 被験者別サマリー", "📚 用語別の正答率・閲覧時間", "📄 生ログ一覧 ＆ CSV出力"])
+tab1, tab2, tab3 = st.tabs(["👤 被験者別サマリー（最新順）", "📚 用語別の正答率・閲覧時間", "📄 生ログ一覧（最新順）＆ CSV出力"])
 
 with tab1:
-    st.subheader("👤 被験者ごとの学習進捗・成績一覧")
-    users = sorted(df["user_id"].unique())
+    st.subheader("👤 被験者ごとの学習進捗・成績一覧（最終アクセスが新しい順）")
+    users = df["user_id"].unique()
     summary_rows = []
     for uid in users:
         u_all = df[df["user_id"] == uid]
         u_quiz = quiz_df[quiz_df["user_id"] == uid]
         u_term = term_df[term_df["user_id"] == uid]
 
-        # 実験条件の推定
         login_rows = u_all[u_all["action_type"] == "LOGIN"]
         cond = "-"
         if not login_rows.empty:
@@ -113,21 +149,25 @@ with tab1:
 
         t_cnt = len(u_term)
         t_sec = round(u_term["duration_seconds"].sum(), 1)
-        last_ts = u_all["timestamp"].max()
+        last_ts = str(u_all["timestamp"].max())
+        last_row = int(u_all["row_order"].max())
 
         summary_rows.append({
             "被験者ID": uid,
             "実験条件": cond,
+            "最終アクセス日時": last_ts,
             "演習解答数": q_cnt,
             "正解数": q_corr,
             "正答率 (%)": q_acc,
             "平均解答時間 (秒)": q_time,
             "用語閲覧回数": t_cnt,
             "用語学習合計 (秒)": t_sec,
-            "最終アクセス": last_ts
+            "_last_row": last_row
         })
 
     summary_df = pd.DataFrame(summary_rows)
+    # 最終アクセス日時・最新行順でソート（一番上が最新）
+    summary_df = summary_df.sort_values(by=["最終アクセス日時", "_last_row"], ascending=[False, False]).drop(columns=["_last_row"])
     st.dataframe(summary_df, use_container_width=True, hide_index=True)
 
 with tab2:
@@ -159,24 +199,26 @@ with tab2:
             st.info("用語学習の閲覧データがまだありません。")
 
 with tab3:
-    st.subheader("📄 全ログデータ一覧（絞り込み・ダウンロード）")
+    st.subheader("📄 全ログデータ一覧（最新が1行目・絞り込み・CSV出力）")
     f_col1, f_col2 = st.columns(2)
     with f_col1:
         sel_users = st.multiselect("被験者IDで絞り込み:", options=sorted(df["user_id"].unique()), default=[])
     with f_col2:
         sel_actions = st.multiselect("アクション種別で絞り込み:", options=sorted(df["action_type"].dropna().unique()), default=[])
 
-    filtered = df.copy()
+    # 最新ログ（行番号が大きい順・タイムスタンプ降順）を一番上に並べる
+    filtered = df.sort_values(by=["timestamp", "row_order"], ascending=[False, False]).copy()
     if sel_users:
         filtered = filtered[filtered["user_id"].isin(sel_users)]
     if sel_actions:
         filtered = filtered[filtered["action_type"].isin(sel_actions)]
 
-    st.dataframe(filtered.sort_values("timestamp", ascending=False), use_container_width=True, hide_index=True)
+    display_df = filtered.drop(columns=["row_order"])
+    st.dataframe(display_df, use_container_width=True, hide_index=True)
 
-    csv_bytes = filtered.to_csv(index=False).encode("utf-8-sig")
+    csv_bytes = display_df.to_csv(index=False).encode("utf-8-sig")
     st.download_button(
-        label="📥 表示中のログをCSVでダウンロード（Excel対応UTF-8）",
+        label="📥 表示中のログをCSVでダウンロード（最新順・Excel対応UTF-8）",
         data=csv_bytes,
         file_name="fe_ai_tutor_logs_export.csv",
         mime="text/csv",
