@@ -2551,3 +2551,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 22:02:51","user10","TERM_STUDY","CISC","view_baseline","-",60.2
 "2026-12-10 22:03:23","user10","TERM_STUDY","DFD","view_baseline","-",30.1
 "2026-12-10 22:03:30","Tera01","QUIZ_Q1","DFD","r2_ア","1",8.3
+"2026-12-10 22:03:48","Tera01","QUIZ_Q1","ROM","r2_エ","1",13.0
