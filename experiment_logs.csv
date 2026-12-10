@@ -2421,3 +2421,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:55:49","user22","QUIZ_Q1","BCP","r1_イ","0",23.2
 "2026-12-10 15:55:50","user19","QUIZ_Q1","DHCP","r1_ア","1",23.5
 "2026-12-10 15:56:02","user17","QUIZ_Q1","ROM","r2_エ","1",5.1
+"2026-12-10 15:56:08","user18","QUIZ_Q1","BI","r1_エ","1",11.4
