@@ -2095,3 +2095,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 12:58:30","user16","TERM_STUDY","DNS","view_baseline","-",5.6
 "2026-12-10 12:58:36","user16","TERM_STUDY","GPL","view_baseline","-",4.9
 "2026-12-10 12:58:47","user16","QUIZ_Q1","BLE","r1_エ","1",9.4
+"2026-12-10 12:59:26","user16","QUIZ_Q1","OSI基本参照モデル","r1_ウ","0",32.1
