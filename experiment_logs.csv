@@ -2477,3 +2477,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:59:20","user22","LOGOUT","-","end_baseline","-",0
 "2026-12-10 15:59:23","user18","LOGOUT","-","end_baseline","-",0
 "2026-12-10 21:33:37","Tera01","LOGIN","-","login_proposed","-",0
+"2026-12-10 21:34:58","Tera01","TIMER_START","API","first_term_selected","-",0
