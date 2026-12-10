@@ -2453,3 +2453,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:58:01","user17","QUIZ_Q1","DMZ","r2_ウ","1",5.8
 "2026-12-10 15:58:06","user20","QUIZ_Q1","OSI基本参照モデル","r2_ア","1",6.1
 "2026-12-10 15:58:09","user17","QUIZ_Q1","GPL","r2_イ","1",4.0
+"2026-12-10 15:58:16","user18","QUIZ_Q1","UML","r2_ウ","1",4.5
