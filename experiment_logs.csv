@@ -2444,3 +2444,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:57:29","user18","QUIZ_Q1","BCP","r2_ア","1",3.2
 "2026-12-10 15:57:31","user17","QUIZ_Q1","DHCP","r2_ア","1",7.5
 "2026-12-10 15:57:36","user18","QUIZ_Q1","OC曲線","r2_イ","1",3.5
+"2026-12-10 15:57:39","user22","QUIZ_Q1","PKI","r1_ウ","1",7.7
