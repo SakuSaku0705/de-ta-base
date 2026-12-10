@@ -2374,3 +2374,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:51:57","user19","QUIZ_Q1","BLE","r1_エ","1",3.9
 "2026-12-10 15:52:03","user20","QUIZ_Q1","B-treeインデックス","r1_ア","1",5.0
 "2026-12-10 15:52:07","user21","QUIZ_Q1","DHCP","r1_エ","0",11.5
+"2026-12-10 15:52:09","user21","QUIZ_Q1","DHCP","r1_ア","1",13.5
