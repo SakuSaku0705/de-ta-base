@@ -2338,3 +2338,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:48:57","user20","TERM_STUDY","OC曲線","view_baseline","-",6.8
 "2026-12-10 15:48:59","user22","TERM_STUDY","ROM","view_baseline","-",25.0
 "2026-12-10 15:49:01","user18","TERM_STUDY","E-R図","view_baseline","-",11.0
+"2026-12-10 15:49:09","user19","TERM_STUDY","ARP","view_proposed","-",8.7
