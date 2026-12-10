@@ -2325,3 +2325,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:48:00","user18","TERM_STUDY","DHCP","view_baseline","-",50.4
 "2026-12-10 15:48:08","user19","TERM_STUDY","DFD","view_proposed","-",16.2
 "2026-12-10 15:48:11","user17","TERM_STUDY","PKI","view_proposed","-",31.9
+"2026-12-10 15:48:13","user21","TERM_STUDY","WAF","view_proposed","-",12.8
