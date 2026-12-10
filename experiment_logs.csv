@@ -2362,3 +2362,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 15:50:53","user19","QUIZ_Q1","GRANT文","r1_ウ","1",5.5
 "2026-12-10 15:50:59","user17","QUIZ_Q1","OSI基本参照モデル","r1_ウ","0",7.3
 "2026-12-10 15:51:06","user18","QUIZ_Q1","ACID特性","r1_ウ","0",19.7
+"2026-12-10 15:51:11","user19","QUIZ_Q1","OC曲線","r1_イ","1",13.8
