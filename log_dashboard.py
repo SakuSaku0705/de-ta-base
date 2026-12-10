@@ -129,10 +129,40 @@ m4.metric("全体平均正答率", f"{avg_acc:.1f} %")
 
 st.divider()
 
-# --- タブ切り替え ---
-tab1, tab2, tab3 = st.tabs(["👤 被験者別サマリー（最新順）", "📚 用語別の閲覧時間", "📄 生ログ一覧（最新順）＆ CSV出力"])
+# --- タブ切り替え（生ログ一覧を最初に表示） ---
+tab_logs, tab_users, tab_terms = st.tabs([
+    "📄 全ログデータ一覧（最新が1行目・絞り込み・CSV出力）",
+    "👤 被験者別サマリー（最新順）",
+    "📚 用語別の閲覧時間"
+])
 
-with tab1:
+with tab_logs:
+    st.subheader("📄 全ログデータ一覧（最新が1行目・絞り込み・CSV出力）")
+    f_col1, f_col2 = st.columns(2)
+    with f_col1:
+        sel_users = st.multiselect("被験者IDで絞り込み:", options=sorted(df["user_id"].unique()), default=[])
+    with f_col2:
+        sel_actions = st.multiselect("アクション種別で絞り込み:", options=sorted(df["action_type"].dropna().unique()), default=[])
+
+    filtered = df.sort_values(by=["timestamp", "row_order"], ascending=[False, False]).copy()
+    if sel_users:
+        filtered = filtered[filtered["user_id"].isin(sel_users)]
+    if sel_actions:
+        filtered = filtered[filtered["action_type"].isin(sel_actions)]
+
+    display_df = filtered.drop(columns=["row_order"])
+    st.dataframe(display_df, use_container_width=True, hide_index=True)
+
+    csv_bytes = display_df.to_csv(index=False).encode("utf-8-sig")
+    st.download_button(
+        label="📥 表示中のログをCSVでダウンロード（最新順・Excel対応UTF-8）",
+        data=csv_bytes,
+        file_name="fe_ai_tutor_logs_export.csv",
+        mime="text/csv",
+        type="primary"
+    )
+
+with tab_users:
     st.subheader("👤 被験者ごとの学習進捗・成績一覧（最終アクセスが新しい順）")
     users = df["user_id"].unique()
     summary_rows = []
@@ -177,7 +207,7 @@ with tab1:
     summary_df = summary_df.sort_values(by=["最終アクセス日時", "_last_row"], ascending=[False, False]).drop(columns=["_last_row"])
     st.dataframe(summary_df, use_container_width=True, hide_index=True)
 
-with tab2:
+with tab_terms:
     st.subheader("📚 用語学習：用語別 閲覧回数・平均閲覧時間 (秒)")
     if not term_df.empty:
         t_view_grp = term_df.groupby("term_name").agg(
@@ -188,29 +218,3 @@ with tab2:
         st.dataframe(t_view_grp, use_container_width=True, hide_index=True)
     else:
         st.info("用語学習の閲覧データがまだありません。")
-
-with tab3:
-    st.subheader("📄 全ログデータ一覧（最新が1行目・絞り込み・CSV出力）")
-    f_col1, f_col2 = st.columns(2)
-    with f_col1:
-        sel_users = st.multiselect("被験者IDで絞り込み:", options=sorted(df["user_id"].unique()), default=[])
-    with f_col2:
-        sel_actions = st.multiselect("アクション種別で絞り込み:", options=sorted(df["action_type"].dropna().unique()), default=[])
-
-    filtered = df.sort_values(by=["timestamp", "row_order"], ascending=[False, False]).copy()
-    if sel_users:
-        filtered = filtered[filtered["user_id"].isin(sel_users)]
-    if sel_actions:
-        filtered = filtered[filtered["action_type"].isin(sel_actions)]
-
-    display_df = filtered.drop(columns=["row_order"])
-    st.dataframe(display_df, use_container_width=True, hide_index=True)
-
-    csv_bytes = display_df.to_csv(index=False).encode("utf-8-sig")
-    st.download_button(
-        label="📥 表示中のログをCSVでダウンロード（最新順・Excel対応UTF-8）",
-        data=csv_bytes,
-        file_name="fe_ai_tutor_logs_export.csv",
-        mime="text/csv",
-        type="primary"
-    )
