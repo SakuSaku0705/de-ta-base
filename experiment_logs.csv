@@ -2628,3 +2628,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-15 16:33:47,test01,EXP2_TERM_C,BLE,,2.91
 2026-12-15 16:33:52,test01,EXP2_TERM_C,ROM,,2.45
 "2026-12-15 16:37:50","test01","TERM_STUDY","BCP","view_proposed","-",963.6
+2026-12-15 16:39:22,test01,EXP2_LOGIN_C,targets:10,,0.0
