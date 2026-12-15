@@ -2604,3 +2604,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 22:18:18","user10","LOGOUT","-","end_baseline","-",0
 "2026-12-15 15:19:01","test01","LOGIN","-","login_proposed","-",0
 "2026-12-15 15:19:05","test01","TIMER_START","BI","first_term_selected","-",0
+"2026-12-15 15:23:36","test01","TERM_STUDY","BI","view_proposed","-",270.9
