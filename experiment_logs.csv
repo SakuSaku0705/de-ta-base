@@ -2602,3 +2602,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-10 22:17:59","user10","QUIZ_Q1","CISC","r2_ア","0",15.4
 "2026-12-10 22:18:12","user10","EXP_FINISH","-","auto_finish_35m","-",0
 "2026-12-10 22:18:18","user10","LOGOUT","-","end_baseline","-",0
+"2026-12-15 15:19:01","test01","LOGIN","-","login_proposed","-",0
