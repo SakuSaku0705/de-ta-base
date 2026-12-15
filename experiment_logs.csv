@@ -2610,3 +2610,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 "2026-12-15 15:23:53","test01","QUIZ_Q1","BLE","r1_ア","0",1.1
 "2026-12-15 15:54:33","test01","TERM_STUDY","BCP","view_proposed","-",967.6
 "2026-12-15 15:54:35","test01","EXP_FINISH","-","auto_finish_35m","-",0
+"2026-12-15 16:21:41","test01","LOGIN","-","login_proposed","-",0
