@@ -2626,3 +2626,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-15 16:33:33,test01,EXP2_TIMER_START_C,,,0.0
 2026-12-15 16:33:40,test01,EXP2_TERM_C,BLE,,10.21
 2026-12-15 16:33:47,test01,EXP2_TERM_C,BLE,,2.91
+2026-12-15 16:33:52,test01,EXP2_TERM_C,ROM,,2.45
