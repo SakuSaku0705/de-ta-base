@@ -2651,3 +2651,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-16 11:13:24,exp2_A1,EXP2_TERM_A,DMZ,,53.25,
 2026-12-16 11:14:12,exp2_A1,EXP2_TERM_A,DHCP,,46.58,
 2026-12-16 11:15:01,exp2_A1,EXP2_TERM_A,GPL,,46.85,
+2026-12-16 11:15:50,exp2_A1,EXP2_TERM_A,ACID特性,,47.33,
