@@ -2644,3 +2644,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-16 10:29:33,test01,EXP2_LOGOUT_A,,,0.0,
 2026-12-16 11:09:13,exp2_A1,EXP2_LOGIN_A,targets:6,,0.0,
 2026-12-16 11:10:01,exp2_A1,EXP2_TERM_A,GRANT文,,46.26,
+2026-12-16 11:10:17,exp2_A1,EXP2_TERM_A,GRANT文,,1.87,
