@@ -2660,3 +2660,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-16 11:18:23,exp2_A1,EXP2_QUIZ_A,DHCP,1,15.0,
 2026-12-16 11:18:40,exp2_A1,EXP2_QUIZ_A,GPL,0,13.62,
 2026-12-16 11:19:10,exp2_A1,EXP2_QUIZ_A,DHCP,1,6.79,
+2026-12-16 11:19:32,exp2_A1,EXP2_TERM_A,GRANT文,,13.21,
