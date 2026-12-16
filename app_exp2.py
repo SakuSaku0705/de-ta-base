@@ -29,16 +29,17 @@ TARGET_TERMS_21 = [
 # ==========================================
 # GitHub REST API ログ送信関数
 # ==========================================
-def append_log_to_github(user_id, action_type, term_name="", is_correct="", duration_sec=0.0):
+def append_log_to_github(user_id, action_type, term_name="", is_correct="", duration_sec=0.0, detail=""):
     try:
         token = st.secrets.get("GITHUB_TOKEN", "")
         repo = st.secrets.get("GITHUB_REPO", "SakuSaku0705/de-ta-base")
-        file_path = st.secrets.get("GITHUB_LOG_PATH", "experiment_logs.csv")
+        file_path = st.secrets.get("LOG_FILE_PATH", st.secrets.get("GITHUB_LOG_PATH", "experiment_logs.csv"))
         if not token:
             return
 
         now_str = datetime.now(JST).strftime("%Y-%m-%d %H:%M:%S")
-        new_line = f"{now_str},{user_id},{action_type},{term_name},{is_correct},{round(duration_sec, 2)}\n"
+        # 既存の experiment_logs.csv と同じ7列構成に揃える
+        new_line = f"{now_str},{user_id},{action_type},{term_name},{is_correct},{round(duration_sec, 2)},{detail}\n"
 
         url = f"https://api.github.com/repos/{repo}/contents/{file_path}"
         headers = {
@@ -54,7 +55,7 @@ def append_log_to_github(user_id, action_type, term_name="", is_correct="", dura
             updated_content = content + new_line
         else:
             sha = None
-            updated_content = "timestamp,user_id,action_type,term_name,is_correct,duration_sec\n" + new_line
+            updated_content = "timestamp,user_id,action_type,term_name,is_correct,duration_seconds,detail\n" + new_line
 
         payload = {
             "message": f"Add exp2 log: {user_id} - {action_type}",
@@ -66,7 +67,7 @@ def append_log_to_github(user_id, action_type, term_name="", is_correct="", dura
 
         requests.put(url, headers=headers, json=payload, timeout=5)
     except Exception:
-        pass  # 通信エラー時も画面操作を止めない
+        pass
 
 # ==========================================
 # DB読み込み処理

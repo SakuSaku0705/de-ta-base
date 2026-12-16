@@ -45,6 +45,12 @@ if st.sidebar.button("🔄 データを最新に更新", type="primary", use_con
     st.cache_data.clear()
     st.rerun()
 
+exp_filter = st.sidebar.radio(
+    "表示する実験データ",
+    ["すべて表示", "第2回追加実験のみ（EXP2）", "第1回評価実験のみ"],
+    index=1
+)
+
 exclude_test = st.sidebar.checkbox("テスト用ID（test系）を除外して集計", value=True)
 
 st.sidebar.divider()
@@ -86,7 +92,8 @@ def load_logs_from_github():
                 with urllib.request.urlopen(blob_req, timeout=10, context=SSL_CTX) as bres:
                     bdata = json.loads(bres.read().decode("utf-8"))
                     csv_text = base64.b64decode(bdata.get("content", "")).decode("utf-8")
-            df = pd.read_csv(io.StringIO(csv_text))
+            # 列数が異なる行が混在していても安全に読み込む
+            df = pd.read_csv(io.StringIO(csv_text), on_bad_lines="warn")
             return df
     except urllib.error.HTTPError as e:
         if e.code == 404:
@@ -106,19 +113,38 @@ if df.empty:
 # データ整形（元の行番号を保持して最新順ソートに使う）
 df = df.reset_index().rename(columns={"index": "row_order"})
 df["user_id"] = df["user_id"].astype(str)
-df["duration_seconds"] = pd.to_numeric(df["duration_seconds"], errors="coerce").fillna(0)
+df["action_type"] = df["action_type"].astype(str)
+
+# duration_seconds / duration_sec のどちらの列名でも統一的に扱う
+if "duration_seconds" not in df.columns and "duration_sec" in df.columns:
+    df["duration_seconds"] = df["duration_sec"]
+elif "duration_seconds" in df.columns and "duration_sec" in df.columns:
+    df["duration_seconds"] = df["duration_seconds"].fillna(df["duration_sec"])
+df["duration_seconds"] = pd.to_numeric(df.get("duration_seconds", 0), errors="coerce").fillna(0)
+
+if "detail" not in df.columns:
+    df["detail"] = ""
 
 if exclude_test:
     df = df[~df["user_id"].str.lower().str.startswith("test")].copy()
 
+# 実験回フィルタ適用
+if exp_filter == "第2回追加実験のみ（EXP2）":
+    df = df[df["action_type"].str.startswith("EXP2_", na=False)].copy()
+elif exp_filter == "第1回評価実験のみ":
+    df = df[~df["action_type"].str.startswith("EXP2_", na=False)].copy()
+
 if df.empty:
-    st.info("表示対象のログデータがまだありません（左メニューのテストID除外をオフにすると確認できます）。")
+    st.info("選択された条件に一致するログデータがまだありません。")
     st.stop()
 
-# --- 全体KPI ---
-quiz_df = df[df["action_type"].str.startswith("QUIZ", na=False)].copy()
+# --- 全体KPI（第1回・第2回の両方のアクション名に対応） ---
+quiz_mask = df["action_type"].str.startswith("QUIZ", na=False) | df["action_type"].str.startswith("EXP2_QUIZ", na=False)
+term_mask = (df["action_type"] == "TERM_STUDY") | df["action_type"].str.startswith("EXP2_TERM", na=False)
+
+quiz_df = df[quiz_mask].copy()
 quiz_df["is_correct_num"] = pd.to_numeric(quiz_df["is_correct"], errors="coerce")
-term_df = df[df["action_type"] == "TERM_STUDY"].copy()
+term_df = df[term_mask].copy()
 
 m1, m2, m3, m4 = st.columns(4)
 m1.metric("総ログ件数", f"{len(df):,} 件")
@@ -129,7 +155,7 @@ m4.metric("全体平均正答率", f"{avg_acc:.1f} %")
 
 st.divider()
 
-# --- タブ切り替え（生ログ一覧を最初に表示） ---
+# --- タブ切り替え ---
 tab_logs, tab_users, tab_terms = st.tabs([
     "📄 全ログデータ一覧（最新が1行目・絞り込み・CSV出力）",
     "👤 被験者別サマリー（最新順）",
@@ -171,14 +197,24 @@ with tab_users:
         u_quiz = quiz_df[quiz_df["user_id"] == uid]
         u_term = term_df[term_df["user_id"] == uid]
 
-        login_rows = u_all[u_all["action_type"] == "LOGIN"]
+        # 実験条件の判定（第1回・第2回両対応）
         cond = "-"
-        if not login_rows.empty:
-            detail_val = str(login_rows.iloc[-1]["detail"])
+        exp2_logins = u_all[u_all["action_type"].str.startswith("EXP2_LOGIN_")]
+        login_rows = u_all[u_all["action_type"] == "LOGIN"]
+        if not exp2_logins.empty:
+            act = str(exp2_logins.iloc[-1]["action_type"])
+            if act.endswith("_A"):
+                cond = "第2回: A（図解のみ）"
+            elif act.endswith("_B"):
+                cond = "第2回: B（試験対策のみ）"
+            elif act.endswith("_C"):
+                cond = "第2回: C（両方）"
+        elif not login_rows.empty:
+            detail_val = str(login_rows.iloc[-1].get("detail", ""))
             if "proposed" in detail_val:
-                cond = "提案型 (proposed)"
+                cond = "第1回: 提案型 (proposed)"
             elif "baseline" in detail_val:
-                cond = "従来型 (baseline)"
+                cond = "第1回: 従来型 (baseline)"
 
         q_cnt = len(u_quiz)
         q_corr = int(u_quiz["is_correct_num"].sum()) if q_cnt > 0 else 0
