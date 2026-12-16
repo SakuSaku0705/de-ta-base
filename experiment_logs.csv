@@ -2635,3 +2635,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-16 10:19:21,test01,EXP2_LOGIN_C,targets:3,,0.0,
 2026-12-16 10:20:17,test01,EXP2_TERM_C,OSI基本参照モデル,,53.98,
 2026-12-16 10:20:21,test01,EXP2_TERM_C,OSI基本参照モデル,,58.22,
+2026-12-16 10:20:28,test01,EXP2_TERM_C,ACID特性,,5.23,
