@@ -2656,3 +2656,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-16 11:16:13,exp2_A1,EXP2_QUIZ_A,DMZ,1,7.39,
 2026-12-16 11:16:57,exp2_A1,EXP2_QUIZ_A,UML,0,16.86,
 2026-12-16 11:17:12,exp2_A1,EXP2_QUIZ_A,GRANT文,1,11.23,
+2026-12-16 11:17:35,exp2_A1,EXP2_QUIZ_A,ACID特性,1,18.02,
