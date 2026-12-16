@@ -2648,3 +2648,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-16 11:11:04,exp2_A1,EXP2_TIMER_START_A,,,0.0,
 2026-12-16 11:11:56,exp2_A1,EXP2_TERM_A,GRANT文,,60.49,
 2026-12-16 11:12:30,exp2_A1,EXP2_TERM_A,UML,,31.43,
+2026-12-16 11:13:24,exp2_A1,EXP2_TERM_A,DMZ,,53.25,
