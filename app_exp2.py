@@ -3,8 +3,17 @@ import sqlite3
 import time
 import random
 import base64
-import requests
+import json
+import urllib.request
+import urllib.error
+import ssl
 from datetime import datetime, timezone, timedelta
+
+try:
+    import certifi
+    SSL_CTX = ssl.create_default_context(cafile=certifi.where())
+except Exception:
+    SSL_CTX = ssl.create_default_context()
 
 # ==========================================
 # 基本設定・定数
@@ -30,32 +39,53 @@ TARGET_TERMS_21 = [
 # GitHub REST API ログ送信関数
 # ==========================================
 def append_log_to_github(user_id, action_type, term_name="", is_correct="", duration_sec=0.0, detail=""):
-    try:
-        token = st.secrets.get("GITHUB_TOKEN", "")
-        repo = st.secrets.get("GITHUB_REPO", "SakuSaku0705/de-ta-base")
-        file_path = st.secrets.get("LOG_FILE_PATH", st.secrets.get("GITHUB_LOG_PATH", "experiment_logs.csv"))
-        if not token:
+    token = st.secrets.get("GITHUB_TOKEN", "")
+    repo = st.secrets.get("GITHUB_REPO", "SakuSaku0705/de-ta-base")
+    file_path = st.secrets.get("LOG_FILE_PATH") or st.secrets.get("GITHUB_LOG_PATH") or "experiment_logs.csv"
+
+    if not token:
+        st.error("⚠️ Secrets に GITHUB_TOKEN が設定されていません！")
+        return
+
+    now_str = datetime.now(JST).strftime("%Y-%m-%d %H:%M:%S")
+    new_line = f"{now_str},{user_id},{action_type},{term_name},{is_correct},{round(duration_sec, 2)},{detail}\n"
+
+    api_url = f"https://api.github.com/repos/{repo}/contents/{file_path}"
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "FE-AI-Tutor-Exp2"
+    }
+
+    for attempt in range(2):
+        try:
+            req_get = urllib.request.Request(api_url, headers=headers, method="GET")
+            with urllib.request.urlopen(req_get, timeout=10, context=SSL_CTX) as res:
+                data = json.loads(res.read().decode("utf-8"))
+                sha = data["sha"]
+                raw_b64 = data.get("content", "")
+                if raw_b64:
+                    content = base64.b64decode(raw_b64).decode("utf-8")
+                else:
+                    blob_url = f"https://api.github.com/repos/{repo}/git/blobs/{sha}"
+                    req_blob = urllib.request.Request(blob_url, headers=headers, method="GET")
+                    with urllib.request.urlopen(req_blob, timeout=10, context=SSL_CTX) as bres:
+                        bdata = json.loads(bres.read().decode("utf-8"))
+                        content = base64.b64decode(bdata["content"]).decode("utf-8")
+                if not content.endswith("\n"):
+                    content += "\n"
+                updated_content = content + new_line
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                sha = None
+                updated_content = "timestamp,user_id,action_type,term_name,is_correct,duration_seconds,detail\n" + new_line
+            else:
+                st.error(f"⚠️ ログ取得エラー (HTTP {e.code}): {e.reason}")
+                return
+        except Exception as e:
+            st.error(f"⚠️ ログ取得例外: {e}")
             return
-
-        now_str = datetime.now(JST).strftime("%Y-%m-%d %H:%M:%S")
-        # 既存の experiment_logs.csv と同じ7列構成に揃える
-        new_line = f"{now_str},{user_id},{action_type},{term_name},{is_correct},{round(duration_sec, 2)},{detail}\n"
-
-        url = f"https://api.github.com/repos/{repo}/contents/{file_path}"
-        headers = {
-            "Authorization": f"token {token}",
-            "Accept": "application/vnd.github.v3+json"
-        }
-
-        res = requests.get(url, headers=headers, timeout=5)
-        if res.status_code == 200:
-            data = res.json()
-            sha = data["sha"]
-            content = base64.b64decode(data["content"]).decode("utf-8")
-            updated_content = content + new_line
-        else:
-            sha = None
-            updated_content = "timestamp,user_id,action_type,term_name,is_correct,duration_seconds,detail\n" + new_line
 
         payload = {
             "message": f"Add exp2 log: {user_id} - {action_type}",
@@ -65,9 +95,24 @@ def append_log_to_github(user_id, action_type, term_name="", is_correct="", dura
         if sha:
             payload["sha"] = sha
 
-        requests.put(url, headers=headers, json=payload, timeout=5)
-    except Exception:
-        pass
+        try:
+            req_put = urllib.request.Request(
+                api_url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers=headers,
+                method="PUT"
+            )
+            with urllib.request.urlopen(req_put, timeout=10, context=SSL_CTX):
+                return
+        except urllib.error.HTTPError as e:
+            if e.code == 409 and attempt == 0:
+                time.sleep(0.5)
+                continue
+            st.error(f"⚠️ ログ保存エラー (HTTP {e.code}): {e.reason}")
+            return
+        except Exception as e:
+            st.error(f"⚠️ ログ保存例外: {e}")
+            return
 
 # ==========================================
 # DB読み込み処理
@@ -98,6 +143,12 @@ def load_quizzes():
     return rows
 
 def flush_term_duration():
+    # 10分タイマー開始前（timer_started が False）はログを記録しない
+    if not st.session_state.get("timer_started", False):
+        st.session_state["active_term"] = None
+        st.session_state["term_start_time"] = None
+        return
+
     if st.session_state.get("active_term") and st.session_state.get("term_start_time"):
         elapsed = time.time() - st.session_state["term_start_time"]
         if elapsed >= 1.0:
@@ -186,7 +237,7 @@ if not st.session_state["logged_in"]:
             st.session_state["quiz_pool"] = build_quiz_pool(quizzes_list, target_list)
             st.session_state["quiz_index"] = 0
             st.session_state["quiz_submitted"] = False
-            st.session_state["quiz_start_time"] = time.time()
+            st.session_state["quiz_start_time"] = None
             st.session_state["quiz_score"] = 0
             st.session_state["quiz_answered_count"] = 0
 
@@ -213,10 +264,14 @@ with st.sidebar:
 
     # 10分タイマー制御
     if not st.session_state["timer_started"]:
-        st.warning("準備ができたら下のボタンで10分タイマーを開始してください。")
+        st.warning("準備ができたら下のボタンで10分タイマーを開始してください（開始前の操作はログに記録されません）。")
         if st.button("⏱ 10分間タイマーを開始", type="primary", use_container_width=True):
+            now_t = time.time()
             st.session_state["timer_started"] = True
-            st.session_state["start_timestamp"] = time.time()
+            st.session_state["start_timestamp"] = now_t
+            # タイマー開始と同時に現在の用語・問題の時間計測をリセットして開始
+            st.session_state["term_start_time"] = now_t
+            st.session_state["quiz_start_time"] = now_t
             append_log_to_github(st.session_state["user_id"], f"EXP2_TIMER_START_{st.session_state['exp2_mode_code']}")
             st.rerun()
     else:
@@ -240,7 +295,7 @@ with st.sidebar:
     if selected_app_mode != st.session_state["app_mode"]:
         flush_term_duration()
         st.session_state["app_mode"] = selected_app_mode
-        if selected_app_mode == "📝 問題演習モード":
+        if selected_app_mode == "📝 問題演習モード" and st.session_state["timer_started"]:
             st.session_state["quiz_start_time"] = time.time()
         st.rerun()
 
@@ -254,15 +309,14 @@ with st.sidebar:
             index=0
         )
 
-        # 用語切り替え時の滞在時間ログ記録
+        # 用語切り替え時の滞在時間ログ記録（タイマー開始後のみ計測）
         if st.session_state.get("active_term") != selected_term:
             flush_term_duration()
             st.session_state["active_term"] = selected_term
-            st.session_state["term_start_time"] = time.time()
+            st.session_state["term_start_time"] = time.time() if st.session_state["timer_started"] else None
     else:
         flush_term_duration()
         st.divider()
-        # 問題演習モード中に対象用語を微調整したい場合のフィルタ
         with st.expander("出題用語を変更・再シャッフル"):
             updated_targets = st.multiselect(
                 "出題対象（最大10語）",
@@ -276,7 +330,7 @@ with st.sidebar:
                 st.session_state["quiz_pool"] = build_quiz_pool(quizzes_list, new_list)
                 st.session_state["quiz_index"] = 0
                 st.session_state["quiz_submitted"] = False
-                st.session_state["quiz_start_time"] = time.time()
+                st.session_state["quiz_start_time"] = time.time() if st.session_state["timer_started"] else None
                 st.rerun()
 
     st.divider()
@@ -287,6 +341,12 @@ with st.sidebar:
         for key in list(st.session_state.keys()):
             del st.session_state[key]
         st.rerun()
+
+# ==========================================
+# タイマー開始前の待機案内バナー
+# ==========================================
+if not st.session_state["timer_started"]:
+    st.warning("⏸ **まだタイマーが開始されていません。** 左側のメニューにある **「⏱ 10分間タイマーを開始」** ボタンを押してから学習を始めてください（開始前の閲覧・解答は記録されません）。")
 
 # ==========================================
 # メインエリア ①：用語学習モード
@@ -333,7 +393,7 @@ else:
             st.session_state["quiz_pool"] = build_quiz_pool(quizzes_list, target_terms)
             st.session_state["quiz_index"] = 0
             st.session_state["quiz_submitted"] = False
-            st.session_state["quiz_start_time"] = time.time()
+            st.session_state["quiz_start_time"] = time.time() if st.session_state["timer_started"] else None
             st.rerun()
         st.stop()
 
@@ -352,11 +412,15 @@ else:
         "選択肢を選んでください",
         options,
         key=f"quiz_radio_{idx}",
-        disabled=st.session_state["quiz_submitted"]
+        disabled=st.session_state["quiz_submitted"] or (not st.session_state["timer_started"])
     )
 
     if not st.session_state["quiz_submitted"]:
-        if st.button("解答を送信する", type="primary"):
+        if st.button(
+            "解答を送信する",
+            type="primary",
+            disabled=not st.session_state["timer_started"]
+        ):
             ans_time = time.time() - (st.session_state["quiz_start_time"] or time.time())
             user_ans_char = selected_opt[0]  # "ア", "イ", "ウ", "エ"
             correct_char = q["correct_ans"].strip()
@@ -367,14 +431,16 @@ else:
             if is_ok:
                 st.session_state["quiz_score"] += 1
 
-            mode_tag = st.session_state["exp2_mode_code"]
-            append_log_to_github(
-                st.session_state["user_id"],
-                f"EXP2_QUIZ_{mode_tag}",
-                q["term_name"],
-                is_ok,
-                ans_time
-            )
+            # タイマー開始後のみログ送信
+            if st.session_state["timer_started"]:
+                mode_tag = st.session_state["exp2_mode_code"]
+                append_log_to_github(
+                    st.session_state["user_id"],
+                    f"EXP2_QUIZ_{mode_tag}",
+                    q["term_name"],
+                    is_ok,
+                    ans_time
+                )
             st.rerun()
     else:
         user_ans_char = selected_opt[0]
