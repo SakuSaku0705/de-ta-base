@@ -2632,3 +2632,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-15 16:39:28,test01,EXP2_TERM_C,BLE,,3.77
 2026-12-15 16:39:33,test01,EXP2_TERM_C,BLE,,8.34
 2026-12-15 16:39:41,test01,EXP2_TERM_C,B-treeインデックス,,5.84
+2026-12-16 10:19:21,test01,EXP2_LOGIN_C,targets:3,,0.0,
