@@ -2692,3 +2692,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 10:15:02,exp2_B1,EXP2_QUIZ_B,DMZ,1,19.58,
 2026-12-17 10:15:38,exp2_B1,EXP2_QUIZ_B,API,1,15.79,
 2026-12-17 10:16:11,exp2_B1,EXP2_TERM_B,API,,8.17,
+2026-12-17 10:16:21,exp2_B1,EXP2_TERM_B,ROM,,8.71,
