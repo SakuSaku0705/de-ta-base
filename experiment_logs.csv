@@ -2794,3 +2794,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:28:02,exp2_B2,EXP2_TERM_B,ROM,,4.35,
 2026-12-17 15:28:04,exp2_C4,EXP2_TERM_C,B-treeインデックス,,36.03,
 2026-12-17 15:28:15,exp2_A3,EXP2_TERM_A,BI,,87.37,
+2026-12-17 15:28:15,exp2_B2,EXP2_TERM_B,WAF,,11.96,
