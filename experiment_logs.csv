@@ -2845,3 +2845,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:34:49,exp2_C4,EXP2_TERM_C,DMZ,,32.43,
 2026-12-17 15:34:51,exp2_C3,EXP2_QUIZ_C,ROM,1,7.18,
 2026-12-17 15:35:00,exp2_B3,EXP2_TERM_B,OC曲線,,874.02,
+2026-12-17 15:35:06,exp2_C4,EXP2_TERM_C,B-treeインデックス,,16.1,
