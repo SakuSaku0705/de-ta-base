@@ -2737,3 +2737,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:20:20,exp2_C2,EXP2_TERM_C,GRANT文,,103.31,
 2026-12-17 15:20:24,exp2_B3,EXP2_TERM_B,OSI基本参照モデル,,19.47,
 2026-12-17 15:21:08,exp2_C2,EXP2_TERM_C,OSI基本参照モデル,,45.33,
+2026-12-17 15:21:16,exp2_B2,EXP2_TERM_B,DMZ,,70.05,
