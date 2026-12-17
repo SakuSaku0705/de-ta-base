@@ -2773,3 +2773,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:25:57,exp2_C2,EXP2_TERM_C,DMZ,,5.29,
 2026-12-17 15:26:01,exp2_B2,EXP2_QUIZ_B,ARP,1,12.34,
 2026-12-17 15:26:04,exp2_C4,EXP2_TIMER_START_C,,,0.0,
+2026-12-17 15:26:10,exp2_C2,EXP2_QUIZ_C,OC曲線,1,2.7,
