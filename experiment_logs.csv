@@ -2858,3 +2858,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:37:12,exp2_B3,EXP2_QUIZ_B,UML,0,15.73,
 2026-12-17 15:37:37,exp2_B3,EXP2_QUIZ_B,ARP,1,20.45,
 2026-12-17 15:40:13,exp2_A2,EXP2_TERM_A,CISC,,581.99,
+2026-12-17 15:40:15,exp2_A2,EXP2_LOGOUT_A,,,0.0,
