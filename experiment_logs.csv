@@ -2807,3 +2807,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:29:05,exp2_C4,EXP2_QUIZ_C,B-treeインデックス,1,3.65,
 2026-12-17 15:29:10,exp2_C3,EXP2_LOGIN_C,targets:5,,0.0,
 2026-12-17 15:29:13,exp2_C4,EXP2_QUIZ_C,BCP,1,2.89,
+2026-12-17 15:29:18,exp2_C3,EXP2_TIMER_START_C,,,0.0,
