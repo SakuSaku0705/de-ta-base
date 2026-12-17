@@ -2856,3 +2856,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:36:26,exp2_B3,EXP2_QUIZ_B,OSI基本参照モデル,1,13.08,
 2026-12-17 15:36:52,exp2_B3,EXP2_QUIZ_B,B-treeインデックス,1,9.03,
 2026-12-17 15:37:12,exp2_B3,EXP2_QUIZ_B,UML,0,15.73,
+2026-12-17 15:37:37,exp2_B3,EXP2_QUIZ_B,ARP,1,20.45,
