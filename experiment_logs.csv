@@ -2718,3 +2718,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:16:24,exp2_C2,EXP2_LOGIN_C,targets:5,,0.0,
 2026-12-17 15:16:26,exp2_A1,EXP2_TERM_C,CISC,,158.58,
 2026-12-17 15:16:33,exp2_C2,EXP2_TIMER_START_C,,,0.0,
+2026-12-17 15:17:39,exp2_C2,EXP2_TERM_C,DMZ,,66.15,
