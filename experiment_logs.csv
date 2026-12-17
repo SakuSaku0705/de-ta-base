@@ -2852,3 +2852,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:35:48,exp2_B3,EXP2_QUIZ_B,B-treeインデックス,1,3.18,
 2026-12-17 15:35:55,exp2_B3,EXP2_QUIZ_B,UML,1,3.47,
 2026-12-17 15:36:01,exp2_C3,EXP2_LOGOUT_C,,,0.0,
+2026-12-17 15:36:09,exp2_B3,EXP2_QUIZ_B,ARP,1,10.08,
