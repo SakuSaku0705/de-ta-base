@@ -2746,3 +2746,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:22:26,exp2_C2,EXP2_QUIZ_C,DMZ,1,9.56,
 2026-12-17 15:22:34,exp2_B2,EXP2_TERM_B,ARP,,75.86,
 2026-12-17 15:22:55,exp2_C2,EXP2_QUIZ_C,DNS,1,12.98,
+2026-12-17 15:22:59,exp2_A3,EXP2_TERM_A,ACID特性,,172.65,
