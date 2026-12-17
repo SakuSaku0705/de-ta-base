@@ -2741,3 +2741,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:21:26,exp2_A1,EXP2_TERM_C,GPL,,164.04,
 2026-12-17 15:21:47,exp2_A1,EXP2_TERM_C,OSI基本参照モデル,,19.41,
 2026-12-17 15:22:01,exp2_C2,EXP2_TERM_C,OC曲線,,51.03,
+2026-12-17 15:22:09,exp2_C2,EXP2_QUIZ_C,OSI基本参照モデル,1,6.14,
