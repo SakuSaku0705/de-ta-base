@@ -2828,3 +2828,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:30:30,exp2_A2,EXP2_TERM_A,DMZ,,14.28,
 2026-12-17 15:30:32,exp2_C3,EXP2_TERM_C,ROM,,41.14,
 2026-12-17 15:30:43,exp2_A3,EXP2_TERM_A,UML,,36.84,
+2026-12-17 15:30:45,exp2_B2,EXP2_TERM_B,DMZ,,13.32,
