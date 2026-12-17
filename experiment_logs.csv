@@ -2821,3 +2821,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:30:00,exp2_A2,EXP2_TERM_A,WAF,,15.19,
 2026-12-17 15:30:00,exp2_B2,EXP2_TERM_B,WAF,,7.01,
 2026-12-17 15:30:05,exp2_A3,EXP2_TERM_A,OSI基本参照モデル,,67.88,
+2026-12-17 15:30:13,exp2_A2,EXP2_TERM_A,CISC,,11.54,
