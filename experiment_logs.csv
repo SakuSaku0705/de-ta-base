@@ -2778,3 +2778,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:26:24,exp2_C2,EXP2_QUIZ_C,DMZ,1,4.49,
 2026-12-17 15:26:30,exp2_C2,EXP2_QUIZ_C,DNS,1,2.58,
 2026-12-17 15:26:32,exp2_C4,EXP2_TERM_C,DHCP,,28.12,
+2026-12-17 15:26:32,exp2_B2,EXP2_QUIZ_B,OSI基本参照モデル,1,25.02,
