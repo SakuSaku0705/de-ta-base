@@ -2711,3 +2711,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 14:52:00,test01,EXP2_QUIZ_B,ACID特性,0,1.13,
 2026-12-17 14:52:06,test01,EXP2_QUIZ_B,GRANT文,1,2.83,
 "2026-12-17 14:52:17","test01","LOGIN","-","login_proposed","-",0
+"2026-12-17 14:52:23","test01","TIMER_START","BCP","first_term_selected","-",0
