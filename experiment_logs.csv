@@ -2832,3 +2832,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:30:47,exp2_B2,EXP2_LOGOUT_B,,,0.0,
 2026-12-17 15:30:48,exp2_A3,EXP2_LOGOUT_A,,,0.0,
 2026-12-17 15:31:11,exp2_C4,EXP2_TERM_C,DHCP,,42.46,
+2026-12-17 15:31:19,exp2_C3,EXP2_TERM_C,ARP,,45.57,
