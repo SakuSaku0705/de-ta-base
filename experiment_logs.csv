@@ -2803,3 +2803,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:28:53,exp2_B2,EXP2_TERM_B,ARP,,34.04,
 2026-12-17 15:28:53,exp2_A3,EXP2_TERM_A,ACID特性,,11.78,
 2026-12-17 15:28:56,exp2_C4,EXP2_QUIZ_C,DMZ,1,6.55,
+2026-12-17 15:29:04,exp2_B2,EXP2_TERM_B,DMZ,,8.68,
