@@ -2759,3 +2759,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:24:11,exp2_C2,EXP2_QUIZ_C,GRANT文,1,3.61,
 2026-12-17 15:24:50,exp2_C2,EXP2_TERM_C,DMZ,,33.21,
 2026-12-17 15:24:59,exp2_B2,EXP2_TERM_B,WAF,,48.23,
+2026-12-17 15:25:05,exp2_B2,EXP2_TERM_B,ARP,,4.46,
