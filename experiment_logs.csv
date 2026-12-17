@@ -2788,3 +2788,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:27:25,exp2_C4,EXP2_TERM_C,BCP,,25.83,
 2026-12-17 15:27:27,exp2_B2,EXP2_QUIZ_B,OSI基本参照モデル,1,10.87,
 2026-12-17 15:27:35,exp2_A2,EXP2_TERM_A,OSI基本参照モデル,,10.02,
+2026-12-17 15:27:36,exp2_B2,EXP2_TERM_B,DMZ,,5.01,
