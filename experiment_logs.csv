@@ -2791,3 +2791,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:27:36,exp2_B2,EXP2_TERM_B,DMZ,,5.01,
 2026-12-17 15:27:46,exp2_A2,EXP2_TERM_A,WAF,,9.11,
 2026-12-17 15:27:56,exp2_B2,EXP2_TERM_B,OSI基本参照モデル,,16.39,
+2026-12-17 15:28:02,exp2_B2,EXP2_TERM_B,ROM,,4.35,
