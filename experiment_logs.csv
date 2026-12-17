@@ -2843,3 +2843,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:34:14,exp2_C4,EXP2_TERM_C,ROM,,33.23,
 2026-12-17 15:34:15,exp2_C3,EXP2_QUIZ_C,WAF,1,26.93,
 2026-12-17 15:34:49,exp2_C4,EXP2_TERM_C,DMZ,,32.43,
+2026-12-17 15:34:51,exp2_C3,EXP2_QUIZ_C,ROM,1,7.18,
