@@ -2733,3 +2733,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:20:05,exp2_A3,EXP2_TERM_A,DMZ,,56.83,
 2026-12-17 15:20:06,exp2_B2,EXP2_TIMER_START_B,,,0.0,
 2026-12-17 15:20:09,exp2_A2,EXP2_LOGIN_A,targets:5,,0.0,
+2026-12-17 15:20:20,exp2_A2,EXP2_TIMER_START_A,,,0.0,
