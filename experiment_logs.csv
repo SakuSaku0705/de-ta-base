@@ -2725,3 +2725,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:18:36,exp2_C2,EXP2_TERM_C,DNS,,55.29,
 2026-12-17 15:18:41,exp2_A1,EXP2_TERM_C,API,,51.99,
 2026-12-17 15:18:49,exp2_B3,EXP2_TERM_B,B-treeインデックス,,29.2,
+2026-12-17 15:19:01,exp2_A3,EXP2_LOGIN_A,targets:5,,0.0,
