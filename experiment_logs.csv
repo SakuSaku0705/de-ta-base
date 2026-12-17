@@ -2763,3 +2763,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:25:10,exp2_C2,EXP2_TERM_C,DNS,,18.32,
 2026-12-17 15:25:11,exp2_A2,EXP2_TERM_A,DMZ,,106.37,
 2026-12-17 15:25:14,exp2_A2,EXP2_TERM_A,DMZ,,109.95,
+2026-12-17 15:25:25,exp2_B2,EXP2_QUIZ_B,DMZ,1,18.13,
