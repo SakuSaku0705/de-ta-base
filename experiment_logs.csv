@@ -2801,3 +2801,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:28:40,exp2_A3,EXP2_TERM_A,DMZ,,23.67,
 2026-12-17 15:28:45,exp2_C4,EXP2_QUIZ_C,DHCP,1,5.77,
 2026-12-17 15:28:53,exp2_B2,EXP2_TERM_B,ARP,,34.04,
+2026-12-17 15:28:53,exp2_A3,EXP2_TERM_A,ACID特性,,11.78,
