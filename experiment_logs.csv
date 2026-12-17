@@ -2776,3 +2776,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:26:10,exp2_C2,EXP2_QUIZ_C,OC曲線,1,2.7,
 2026-12-17 15:26:16,exp2_C2,EXP2_QUIZ_C,GRANT文,1,2.85,
 2026-12-17 15:26:24,exp2_C2,EXP2_QUIZ_C,DMZ,1,4.49,
+2026-12-17 15:26:30,exp2_C2,EXP2_QUIZ_C,DNS,1,2.58,
