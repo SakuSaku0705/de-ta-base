@@ -2715,3 +2715,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:10:50,exp2_A1,EXP2_LOGIN_C,targets:21,,0.0,
 2026-12-17 15:13:34,exp2_A1,EXP2_TIMER_START_C,,,0.0,
 2026-12-17 15:13:46,exp2_A1,EXP2_TERM_C,BLE,,11.6,
+2026-12-17 15:16:24,exp2_C2,EXP2_LOGIN_C,targets:5,,0.0,
