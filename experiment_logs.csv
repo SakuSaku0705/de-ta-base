@@ -2708,3 +2708,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 14:51:41,test01,EXP2_TERM_B,ROM,,6.28,
 2026-12-17 14:51:47,test01,EXP2_QUIZ_B,OSI基本参照モデル,0,5.14,
 2026-12-17 14:51:55,test01,EXP2_QUIZ_B,B-treeインデックス,0,3.79,
+2026-12-17 14:52:00,test01,EXP2_QUIZ_B,ACID特性,0,1.13,
