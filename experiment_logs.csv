@@ -2834,3 +2834,4 @@ timestamp,user_id,action_type,term_name,detail,is_correct,duration_seconds
 2026-12-17 15:31:11,exp2_C4,EXP2_TERM_C,DHCP,,42.46,
 2026-12-17 15:31:19,exp2_C3,EXP2_TERM_C,ARP,,45.57,
 2026-12-17 15:31:44,exp2_C4,EXP2_TERM_C,DHCP,,76.07,
+2026-12-17 15:32:05,exp2_C3,EXP2_TERM_C,WAF,,43.99,
